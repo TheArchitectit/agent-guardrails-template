@@ -84,8 +84,9 @@
 **LAB-HOST-1 (100.64.0.104):**
 - MCP Port: 8094
 - Web UI Port: 8095
-- Version: v1.10.9
+- Version: v1.11.0
 - Status: ✅ Running
+- Features: Ingest system, update notifications, file upload
 
 **Web UI Access:**
 - URL: http://100.64.0.104:8095/web/
