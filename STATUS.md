@@ -81,7 +81,7 @@
 
 ## Deployment Status
 
-**LAB-HOST-1 (100.64.0.104):**
+**LAB-HOST-1 (0.0.0.0):**
 - MCP Port: 8094
 - Web UI Port: 8095
 - Version: v1.11.7
@@ -89,7 +89,7 @@
 - Features: Ingest system, update notifications, file upload, auth fixes, comprehensive documentation
 
 **Web UI Access:**
-- URL: http://100.64.0.104:8095/web/
+- URL: http://0.0.0.0:8095/web/
 - API Key: `QbSF9bV991PAhyjoyqMbqT5dUPuG4hEcVWLx6sLnqOG7iszbQI0o85Ly9eoNE`
 
 ---
