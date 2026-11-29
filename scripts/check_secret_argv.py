@@ -51,6 +51,7 @@ Exit: 0 clean; 1 a secret-bearing argv token (or a malformed scan); 2 usage.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -267,11 +268,30 @@ def k8s_probe_blocks(text: str) -> list[tuple[str, int, str]]:
     return blocks
 
 
-def collect_blocks(repo: Path) -> tuple[list[tuple[str, str, int, str]], list[str]]:
+def read_overlay(repo: Path) -> list[str] | None:
+    """Optional project overlay: ``.guardrails/secret-argv.json``.
+
+    ``{"manifests": [...]}`` declares the project's own manifest inventory
+    (repo-relative paths) and replaces the default template MANIFESTS list.
+    Fail-closed is preserved: every declared manifest must exist and be
+    readable. A missing overlay means the default list (the template layout).
+    """
+    path = repo / ".guardrails" / "secret-argv.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    manifests = data.get("manifests")
+    if not isinstance(manifests, list) or not all(
+            isinstance(m, str) and m.strip() for m in manifests):
+        raise ValueError(f"{path}: 'manifests' must be a list of non-empty paths")
+    return manifests
+
+
+def collect_blocks(repo: Path, manifests: list[str] | None = None) -> tuple[list[tuple[str, str, int, str]], list[str]]:
     """Return (blocks, errors). blocks: (manifest, kind, lineno, command-text)."""
     blocks: list[tuple[str, str, int, str]] = []
     errors: list[str] = []
-    for rel in MANIFESTS:
+    for rel in (MANIFESTS if manifests is None else manifests):
         path = repo / rel
         if not path.is_file():
             errors.append(f"{rel}: manifest not found (fail-closed)")
@@ -297,7 +317,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     repo = Path(args.repo).resolve()
-    blocks, errors = collect_blocks(repo)
+    try:
+        overlay = read_overlay(repo)
+    except (ValueError, OSError) as exc:
+        print(f"::error::{exc}")
+        return EXIT_VIOLATIONS
+    blocks, errors = collect_blocks(repo, overlay)
     violations = list(errors)
 
     scanned = 0

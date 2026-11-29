@@ -149,7 +149,39 @@ def read_registry(repo: Path) -> dict[str, str]:
     return out
 
 
-def collect_refs(repo: Path) -> tuple[list[tuple[str, str, str, int]], list[str]]:
+def read_overrides(repo: Path) -> tuple[list[str] | None, dict[str, str]]:
+    """Optional project overlays declared in image-pins.json.
+
+    ``manifests``: the project's own manifest inventory (repo-relative paths).
+    When present it replaces the default template MANIFESTS list - a layout
+    that is not the template declares what it owns, and every declared
+    manifest is still fail-closed (a missing one is a violation).
+
+    ``allowlist``: first-party build images by canonical name, each mapping to
+    a non-empty reason (same contract as ALLOWLIST: an entry without a reason
+    is an error, never a silent skip).
+    """
+    path = repo / REGISTRY_FILE
+    if not path.is_file():
+        return None, {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    manifests = data.get("manifests")
+    if manifests is not None and (
+            not isinstance(manifests, list)
+            or not all(isinstance(m, str) and m.strip() for m in manifests)):
+        raise ValueError(f"{REGISTRY_FILE}: 'manifests' must be a list of non-empty paths")
+    allow_raw = data.get("allowlist", {})
+    if not isinstance(allow_raw, dict):
+        raise ValueError(f"{REGISTRY_FILE}: 'allowlist' must be a map of name -> reason")
+    allowlist: dict[str, str] = {}
+    for name, reason in allow_raw.items():
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"{REGISTRY_FILE}: allowlist entry '{name}' has no reason")
+        allowlist[str(name)] = reason
+    return manifests, allowlist
+
+
+def collect_refs(repo: Path, manifests: list[str] | None = None) -> tuple[list[tuple[str, str, str, int]], list[str]]:
     """Return (refs, errors).
 
     refs: list of (manifest, ref, kind, lineno). kind is "image" or "from".
@@ -157,7 +189,7 @@ def collect_refs(repo: Path) -> tuple[list[tuple[str, str, str, int]], list[str]
     """
     refs: list[tuple[str, str, str, int]] = []
     errors: list[str] = []
-    for rel in MANIFESTS:
+    for rel in (MANIFESTS if manifests is None else manifests):
         path = repo / rel
         if not path.is_file():
             errors.append(f"{rel}: manifest not found (fail-closed)")
@@ -178,9 +210,9 @@ def collect_refs(repo: Path) -> tuple[list[tuple[str, str, str, int]], list[str]
     return refs, errors
 
 
-def is_local_build(ref: str, name: str) -> bool:
+def is_local_build(ref: str, name: str, allowlist: dict[str, str] | None = None) -> bool:
     """True when the image is the first-party build (allowlisted by name)."""
-    return name in ALLOWLIST
+    return name in (ALLOWLIST if allowlist is None else allowlist)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -192,18 +224,21 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         registry = read_registry(repo)
+        overlay_manifests, overlay_allow = read_overrides(repo)
     except (FileNotFoundError, ValueError) as exc:
         print(f"::error::{exc}")
         return EXIT_VIOLATIONS
 
-    refs, errors = collect_refs(repo)
+    refs, errors = collect_refs(
+        repo, overlay_manifests if overlay_manifests is not None else MANIFESTS)
     violations = list(errors)
+    allowlist = {**ALLOWLIST, **overlay_allow}
 
     external = 0
     for rel, ref, kind, lineno in refs:
         name, tag, digest = canonical(ref)
 
-        if is_local_build(ref, name):
+        if is_local_build(ref, name, allowlist):
             continue
 
         external += 1
