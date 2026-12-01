@@ -41,7 +41,7 @@ The built MCP image SHALL be exercised by an actual Codex MCP client over the su
 
 ### Requirement: Candidate builds run deterministic MCP acceptance without model usage
 
-The build workflow SHALL associate deterministic real-image MCP protocol acceptance with the exact candidate source and image digest. The workflow SHALL show whether acceptance passed, failed, was skipped, or could not run, and SHALL NOT substitute a source-only or context-transport result for it. Unattended builds SHALL NOT invoke a model-backed Codex session. Actual Codex client acceptance SHALL be available on demand and reported separately. Access to a private host SHALL be scoped to trusted execution; the workflow SHALL NOT expose a host engine socket or private-host credential to untrusted pull-request code.
+The build workflow SHALL associate deterministic real-image MCP protocol acceptance with the exact candidate source and image digest. It SHALL report whether acceptance passed, failed, was skipped, or could not run, and SHALL NOT substitute a source-only or context-transport result. Unattended builds SHALL NOT invoke a model-backed Codex session. Actual Codex acceptance SHALL be available on demand and reported separately.
 
 #### Scenario: Candidate image is built
 
@@ -57,6 +57,11 @@ The build workflow SHALL associate deterministic real-image MCP protocol accepta
 
 - **WHEN** the image engine or isolated test host is unavailable
 - **THEN** the workflow visibly reports the missing prerequisite and does not report real-image protocol acceptance as passed
+
+#### Scenario: Trusted execution boundary
+
+- **WHEN** acceptance uses a private host or worker
+- **THEN** access is scoped to trusted execution, and the workflow does not expose a host engine socket or private-host credential to untrusted pull-request code
 
 #### Scenario: A UCS03 job submits an eligible build to AI05
 
