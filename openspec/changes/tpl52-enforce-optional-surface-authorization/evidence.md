@@ -152,3 +152,36 @@ unexercised Vision operations and production provider/audit-store integrations
 remain outside this fixture. Pinned strict OpenSpec validation passed in the
 earlier increment; broader repository gates and independent scenario review
 remain outstanding, so task 2.1 stays open.
+
+## Task 1.4–1.5 bounded corrections — 2026-12-01
+
+The independent acceptance review identified two narrow gaps. The REST
+middleware previously returned 401 for an absent or malformed Authorization
+header before the shared decision writer, leaving no structured denial event.
+The middleware now records an `authz_decision` denial using only the classified
+method/path and stable `unauthenticated` reason; it never copies the header,
+credential, or hash. The existing 401 response and handler non-entry remain
+unchanged. `TestAuthzMissingOrMalformedAuthorityIsAudited` covers both controls
+and asserts empty actor/credential fields; the test is prepared but awaits the
+registered Go runner.
+
+The MCP constructor registers conditional tools before the production command
+installs the webhook store. The setter assigns the store but does not silently
+expand the already-created transport registry. `TestStreamableHTTPListingTracksEffectiveConditionalStore`
+exercises the default fixture omission and setter-order assertion, and is
+prepared but awaits the registered Go runner. This records the actual shipped
+constructor/setter order; no feature flag or default enablement changed.
+
+Portable local verification from the repository's `mcp-server` directory:
+
+```text
+go test ./internal/web ./internal/mcp -run 'TestAuthzMissingOrMalformedAuthorityIsAudited|TestStreamableHTTPListingTracksEffectiveConditionalStore|TestStreamableHTTPListingSequence|TestOptionalVisionRegisteredRoutesAuthorizeEffectsAndRedactAudit|TestOptionalVisionDefaultProfileDoesNotMountRoutes' -count=1
+```
+
+The focused Go command was prepared but not completed in this native checkout:
+Go is not installed on the host, and the cached `golang:1.26.11-bookworm`
+container did not have the required module cache; its bounded module download
+did not complete before the run was stopped. The candidate is therefore
+prepared for the registered Linux pool. No services, provider, database,
+credential, or deployment profile outside the in-memory fixtures was started
+or modified.

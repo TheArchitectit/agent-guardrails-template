@@ -6,7 +6,7 @@ The optional Vision dispatch runs ahead of the common MCP authorization and deci
 
 ## What changes
 
-Route optional operations through the registered caller, scope, role and resource decision before handlers acquire data or invoke providers. Apply equivalent authorization and redacted audit to REST operations. Retain disabled-by-default exposure.
+Route optional operations through the registered caller, scope, role and resource decision before handlers acquire data or invoke providers. Apply equivalent authorization and redacted audit to REST operations, including bounded unauthenticated denials when the authority header is absent or malformed. Retain disabled-by-default exposure and document the effective transport registry at the actual constructor/setter boundary without expanding the shipped default surface.
 
 ## Capabilities
 
