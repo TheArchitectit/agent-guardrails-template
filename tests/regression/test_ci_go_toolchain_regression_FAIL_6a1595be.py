@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -19,6 +20,22 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 GITLAB = REPO_ROOT / "ci/gitlab-ci.yml"
 JENKINS = REPO_ROOT / "ci/Jenkinsfile"
 MISMATCH_GO_VERSION = "0.0.0"
+
+
+def bash_executable() -> str:
+    candidates = [Path(os.environ.get("ProgramFiles", "")) / "Git" / "bin" / "bash.exe"]
+    found = shutil.which("bash")
+    if found:
+        candidates.append(Path(found))
+    for candidate in candidates:
+        if candidate.is_file() and "windows\\system32" not in str(candidate).lower().replace("/", "\\"):
+            return str(candidate)
+    raise RuntimeError("Git Bash is required for this shell fixture")
+
+
+def write_script(path: Path, text: str) -> None:
+    path.write_bytes(text.encode("utf-8"))
+    path.chmod(0o755)
 
 
 def module_go_version(path: Path) -> str:
@@ -77,7 +94,7 @@ def run_shell(
     build_marker = tmp_path / "build-ran"
 
     fake_go = bin_dir / "go"
-    fake_go.write_text(
+    write_script(fake_go,
         "#!/bin/sh\n"
         "printf 'go %s; selector=%s\\n' \"$*\" \"${GOTOOLCHAIN-}\" >> \"$FAKE_CALLS\"\n"
         "if [ \"$1\" = env ] && [ \"$2\" = GOVERSION ]; then\n"
@@ -94,13 +111,11 @@ def run_shell(
         "echo \"unexpected fake go invocation: $*\" >&2; exit 90\n"
     )
     fake_make = bin_dir / "make"
-    fake_make.write_text(
+    write_script(fake_make,
         "#!/bin/sh\n"
         "[ \"$*\" = build ] || exit 91\n"
         "touch \"$FAKE_BUILD_MARKER\" team\n"
     )
-    fake_go.chmod(0o755)
-    fake_make.chmod(0o755)
 
     env = os.environ.copy()
     env.update(
@@ -116,7 +131,7 @@ def run_shell(
     if extra_env:
         env.update(extra_env)
     result = subprocess.run(
-        ["bash", "-c", shell], cwd=root, env=env, text=True, capture_output=True, check=False
+        [bash_executable(), "-c", shell], cwd=root, env=env, text=True, capture_output=True, check=False
     )
     return result, root, test_marker, cover_marker, build_marker
 
