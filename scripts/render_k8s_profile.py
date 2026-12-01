@@ -71,10 +71,15 @@ def _profile(profile: Any) -> dict[str, Any]:
     missing = [key for key in required if key not in profile]
     if missing:
         raise PreflightError(f"profile missing required keys: {', '.join(missing)}")
+    for key in ("name", "session_mode", "strategy", "service_session_affinity", "routing"):
+        if not isinstance(profile[key], str) or not profile[key].strip():
+            raise PreflightError(f"profile {key} must be a non-empty string")
     if not isinstance(profile["replicas"], int) or isinstance(profile["replicas"], bool):
         raise PreflightError("profile replicas must be an integer, not boolean or string")
     hpa = profile["hpa"]
-    if not isinstance(hpa, dict) or not isinstance(hpa.get("minReplicas"), int) or isinstance(hpa.get("minReplicas"), bool) or not isinstance(hpa.get("maxReplicas"), int) or isinstance(hpa.get("maxReplicas"), bool):
+    if not isinstance(hpa, dict):
+        raise PreflightError("profile hpa must be a mapping")
+    if not isinstance(hpa.get("minReplicas"), int) or isinstance(hpa.get("minReplicas"), bool) or not isinstance(hpa.get("maxReplicas"), int) or isinstance(hpa.get("maxReplicas"), bool):
         raise PreflightError("profile HPA minReplicas and maxReplicas must be integers")
     if profile["session_mode"] == "process-local":
         if profile["replicas"] != 1:
@@ -88,19 +93,44 @@ def _profile(profile: Any) -> dict[str, Any]:
     return profile
 
 
-def _port_map(deployment: dict[str, Any]) -> tuple[dict[str, int], set[int]]:
+def _port_map(deployment: dict[str, Any]) -> tuple[dict[str, tuple[int, str]], set[tuple[int, str]]]:
     containers = deployment.get("spec", {}).get("template", {}).get("spec", {}).get("containers", [])
-    named, numeric = {}, set()
+    named: dict[str, tuple[int, str]] = {}
+    numeric: set[tuple[int, str]] = set()
     for container in containers:
         for port in container.get("ports", []):
             if not isinstance(port, dict) or not isinstance(port.get("containerPort"), int) or isinstance(port.get("containerPort"), bool):
                 raise PreflightError("container ports must use integer containerPort values")
-            numeric.add(port["containerPort"])
+            protocol = port.get("protocol", "TCP")
+            if not isinstance(protocol, str) or protocol not in {"TCP", "UDP", "SCTP"}:
+                raise PreflightError("container port protocols must be TCP, UDP, or SCTP")
+            port_name = port.get("name")
             if "name" in port:
-                if not isinstance(port["name"], str) or port["name"] in named:
+                if not isinstance(port_name, str) or not port_name or port_name in named:
                     raise PreflightError("container port names must be unique strings")
-                named[port["name"]] = port["containerPort"]
+                named[port_name] = (port["containerPort"], protocol)
+            numeric.add((port["containerPort"], protocol))
     return named, numeric
+
+
+def _mcp_port(deployment: dict[str, Any]) -> int:
+    """Resolve the HTTP listener from an explicit value or its application default."""
+    container = deployment["spec"]["template"]["spec"]["containers"][0]
+    for item in container.get("env", []):
+        if item["name"] == "MCP_PORT":
+            value = item.get("value")
+            if isinstance(value, str) and re.fullmatch(r"[0-9]{1,5}", value):
+                port = int(value)
+                if 1 <= port <= 65535:
+                    return port
+            raise PreflightError("MCP_PORT must be a literal port between 1 and 65535 for offline preflight")
+
+    for source in container.get("envFrom", []):
+        if not isinstance(source, dict) or not isinstance(source.get("prefix", ""), str):
+            raise PreflightError("invalid envFrom entry prevents determining MCP_PORT")
+        if "MCP_PORT".startswith(source.get("prefix", "")):
+            raise PreflightError("envFrom can supply MCP_PORT; set the port explicitly for offline preflight")
+    return 8080  # MCPPort default in mcp-server/internal/config/config.go
 
 
 def _validate_service_ports(service: dict[str, Any], deployment: dict[str, Any]) -> None:
@@ -108,14 +138,30 @@ def _validate_service_ports(service: dict[str, Any], deployment: dict[str, Any])
     if not isinstance(ports, list) or not ports:
         raise PreflightError("Service ports must be a non-empty list for ClusterIP routing")
     named, numeric = _port_map(deployment)
+    resolved: set[tuple[int, str]] = set()
     for port in ports:
         if not isinstance(port, dict) or not isinstance(port.get("port"), int) or isinstance(port.get("port"), bool):
             raise PreflightError("Service ports must use integer port values")
+        protocol = port.get("protocol", "TCP")
+        if not isinstance(protocol, str) or protocol not in {"TCP", "UDP", "SCTP"}:
+            raise PreflightError("Service port protocols must be TCP, UDP, or SCTP")
         target = port.get("targetPort")
-        if isinstance(target, bool) or (isinstance(target, int) and target not in numeric) or (isinstance(target, str) and target not in named):
+        match: tuple[int, str] | None
+        if isinstance(target, int) and not isinstance(target, bool):
+            match = (target, protocol) if (target, protocol) in numeric else None
+        elif isinstance(target, str):
+            named_match = named.get(target)
+            match = named_match if named_match and named_match[1] == protocol else None
+        else:
+            match = None
+        if match is None:
+            if isinstance(target, str) and target in named:
+                raise PreflightError(f"Service protocol {protocol!r} conflicts with container targetPort {target!r} protocol {named[target][1]!r}")
             raise PreflightError(f"Service targetPort {target!r} does not match a rendered container port")
-        if not isinstance(target, (int, str)):
-            raise PreflightError("Service targetPort must be an integer or named container port")
+        resolved.add(match)
+    mcp_port = _mcp_port(deployment)
+    if (mcp_port, "TCP") not in resolved:
+        raise PreflightError(f"Service must expose the TCP MCP listener on targetPort {mcp_port}")
 
 
 def preflight(documents: list[dict[str, Any]], profile: dict[str, Any]) -> None:
