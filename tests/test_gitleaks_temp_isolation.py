@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
+import shutil
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -12,6 +15,34 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / ".github/scripts/gitleaks-verified.sh"
 WORKFLOW = REPO_ROOT / ".github/workflows/secret-validation.yml"
 PIN = "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c"
+
+
+def bash_executable() -> str:
+    candidates = [Path(os.environ.get("ProgramFiles", "")) / "Git" / "bin" / "bash.exe"]
+    found = shutil.which("bash")
+    if found:
+        candidates.append(Path(found))
+    for candidate in candidates:
+        if candidate.is_file() and "windows\\system32" not in str(candidate).lower().replace("/", "\\"):
+            return str(candidate)
+    raise RuntimeError("Git Bash is required for this shell fixture")
+
+
+def write_script(path: Path, text: str) -> None:
+    path.write_bytes(text.encode("utf-8"))
+    path.chmod(0o755)
+
+
+def bash_path(*paths: Path) -> str:
+    def posix(path: str) -> str:
+        text = path.replace("\\", "/")
+        return "/" + text[0].lower() + text[2:] if len(text) > 1 and text[1] == ":" else text
+    return ":".join([*(posix(str(path)) for path in paths), "/usr/bin", "/bin", "/ucrt64/bin"])
+
+
+def bash_posix(path: Path) -> str:
+    text = str(path).replace("\\", "/")
+    return "/" + text[0].lower() + text[2:] if len(text) > 1 and text[1] == ":" else text
 
 
 def git(*args: str, cwd: Path) -> str:
@@ -34,16 +65,15 @@ def make_repo(root: Path) -> tuple[str, str]:
     return base, git("rev-parse", "HEAD", cwd=root)
 
 
-def mock_tools(root: Path, *, fake_digest: bool = True) -> Path:
+def mock_tools(root: Path, *, fake_digest: bool = True, mock_uname: str = "linux") -> Path:
     tools = root / "mock-bin"
     tools.mkdir(parents=True)
-    (tools / "curl").write_text(
+    write_script(tools / "curl",
         "#!/usr/bin/env bash\n"
         "while (($#)); do if [[ $1 == --output ]]; then out=$2; shift 2; else shift; fi; done\n"
         "printf 'synthetic archive bytes' > \"$out\"\n",
-        encoding="utf-8",
     )
-    (tools / "tar").write_text(
+    write_script(tools / "tar",
         "#!/usr/bin/env bash\n"
         "while (($#)); do if [[ $1 == -C ]]; then dest=$2; shift 2; else shift; fi; done\n"
         "cat > \"$dest/gitleaks\" <<'SCANNER'\n"
@@ -53,22 +83,26 @@ def mock_tools(root: Path, *, fake_digest: bool = True) -> Path:
         "printf '%s' \"${FAKE_OUTPUT:-synthetic-canary-DO-NOT-PRINT}\"\n"
         "exit \"${FAKE_STATUS:-0}\"\n"
         "SCANNER\nchmod +x \"$dest/gitleaks\"\n",
-        encoding="utf-8",
     )
+    uname = "#!/usr/bin/env bash\n"
+    if mock_uname == "linux":
+        uname += "if [[ ${1:-} == -m ]]; then printf 'x86_64\\n'; else printf 'Linux\\n'; fi\n"
+    else:
+        uname += "printf 'MINGW_NT\\n'\n"
+    write_script(tools / "uname", uname)
     if fake_digest:
-        (tools / "sha256sum").write_text(
+        write_script(tools / "sha256sum",
             "#!/usr/bin/env bash\nprintf '%s  %s\\n' \"$GITLEAKS_TEST_SHA256\" \"$2\"\n",
-            encoding="utf-8",
         )
-    for tool in tools.iterdir():
-        tool.chmod(0o755)
+    write_script(tools / "python3", f"#!/usr/bin/env bash\n{shlex.quote(bash_posix(Path(sys.executable).resolve()))} \"$@\" | sed 's/\\r$//'\n")
     return tools
 
 
 def run_wrapper(root: Path, tools: Path, base: str, head: str, tmp: Path,
                 **extra_env: str) -> subprocess.CompletedProcess[str]:
     env = os.environ | {
-        "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}",
+        "PATH": bash_path(tools),
+        "MOCK_BIN": bash_path(tools).split(":", 1)[0],
         "RUNNER_TEMP": str(tmp),
         "GITLEAKS_TEST_SHA256": PIN,
         "FAKE_VERSION": "8.24.3",
@@ -76,7 +110,7 @@ def run_wrapper(root: Path, tools: Path, base: str, head: str, tmp: Path,
         "CAPTURE_ARGS": str(tmp / "scanner-args.txt"),
     } | extra_env
     return subprocess.run(
-        ["bash", str(SCRIPT), base, head], cwd=root, env=env,
+        [bash_executable(), "-c", 'PATH="$MOCK_BIN:$PATH"; hash -r; exec "$@"', "gitleaks-verified", str(SCRIPT), base, head], cwd=root, env=env,
         capture_output=True, text=True, check=False,
     )
 
@@ -100,8 +134,7 @@ def test_corrupt_archive_fails_before_extraction_or_path_scanner(tmp_path: Path)
     base, head = make_repo(root)
     tools = mock_tools(tmp_path, fake_digest=False)
     marker = tmp_path / "path-scanner-used"
-    (tools / "gitleaks").write_text(f"#!/usr/bin/env bash\ntouch '{marker}'\n", encoding="utf-8")
-    (tools / "gitleaks").chmod(0o755)
+    write_script(tools / "gitleaks", f"#!/usr/bin/env bash\ntouch '{marker}'\n")
     (tmp_path / "runner-temp").mkdir()
 
     result = run_wrapper(root, tools, base, head, tmp_path / "runner-temp")
@@ -112,6 +145,22 @@ def test_corrupt_archive_fails_before_extraction_or_path_scanner(tmp_path: Path)
     assert not list((tmp_path / "runner-temp").glob("gitleaks-verified.*"))
 
 
+def test_real_wrapper_rejects_unsupported_platform_before_network(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    base, head = make_repo(root)
+    tools = mock_tools(tmp_path, mock_uname="unsupported")
+    curl_marker = tmp_path / "curl-used"
+    write_script(tools / "curl", f"#!/usr/bin/env bash\ntouch '{curl_marker}'\nexit 9\n")
+    runner_temp = tmp_path / "runner-temp"
+    runner_temp.mkdir()
+
+    result = run_wrapper(root, tools, base, head, runner_temp)
+
+    assert result.returncode != 0
+    assert "only Linux x86_64 is supported" in result.stderr
+    assert not curl_marker.exists()
+
+
 def test_wrong_version_and_scanner_status_are_fail_closed_and_redacted(tmp_path: Path) -> None:
     root = tmp_path / "repo"
     base, head = make_repo(root)
@@ -119,10 +168,9 @@ def test_wrong_version_and_scanner_status_are_fail_closed_and_redacted(tmp_path:
     runner_temp = tmp_path / "runner-temp"
     runner_temp.mkdir()
     path_scanner_marker = tmp_path / "path-scanner-used"
-    (tools / "gitleaks").write_text(
-        f"#!/usr/bin/env bash\ntouch '{path_scanner_marker}'\nexit 99\n", encoding="utf-8"
+    write_script(tools / "gitleaks",
+        f"#!/usr/bin/env bash\ntouch '{path_scanner_marker}'\nexit 99\n"
     )
-    (tools / "gitleaks").chmod(0o755)
 
     wrong = run_wrapper(root, tools, base, head, runner_temp, FAKE_VERSION="8x24y3")
     assert wrong.returncode != 0
@@ -149,10 +197,7 @@ def test_malformed_range_fails_before_network_or_path_scanner(tmp_path: Path) ->
     base, _ = make_repo(root)
     tools = mock_tools(tmp_path)
     curl_marker = tmp_path / "curl-used"
-    (tools / "curl").write_text(
-        f"#!/usr/bin/env bash\ntouch '{curl_marker}'\nexit 9\n", encoding="utf-8"
-    )
-    (tools / "curl").chmod(0o755)
+    write_script(tools / "curl", f"#!/usr/bin/env bash\ntouch '{curl_marker}'\nexit 9\n")
     runner_temp = tmp_path / "runner-temp"
     runner_temp.mkdir()
 
@@ -241,7 +286,8 @@ def test_github_ranges_validate_events_and_fall_back_to_pinned_head_history(tmp_
     def run_event(name: str, event: dict[str, str]) -> subprocess.CompletedProcess[str]:
         event_file.write_text(json.dumps(event), encoding="utf-8")
         env = os.environ | {
-            "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}",
+            "PATH": bash_path(tools),
+            "MOCK_BIN": bash_path(tools).split(":", 1)[0],
             "RUNNER_TEMP": str(runner_temp),
             "GITHUB_EVENT_NAME": name,
             "GITHUB_EVENT_PATH": str(event_file),
@@ -249,7 +295,7 @@ def test_github_ranges_validate_events_and_fall_back_to_pinned_head_history(tmp_
             "FAKE_VERSION": "8.24.3",
             "CAPTURE_ARGS": str(runner_temp / "scanner-args.txt"),
         }
-        return subprocess.run(["bash", str(SCRIPT)], cwd=root, env=env,
+        return subprocess.run([bash_executable(), "-c", 'PATH="$MOCK_BIN:$PATH"; hash -r; exec "$@"', "gitleaks-verified", str(SCRIPT)], cwd=root, env=env,
                               capture_output=True, text=True, check=False)
 
     push = run_event("push", {"before": base, "after": head})

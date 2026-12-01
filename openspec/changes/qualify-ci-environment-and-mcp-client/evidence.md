@@ -33,10 +33,11 @@ Event-specific parity and synthetic isolation across AI03, AI04 and AI05 remain 
 ## Windows TPL-35 release-coverage fixture (local-only, 2026-12-01)
 
 - The Windows fixture harness was corrected narrowly in
-  `tests/test_release_coverage_workflow.py`: `_run` resolves `bash` once with
-  `shutil.which` and passes that resolved executable path to
-  `subprocess.run`. This preserves the existing skip behavior when Bash is not
-  installed and does not modify the workflow, tag, or publication logic.
+  `tests/test_release_coverage_workflow.py`: `_run` resolves the installed
+  Git-for-Windows `bin/bash.exe` (with a filtered PATH fallback) and passes
+  that resolved executable path to `subprocess.run`. This preserves the
+  existing skip behavior when Bash is not installed and does not modify the
+  workflow, tag, or publication logic.
 - With a process-scoped PATH prefix containing Git for Windows `bin` and `usr`
   directories, the bundled Python runner exercised all seven existing fixture
   controls: `annotated-head` (pass), `missing-tag` (expected failure),
@@ -72,6 +73,14 @@ Event-specific parity and synthetic isolation across AI03, AI04 and AI05 remain 
   the help check reads the options registered by the `issue` flag set in
   `mcp-server/cmd/credctl/main.go`. The other 28 named
   security rows remain explicit 1.4 gaps.
+- The configured Linux execution was independently completed on 2026-12-01
+  for source `bfdd7b5aac4d445c2e2ed8f93b16b7d5800003af` in the
+  [credential-issuance hosted job](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46741032135/job/142977954593).
+  The `guardrails-ucs03` Linux x64 runner completed from 20:50:13Z to
+  20:50:22Z; the structured checker printed all ten named tests as passed and
+  the runner completed both credential CLI checks. This is configured Linux
+  evidence for this one row only: it is not an unset-label fallback, fork
+  validation, native-Windows Go execution, or evidence for the other 28 rows.
 
 ## Real MCP image and Codex client on AI05
 
