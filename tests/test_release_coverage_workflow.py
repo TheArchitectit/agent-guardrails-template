@@ -127,10 +127,11 @@ def _fixture(path: Path, scenario: str) -> Path:
 
 
 def _run(repo: Path, script: str) -> subprocess.CompletedProcess[str]:
-    if shutil.which("bash") is None:
+    bash = shutil.which("bash")
+    if bash is None:
         pytest.skip("Bash is required to execute the workflow run block")
     return subprocess.run(
-        ["bash", "-e", "-o", "pipefail", "-c", script],
+        [bash, "-e", "-o", "pipefail", "-c", script],
         cwd=repo,
         env=_git_fixture_environment(),
         capture_output=True,

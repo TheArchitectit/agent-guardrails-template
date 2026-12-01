@@ -30,6 +30,25 @@
 
 Event-specific parity and synthetic isolation across AI03, AI04 and AI05 remain separate qualification tasks. Model-backed Codex testing runs only on operator request. Tasks remain unchecked until all associated scenarios pass.
 
+## Windows TPL-35 release-coverage fixture (local-only, 2026-12-01)
+
+- The Windows fixture harness was corrected narrowly in
+  `tests/test_release_coverage_workflow.py`: `_run` resolves `bash` once with
+  `shutil.which` and passes that resolved executable path to
+  `subprocess.run`. This preserves the existing skip behavior when Bash is not
+  installed and does not modify the workflow, tag, or publication logic.
+- With a process-scoped PATH prefix containing Git for Windows `bin` and `usr`
+  directories, the bundled Python runner exercised all seven existing fixture
+  controls: `annotated-head` (pass), `missing-tag` (expected failure),
+  `lightweight` (expected failure), `stale` (expected failure), `missing-notes`
+  (expected failure), `generated-only` (skip outcome), and
+  `mixed-generated-product` (expected failure). Each fixture retained its
+  refs, and no remote or release publication was attempted.
+- This receipt is local Windows test-harness evidence for the deterministic
+  TPL-35 workflow block only. It does not certify `main`/tag release coverage,
+  GitHub Release publication, hosted/self-hosted runner parity, or completion
+  of task 1.4; those remain open.
+
 ## Real MCP image and Codex client on AI05
 
 - The production `mcp-server/deploy/Dockerfile` was built with rootless Podman 5.6.0 on AI05 from main `e8949f5fed43bbeda75343bd48b9e68985a1eb9f`. The `mcp-server` source tree is also identical in candidate `4b5af0b9a38a959ef5c7df693439794d237f5290` (`2e8d7593be68ad1186755fe8381b499bcafacc9f`).
