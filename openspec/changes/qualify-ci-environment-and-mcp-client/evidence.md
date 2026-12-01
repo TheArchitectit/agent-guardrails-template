@@ -49,6 +49,30 @@ Event-specific parity and synthetic isolation across AI03, AI04 and AI05 remain 
   GitHub Release publication, hosted/self-hosted runner parity, or completion
   of task 1.4; those remain open.
 
+## Task 1.4 security-row slice: credential issuance
+
+- The source block at `team-validation.yml:811-823` has a direct local
+  counterpart: `bash scripts/run_local_security_credential_issuance.sh`. It
+  preserves the ten-test `internal/auth` selector through `go test -json
+  -count=1`, and the structured receipt checker rejects an empty, partial,
+  skipped, failed, or cached result. It builds `cmd/credctl` into a disposable
+  temporary directory, requires an unset `CREDENTIAL_VERIFIER_KEY` and
+  `CREDENTIAL_VERIFIER_KEY_FILE` invocation of `credctl list --registry
+  /nonexistent.json` to return nonzero with the missing-key diagnostic, and
+  independently captures help output to reject exact single- or double-hyphen
+  `secret`, `password`, or `key` options while allowing suffixed file/output
+  options. No artifact is published or retained.
+- On 2026-12-01, the bundled Windows checkout exercised the prerequisite
+  negative with Git for Windows Bash and no Go installation: the command
+  failed closed with `missing Go; install the version declared by
+  mcp-server/go.mod` and exit 2. The positive Go test/build path was not run
+  because that prerequisite is absent; this is a real local blocker, not a
+  pass. The focused source-parity and shell-mock tests passed 6/6. The
+  missing-key diagnostic is the exact `main.go:208-211` error contract, and
+  the help check reads the options registered by the `issue` flag set in
+  `mcp-server/cmd/credctl/main.go`. The other 28 named
+  security rows remain explicit 1.4 gaps.
+
 ## Real MCP image and Codex client on AI05
 
 - The production `mcp-server/deploy/Dockerfile` was built with rootless Podman 5.6.0 on AI05 from main `e8949f5fed43bbeda75343bd48b9e68985a1eb9f`. The `mcp-server` source tree is also identical in candidate `4b5af0b9a38a959ef5c7df693439794d237f5290` (`2e8d7593be68ad1186755fe8381b499bcafacc9f`).

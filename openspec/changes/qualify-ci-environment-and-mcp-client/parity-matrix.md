@@ -59,11 +59,17 @@ execution results.
 | `release.yml:15-155` | `release` verifies semantic annotated tag, tag/HEAD identity, optional `VERSION`, release notes, and creates/reads back the GitHub Release with `GH_TOKEN`; approved AIGGP job gates it. | No local equivalent for GitHub Release creation/read-back. The tag assertions can be inspected manually without claiming publication. | Tag push, write permission, `GH_TOKEN`, GitHub Release API, and publication are CI-only; no artifact. |
 | `secret-validation.yml:13-196` | `scan-for-secrets`: verified Gitleaks history scan; `check-env-files`: non-example `.env`, credential filenames and allowlist; `check-hardcoded-secrets`: pattern scan; approved AIGGP. | `scripts/run_local_event_gates.sh` runs the same three deterministic checks after exact push/PR range setup. The direct scanner form is `bash .github/scripts/gitleaks-verified.sh <base-sha> <head-sha>`; the no-argument form is valid only when `GITHUB_EVENT_NAME` and `GITHUB_EVENT_PATH` describe a supported push/PR event. | Push/PR range and fork guard are event-only. No artifact is uploaded; matching values are intentionally reduced to filenames by the local wrapper. |
 | `team-validation-fleet.yml:25-213` | `validate-trusted-main`: staged team fixture, team checks, Python discovery/suites, Go discovery/test/build, runner probe and attestation validation/cleanup; approved AIGGP. Manual job calls the isolated build lane. | `scripts/run_local_ci.sh` covers team CLI fixture checks, Python/Go discovery, tests/builds, and deterministic gates. It cannot attest runner identity/isolation or reproduce the `refs/heads/main` condition. | Main-ref guard, bounded concurrency, runner probe/attestation, and manual-dispatch worker call are CI-only. No artifact in this workflow. |
-| `team-validation.yml:29-1065` | `validate-teams` fixture checks; `test-python` discovery/suites/coverage; `test-go` discovery/suites/builds; `build-cli` (`cd cmd/team-cli && make build`); 29 named `security-matrix-*` Go test rows; `local-ci-parity` (event gates + canonical local suite); approved AIGGP. | `scripts/run_local_ci.sh` covers team fixture, Python/Go inventories (including `mcp-server` security tests through its declared `go test ./... -race -count=1`), CLI only where the module build command is `make build`, advisory and deterministic gates, and Docker CLI transport. It does **not** reproduce each named security row as an independently attributable check, runner recording, or GitHub summary. `scripts/run_local_event_gates.sh` covers the event-range half of `local-ci-parity`. | Main-only team export and `python-coverage-*` / `team-cli` / `local-ci-coverage-*` uploads are CI artifacts. Manual dispatch has no event range and explicitly skips event gates. Security rows are deterministic but currently lack one-to-one local command receipts; this is an explicit 1.4 parity gap, not a green claim. |
+| `team-validation.yml:29-1065` | `validate-teams` fixture checks; `test-python` discovery/suites/coverage; `test-go` discovery/suites/builds; `build-cli` (`cd cmd/team-cli && make build`); 29 named `security-matrix-*` Go test rows; `local-ci-parity` (event gates + canonical local suite); approved AIGGP. | `scripts/run_local_ci.sh` covers team fixture, Python/Go inventories (including `mcp-server` security tests through its declared `go test ./... -race -count=1`), CLI only where the module build command is `make build`, advisory and deterministic gates, and Docker CLI transport. The credential-issuance row's additional `credctl` build and fail-closed argv checks are directly runnable with `scripts/run_local_security_credential_issuance.sh`; it preserves the source test selector and uses a disposable binary path. The other 28 named rows are not yet independently attributable locally. `scripts/run_local_event_gates.sh` covers the event-range half of `local-ci-parity`. | Main-only team export and `python-coverage-*` / `team-cli` / `local-ci-coverage-*` uploads are CI artifacts. Manual dispatch has no event range and explicitly skips event gates. Security rows remain a one-of-29 local command receipt slice; this is partial 1.4 evidence, not a green claim. |
 
 ### Exact security-row command lookup
 
-The following is the executable command lookup for every security job. Each
+The following table records the security jobs at the inventory revision
+`e558e3684c12c75924453841f7de943cd76ceb45`. The current
+`security-matrix-credential-issuance` job runs
+`bash scripts/run_local_security_credential_issuance.sh` from the repository
+root. That shared runner uses structured Go output to verify the ten named
+tests and checks the CLI's registered flags and missing-key exit directly.
+In the historical command inventory, each
 entry is pinned to the job start line in `.github/workflows/team-validation.yml`;
 the workflow's `Set up Go` step immediately before the command reads the Go
 version from `mcp-server/go.mod`. Working directory is the repository root
@@ -147,10 +153,11 @@ unattended build. See tasks 2.1--2.5 and `docs/ci/guardrails-per-build-worker.md
 
 ## Explicit gaps handed to task 1.4
 
-1. Add a one-to-one local invocation/receipt for each `team-validation.yml`
-   named `security-matrix-*` row, or document why the inventory `go test` run
-   is the accepted aggregation boundary. Until then, local results are
-   aggregate coverage, not row-by-row equivalence.
+1. Add a one-to-one local invocation/receipt for the remaining 28
+   `team-validation.yml` named `security-matrix-*` rows, or document why the
+   inventory `go test` run is the accepted aggregation boundary. The
+   credential-issuance row now has a source-equivalent local command, but
+   local results remain partial and are not row-by-row equivalence.
 2. Keep documentation required-sections and trailing-whitespace scans marked
    advisory; the canonical local entry point currently omits these inline
    scans.

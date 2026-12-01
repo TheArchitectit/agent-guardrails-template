@@ -820,25 +820,7 @@ jobs:
           cache: false
           go-version-file: mcp-server/go.mod
       - name: Credential issuance and authoring row
-        run: |
-          cd mcp-server
-          go test ./internal/auth -run 'TestIssuedCredentialResolvesThroughTheRealRegistry|TestIssuedRecordCarriesNoSecret|TestIssueRefusesUnknownRoleAndEmptyScopes|TestIssueRefusesInvalidValidity|TestGenerateCredentialSecretIsRandomAndSized|TestRegistryFileRoundTripIsServerLoadable|TestWriteRegistryFileRefusesInvalidSet|TestWriteRegistryFileRefusesSymlink|TestRevokeInFileDeniesOnReload|TestLoadRegistryFileRefusesLooseMode' -count=1 -v
-
-      - name: credctl builds and refuses a secret on argv
-        run: |
-          cd mcp-server
-          go build ./cmd/credctl
-          # No verifier key configured: the command must fail loudly rather than
-          # mint anything against an empty key.
-          if ./credctl list --registry /nonexistent.json; then
-            echo "credctl accepted an invocation with no verifier key" >&2
-            exit 1
-          fi
-          # An argv password flag must not exist at all (Spec 17 R17-08).
-          if ./credctl issue --help 2>&1 | grep -qE '\-\-(secret|password|key)[ =]'; then
-            echo "credctl exposes a secret-bearing argv flag" >&2
-            exit 1
-          fi
+        run: bash scripts/run_local_security_credential_issuance.sh
 
   # R19-04: mutation-kill control. Copies the module to a scratch directory,
   # confirms the real negative suite PASSES, injects a deterministic bypass
