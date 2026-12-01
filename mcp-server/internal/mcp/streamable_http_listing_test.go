@@ -15,6 +15,7 @@ import (
 
 	"github.com/thearchitectit/guardrail-mcp/internal/auth"
 	"github.com/thearchitectit/guardrail-mcp/internal/config"
+	"github.com/thearchitectit/guardrail-mcp/internal/database"
 )
 
 type listToolsResult struct {
@@ -166,4 +167,31 @@ func TestStreamableHTTPListingSequence(t *testing.T) {
 			t.Fatalf("unauthenticated tools/list status = %d, want 401", code)
 		}
 	})
+}
+
+func TestStreamableHTTPListingTracksEffectiveConditionalStore(t *testing.T) {
+	cfg := &config.Config{SchemaVersion: "1.0", MCPAPIKey: fullPathLegacyKey}
+	s, ts := newFullPathServer(t, cfg, recordsForFullPath())
+	list := func() map[string]bool {
+		code, env := rpcPost(t, ts, "allow-secret", "tools/list", map[string]interface{}{})
+		if code != http.StatusOK {
+			t.Fatalf("tools/list status = %d, want 200", code)
+		}
+		var got listToolsResult
+		if err := json.Unmarshal(env.Result, &got); err != nil {
+			t.Fatalf("decode tools/list: %v", err)
+		}
+		names := make(map[string]bool, len(got.Tools))
+		for _, tool := range got.Tools {
+			names[tool.Name] = true
+		}
+		return names
+	}
+	if list()["configure_webhook"] {
+		t.Fatal("default profile advertised webhook tools without a webhook store")
+	}
+	s.SetWebhookStore(&database.WebhookStore{})
+	if list()["configure_webhook"] {
+		t.Fatal("setter-installed webhook store expanded the constructor's transport registry")
+	}
 }

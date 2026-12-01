@@ -73,11 +73,13 @@ func APIKeyAuthWithRegistry(cfg *config.Config, auditLogger *audit.Logger, regis
 
 			authorizationHeader := c.Request().Header.Get("Authorization")
 			if authorizationHeader == "" {
+				restAuditUnauthenticated(c, auditLogger, method, requestPath, "missing authorization header")
 				return echo.NewHTTPError(http.StatusUnauthorized, "Missing authorization header")
 			}
 
 			parts := strings.SplitN(authorizationHeader, " ", 2)
 			if len(parts) != 2 || strings.ToLower(parts[0]) != "bearer" {
+				restAuditUnauthenticated(c, auditLogger, method, requestPath, "invalid authorization format")
 				return echo.NewHTTPError(http.StatusUnauthorized, "Invalid authorization format, expected 'Bearer <api_key>'")
 			}
 
@@ -270,6 +272,19 @@ func restAuditDecision(c echo.Context, logger *audit.Logger, caller auth.Caller,
 		Kind:          string(action.Kind),
 		Surface:       "rest",
 	}, required)
+}
+
+// restAuditUnauthenticated records a bounded denial when authentication cannot
+// resolve a caller at all. It deliberately accepts only method/path and a
+// fixed reason; the raw Authorization header and any credential-shaped value
+// never enter the structured event.
+func restAuditUnauthenticated(c echo.Context, logger *audit.Logger, method, requestPath, reason string) {
+	if logger == nil {
+		return
+	}
+	_ = restAuditDecision(c, logger, auth.Caller{},
+		auth.ClassifyREST(method, requestPath),
+		auth.Decision{Allow: false, Code: auth.ReasonUnauthenticated, Reason: reason}, false)
 }
 
 // errAuditUnavailable is returned when a required durable audit record cannot

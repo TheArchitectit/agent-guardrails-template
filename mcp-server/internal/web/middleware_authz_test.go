@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"net/http/httptest"
+	"sync"
 	"testing"
 	"time"
 
@@ -49,6 +51,18 @@ func scopedRegistryConfig(t *testing.T, secret, principalID, role string, scopes
 type okAuditStore struct{}
 
 func (okAuditStore) Insert(ctx context.Context, event *database.AuditEvent) error {
+	return nil
+}
+
+type decisionCaptureStore struct {
+	mu     sync.Mutex
+	events []*database.AuditEvent
+}
+
+func (s *decisionCaptureStore) Insert(ctx context.Context, event *database.AuditEvent) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.events = append(s.events, event)
 	return nil
 }
 
@@ -157,6 +171,54 @@ func TestAuthzAdminMutationFailsClosedWithoutAudit(t *testing.T) {
 	code, _ := runAuthWithAudit(cfg, logger, http.MethodDelete, "/api/projects/proj-a", "registered-secret")
 	if code != http.StatusServiceUnavailable {
 		t.Fatalf("admin delete without durable audit: got %d want 503", code)
+	}
+}
+
+// TestAuthzMissingOrMalformedAuthorityIsAudited covers the pre-principal
+// denial branches. The event contains only the classified method/path and a
+// stable reason; the absent or malformed Authorization value is never copied.
+func TestAuthzMissingOrMalformedAuthorityIsAudited(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		header string
+	}{
+		{name: "missing", header: ""},
+		{name: "malformed", header: "Basic opaque-fixture"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			store := &decisionCaptureStore{}
+			logger := audit.NewLoggerWithStore(8, store)
+			e := echo.New()
+			handler := APIKeyAuth(&config.Config{MCPAPIKey: "legacy-mcp-key"}, logger)(func(c echo.Context) error {
+				return c.NoContent(http.StatusOK)
+			})
+			req := httptest.NewRequest(http.MethodPost, "/api/rules", nil)
+			if tc.header != "" {
+				req.Header.Set("Authorization", tc.header)
+			}
+			rec := httptest.NewRecorder()
+			c := e.NewContext(req, rec)
+			c.SetPath("/api/rules")
+			if err := handler(c); err == nil || echoStatus(err) != http.StatusUnauthorized {
+				t.Fatalf("got %v, want unauthorized", err)
+			}
+			logger.Stop()
+			store.mu.Lock()
+			defer store.mu.Unlock()
+			if len(store.events) != 1 {
+				t.Fatalf("got %d audit events, want one", len(store.events))
+			}
+			event := store.events[0]
+			if event.Type != audit.EventAuthzDecision || event.Status != audit.DecisionDeny {
+				t.Fatalf("event type/status = %q/%q", event.Type, event.Status)
+			}
+			if event.Actor != "" || event.Details["credential_id"] != "" {
+				t.Fatalf("unauthenticated event carried identity: actor=%q details=%v", event.Actor, event.Details)
+			}
+			if event.Details["reason"] != "missing authorization header" && event.Details["reason"] != "invalid authorization format" {
+				t.Fatalf("unexpected bounded reason: %v", event.Details["reason"])
+			}
+		})
 	}
 }
 
