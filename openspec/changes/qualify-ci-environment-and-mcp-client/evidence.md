@@ -30,13 +30,32 @@
 
 Event-specific parity and synthetic isolation across AI03, AI04 and AI05 remain separate qualification tasks. Model-backed Codex testing runs only on operator request. Tasks remain unchecked until all associated scenarios pass.
 
+## Shell fixtures on Windows and Linux (2026-12-01)
+
+The first cross-platform candidate passed the Windows fixtures. On the
+registered Linux runner, nine Gitleaks tests failed before reaching the scanner.
+The test harness directly executed the tracked wrapper, whose Git mode is
+`100644`. The production workflow invokes it with Bash.
+[Linux failure receipt](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46744307909/job/142989649347).
+
+The corrected harness invokes Bash explicitly and preserves the mock tool path
+and argument boundaries. A read-only, network-isolated Linux run unpacked the
+files with their Git modes and confirmed the wrapper was mode `644`. The
+original fixture returned nine failures and one pass. All ten tests passed
+on replay with the correction. On native Windows all 26 tests passed across
+Gitleaks isolation, GitLab/Jenkins toolchain checks, release-coverage
+fixtures and credential issuance. The strict OpenSpec 2.2.0 check passed
+all 74 items. The production wrapper and its Git mode have the same object
+and mode at both revisions.
+
 ## Windows TPL-35 release-coverage fixture (local-only, 2026-12-01)
 
 - The Windows fixture harness was corrected narrowly in
-  `tests/test_release_coverage_workflow.py`: `_run` resolves `bash` once with
-  `shutil.which` and passes that resolved executable path to
-  `subprocess.run`. This preserves the existing skip behavior when Bash is not
-  installed and does not modify the workflow, tag, or publication logic.
+  `tests/test_release_coverage_workflow.py`: `_run` resolves the installed
+  Git-for-Windows `bin/bash.exe` (with a filtered PATH fallback) and passes
+  that resolved executable path to `subprocess.run`. This preserves the
+  existing skip behavior when Bash is not installed and does not modify the
+  workflow, tag, or publication logic.
 - With a process-scoped PATH prefix containing Git for Windows `bin` and `usr`
   directories, the bundled Python runner exercised all seven existing fixture
   controls: `annotated-head` (pass), `missing-tag` (expected failure),
@@ -72,6 +91,14 @@ Event-specific parity and synthetic isolation across AI03, AI04 and AI05 remain 
   the help check reads the options registered by the `issue` flag set in
   `mcp-server/cmd/credctl/main.go`. The other 28 named
   security rows remain explicit 1.4 gaps.
+- The configured Linux execution was independently completed on 2026-12-01
+  for source `bfdd7b5aac4d445c2e2ed8f93b16b7d5800003af` in the
+  [credential-issuance hosted job](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46741032135/job/142977954593).
+  The `guardrails-ucs03` Linux x64 runner completed from 20:50:13Z to
+  20:50:22Z; the structured checker printed all ten named tests as passed and
+  the runner completed both credential CLI checks. This is configured Linux
+  evidence for this one row only: it is not an unset-label fallback, fork
+  validation, native-Windows Go execution, or evidence for the other 28 rows.
 
 ## Real MCP image and Codex client on AI05
 

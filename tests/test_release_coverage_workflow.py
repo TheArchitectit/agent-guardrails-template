@@ -127,7 +127,12 @@ def _fixture(path: Path, scenario: str) -> Path:
 
 
 def _run(repo: Path, script: str) -> subprocess.CompletedProcess[str]:
-    bash = shutil.which("bash")
+    candidates = [Path(os.environ.get("ProgramFiles", "")) / "Git" / "bin" / "bash.exe"]
+    found = shutil.which("bash")
+    if found:
+        candidates.append(Path(found))
+    bash = next((str(path) for path in candidates
+                 if path.is_file() and "windows\\system32" not in str(path).lower().replace("/", "\\")), None)
     if bash is None:
         pytest.skip("Bash is required to execute the workflow run block")
     return subprocess.run(
