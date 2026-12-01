@@ -45,6 +45,16 @@ class ProcessLocalProfileTests(unittest.TestCase):
     def test_rejects_boolean_replica(self):
         self.assert_rejected(lambda d: next(x for x in d if x["kind"] == "Deployment")["spec"].update(replicas=True), "replicas=1")
 
+    def test_rejects_malformed_profile_field_types(self):
+        for key, value in (("name", []), ("session_mode", {}), ("strategy", 1),
+                           ("service_session_affinity", False), ("routing", ["cluster-ip"]),
+                           ("hpa", [])):
+            with self.subTest(key=key):
+                profile = deepcopy(self.profile)
+                profile[key] = value
+                with self.assertRaisesRegex(PreflightError, rf"profile {key}"):
+                    preflight(self.documents, profile)
+
     def test_rejects_hpa_max_greater_than_one(self):
         self.assert_rejected(lambda d: next(x for x in d if x["kind"] == "HorizontalPodAutoscaler")["spec"].update(maxReplicas=2), "minReplicas=maxReplicas=1")
 
