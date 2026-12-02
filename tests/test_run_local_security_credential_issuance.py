@@ -89,6 +89,8 @@ def test_structured_receipt_checker_accepts_exact_uncached_ten_test_pass():
                                 capture_output=True, text=True, check=False)
         assert result.returncode == 0
         assert "10 named" in result.stdout
+        verified = [line for line in result.stdout.splitlines() if line.startswith("CREDENTIAL_TEST_PASS ")]
+        assert verified == [f"CREDENTIAL_TEST_PASS {AUTH_PACKAGE} {name}" for name in EXPECTED]
 
 
 def test_shell_runner_end_to_end_rejects_false_green_cli_and_receipt_controls():

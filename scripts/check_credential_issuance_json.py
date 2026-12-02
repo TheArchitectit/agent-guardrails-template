@@ -5,7 +5,7 @@ import json
 import sys
 
 
-EXPECTED = {
+EXPECTED = (
     "TestIssuedCredentialResolvesThroughTheRealRegistry",
     "TestIssuedRecordCarriesNoSecret",
     "TestIssueRefusesUnknownRoleAndEmptyScopes",
@@ -16,7 +16,7 @@ EXPECTED = {
     "TestWriteRegistryFileRefusesSymlink",
     "TestRevokeInFileDeniesOnReload",
     "TestLoadRegistryFileRefusesLooseMode",
-}
+)
 
 
 def main(path):
@@ -34,13 +34,16 @@ def main(path):
                 passed.add(name)
             elif event.get("Action") in {"fail", "skip"}:
                 problems.append(f"{event['Action']} result: {name}")
-    missing = EXPECTED - passed
+    missing = set(EXPECTED) - passed
     if missing:
         problems.append("missing test results: " + ", ".join(sorted(missing)))
     if problems:
         print("error: structured credential issuance receipt is not a complete ten-test pass", file=sys.stderr)
         print("\n".join(problems), file=sys.stderr)
         return 1
+    package = "github.com/thearchitectit/guardrail-mcp/internal/auth"
+    for name in EXPECTED:
+        print(f"CREDENTIAL_TEST_PASS {package} {name}")
     print(f"PASS: {len(passed)} named credential issuance tests")
     return 0
 
