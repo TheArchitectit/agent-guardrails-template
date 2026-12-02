@@ -67,6 +67,7 @@ output, which is outside both canonical local wrappers.
 The current suite verifies Docker build-context transport; it does not build
 the production MCP image or prove a Codex connection. The associated work and
 evidence are tracked in the [OpenSpec change](../../openspec/changes/qualify-ci-environment-and-mcp-client/proposal.md).
+The [real-image qualification](../../openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) records the separate rootless local build, hosted build, and UCS03 submission to the AI05 worker.
 
 To exercise an already-running, disposable MCP server through a real Codex
 client, forward its test endpoint to loopback and run

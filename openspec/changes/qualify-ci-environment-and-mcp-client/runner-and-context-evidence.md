@@ -67,3 +67,12 @@ comparison. This newer evidence does not revise the historical v3.8.16 result
 above.
 [UCS03 job and log](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46807235204/job/143208214033)
 · [Redacted scanner artifact](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46807235204/artifacts/15569251719)
+
+## Owner repository direct push and offline foreign-head matrix
+
+The exact-source owner receipts, current and pinned reusable-workflow guard
+results, and the remaining live consumer-event gap are recorded in the
+[task 1.3 evidence](evidence-2026-12-02-owner-push.md#task-13a-owner-runner-and-static-fork-guard).
+The [per-job matrix](fork-guard-matrix.md) is offline expression evaluation
+only. It supplements the historical fork-event record above; it does not
+replace the consumer live-event acceptance criterion.

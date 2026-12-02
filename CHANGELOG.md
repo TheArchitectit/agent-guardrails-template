@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.19] - 2026-12-02
+
+### Documentation
+
+- Record the production MCP image builds and deterministic protocol checks on
+  AI05, GitHub-hosted Linux, and the UCS03 CI path into an isolated AI05 VM.
+- Link the AI05 review of synthetic markers in the final image layers and
+  logs, and the offline fork-guard results for the private runner fleet.
+  The OpenSpec tracks the outstanding live consumer fork check.
+
 ## [3.8.18] - 2026-12-02
 
 ### Documentation
