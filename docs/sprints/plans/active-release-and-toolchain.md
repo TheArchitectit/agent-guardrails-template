@@ -30,12 +30,7 @@ proposal explicitly requires them.
 - **Model / effort:** Sol for artifact identity and workflow logic; Luna for report formats and negative fixtures; Astra may assist with a design critique, but lead agent owns the contract/signoff. **12–20 person-hours**, excluding artifact-store policy changes.
 
 <a id="release-tpl35-publish-approved-main"></a>
-### 3. `release-tpl35-publish-approved-main`
+### 3. `release-tpl35-publish-approved-main` — closed
 
-- **OpenSpec:** [proposal](../../../openspec/changes/release-tpl35-publish-approved-main/proposal.md) · [tasks](../../../openspec/changes/release-tpl35-publish-approved-main/tasks.md) · [release metadata delta](../../../openspec/changes/release-tpl35-publish-approved-main/specs/release-metadata-delivery/spec.md)
-- **Source task state:** isolated matching/stale-tag tests (`1.2`, `2.1`, `2.2`) are checked at the base; only `1.1` remains unchecked.
-- **Remaining work:** after a release version/notes are approved under project policy, update `VERSION` and `CHANGELOG.md` for the reviewed commit; retain the existing tag-at-HEAD check; validate an isolated matching candidate. Actual tag creation and publication remain a separate release-owner operation and are not part of this plan.
-- **Dependencies:** approved release version and notes; reviewed target commit; current release coverage implementation. Source explicitly prohibits weakening the tag-at-HEAD test or contacting a remote from its isolated test fixtures.
-- **Owner / independent check:** Team 12 Release Manager owns metadata coordination and actual release operation; Team 7 Technical Writer prepares changelog; Team 10 QA reruns matching/stale/lightweight/missing-note fixtures; Team 5 validates the existing release workflow remains unchanged.
-- **Acceptance / evidence:** `VERSION`, changelog, and annotated tag identify the same reviewed candidate in an isolated test; missing/lightweight/stale tag or missing notes fails; no real tag or publication is created by the test.
-- **Model / effort:** Luna for metadata/changelog mechanics and test receipts; Sol only if a test fixture fails; lead agent reviews candidate alignment. **2–4 person-hours** for `1.1` and final evidence, excluding release decision and actual publication.
+- **OpenSpec:** [archived proposal](../../../openspec/changes/archive/2026-12-02-release-tpl35-publish-approved-main/proposal.md) · [tasks](../../../openspec/changes/archive/2026-12-02-release-tpl35-publish-approved-main/tasks.md) · [release metadata delta](../../../openspec/changes/archive/2026-12-02-release-tpl35-publish-approved-main/specs/release-metadata-delivery/spec.md) · [release evidence](../../../openspec/changes/archive/2026-12-02-release-tpl35-publish-approved-main/evidence.md)
+- **Closure:** v3.8.15 was published from reviewed commit `2cdc679933d7607ff9f89be1cbf89534824c5cf7`, with annotated tag object `fc0ede349cabc102adc50a262ba639e80f9c44de`. Release Coverage, Release Published, and the signed AI05 per-build acceptance receipt succeeded. The earlier v3.8.11 mismatch remains historical; details and public run links are in the archived evidence.
