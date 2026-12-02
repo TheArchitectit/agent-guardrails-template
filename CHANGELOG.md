@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.17] - 2026-12-01
+
+### Documentation
+
+- Record the Docker CLI build-context test on AI03, AI04, and AI05 with
+  per-host logs and checksums for the v3.8.16 source.
+- Link the UCS03 trusted-main isolation check and Go advisory results. The
+  qualification record identifies the fork PR and advisory evidence still
+  needed to complete the cross-environment review.
+
 ## [3.8.16] - 2026-12-01
 
 ### Added

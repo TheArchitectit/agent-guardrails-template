@@ -1,0 +1,16 @@
+requested_host=ai05
+reported_host=ai05
+source_sha=d755cb3be051d803b2ff3536b54ba468dfff70df
+Docker version 29.2.1, build a5c7197
+Python 3.12.12
+test_temp_base=/tmp/guardrails-context-ai05-20261201-NbZkos/test-tmp
+1f28b2a439570185d1d30b349db91b0f3aecef22a6eda949d45c8d86f6ca25f0  tests/test_mcp_docker_context_transport.py
+e33fd444eba2ea0eae119c4db125b94fc73e9f7190be32b01317fd824d266db8  tests/mcp_docker_context_fixture.py
+80d0412c8c6668cdbed8205e15a306db5d04a63e21b3d2e0a55e34f7c0a64f2f  mcp-server/.dockerignore
+test_docker_cli_transmits_filtered_context_archive_without_engine (test_mcp_docker_context_transport.DockerClientContextTransportTests.test_docker_cli_transmits_filtered_context_archive_without_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.546s
+
+OK
+test_temp_cleanup=PASS (empty)

@@ -71,6 +71,7 @@ and local validation](docs/ci/workflows.md) and [per-build worker](docs/ci/guard
 The [OpenSpec index](openspec/INDEX.md) lists the canonical specifications,
 active proposals, archived changes, and audit records, including the proposed
 [CI environment and MCP client qualification](openspec/changes/qualify-ci-environment-and-mcp-client/proposal.md).
+The [v3.8.16 lab record](openspec/changes/qualify-ci-environment-and-mcp-client/runner-and-context-evidence.md) links the UCS03 runner checks and Docker context results for AI03, AI04, and AI05.
 The [OpenSpec sprint plans](docs/sprints/plans/README.md) map specifications and
 proposals to agent roles, coding-platform qualification, model guidance, and
 estimated effort.

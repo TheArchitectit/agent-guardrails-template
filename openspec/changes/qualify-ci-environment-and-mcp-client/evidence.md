@@ -1,5 +1,7 @@
 # Evidence
 
+The [v3.8.16 qualification record](runner-and-context-evidence.md) links the UCS03 trusted-main and regression jobs, the outstanding fork PR evidence, and the Docker CLI context logs for AI03, AI04, and AI05.
+
 ## Hosted runner selector default
 
 - Proof repository: [TheArchitectit/ci-runner-selector-proof-20261127](https://github.com/TheArchitectit/ci-runner-selector-proof-20261127) (public, isolated, contains only the selector proof workflow).

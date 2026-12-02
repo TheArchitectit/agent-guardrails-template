@@ -4,11 +4,11 @@
 
 - [x] 1.1 Inventory every deterministic check in the nine workflows and map it to a local command and hosted/self-hosted job; record prerequisites, supported versions, event-only behavior, and artifact-only behavior. See [parity matrix](parity-matrix.md); the named security rows have [three-environment receipts](security-row-parity.md).
 - [x] 1.2 Run the exact `CI_RUNNER_LABELS` unset fallback expression in an isolated public GitHub repository and verify the assigned runner is GitHub-hosted `ubuntu-latest`; receipt: [`evidence.md`](evidence.md).
-- [ ] 1.3 Exercise the configured `CI_RUNNER_LABELS` value on the registered UCS03 pool and verify fork pull requests remain ineligible for private-runner assignment. Retain the static R19-13 tests and trusted-main checks.
+- [ ] 1.3 Exercise the configured `CI_RUNNER_LABELS` value on the registered UCS03 pool and verify fork pull requests remain ineligible for private-runner assignment. Retain the static R19-13 tests and trusted-main checks. [UCS03 results and outstanding fork evidence](runner-and-context-evidence.md#configured-runner-and-fork-pr-evidence)
 - [ ] 1.4 Reconcile local, GitHub-hosted, and UCS03 check results. Add missing parity commands only where the source workflows require them. Preserve GitHub-only event comments, artifacts, attestations, and publication semantics.
   - [x] 1.4a Run all 29 named security checks on the same checkout locally on AI05, on default GitHub-hosted Linux, and on UCS03. Match every row, package, test, subtest, and outcome. [Results and job logs](security-row-parity.md)
-  - [ ] 1.4b Reconcile the other deterministic gates and document any outstanding local advisory differences listed in the [parity matrix](parity-matrix.md).
-- [ ] 1.5 Qualify synthetic context isolation on AI03, AI04, and AI05 in unique temporary paths; assert exclusions and required inputs without host sockets, privileged execution, or runner changes.
+  - [ ] 1.4b Reconcile the other deterministic gates and document any outstanding local advisory differences listed in the [parity matrix](parity-matrix.md). [Verified UCS03 advisory result](runner-and-context-evidence.md#go-advisory-evidence)
+- [x] 1.5 Qualify synthetic context isolation on AI03, AI04, and AI05 in unique temporary paths. All three Docker clients passed the exclusion and required-input checks through a loopback receiver. [Host logs and checksums](runner-and-context-evidence.md#docker-build-context-on-the-three-lab-hosts)
 
 ## 2. Build and exercise the real MCP image
 
