@@ -33,6 +33,27 @@ opt-in requires the selected engine and daemon to be available. The command
 only checks engine availability; the test owns any temporary resources it
 creates. No engine command runs by default.
 
+## Named security checks
+
+From the repository root, run the same 29 security checks that Team Validation
+runs as individual jobs. The local command reads the job steps from the
+checked-out workflow, including the exact Go packages, test filters and CLI
+checks. It requires Bash, Git, Python 3 with PyYAML, and the Go toolchain
+declared in `mcp-server/go.mod`. Allow space for the Go caches and temporary
+test fixtures.
+
+```bash
+python3 scripts/run_local_security_matrix.py --list
+python3 scripts/run_local_security_matrix.py
+python3 scripts/run_local_security_matrix.py security-matrix-credential-issuance
+```
+
+The first command lists the job IDs. The second runs the full matrix. The last
+runs one named job. Each row has its own start and result in the log. Save the
+output and the checkout SHA when comparing runs.
+
+## Event and image checks
+
 Use [local event gates](local-event-gates.md) with an explicit push or pull
 request commit range to run the event-scoped secret and lint checks locally.
 Neither command creates GitHub comments or artifacts, or attests a remote runner.

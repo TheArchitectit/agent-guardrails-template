@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.16] - 2026-12-01
+
+### Added
+
+- Run all 29 named Team Validation security checks from a local checkout, or
+  select a single job by name. The command uses the packages, filters, and
+  CLI checks in the GitHub Actions workflow.
+- Credential issuance reports each verified Go test identity so reviewers
+  can compare the results across local, hosted, and self-hosted runs.
+- The OpenSpec index links the release evidence for v3.8.15.
+
 ## [3.8.15] - 2026-11-27
 
 ### Added
