@@ -28,7 +28,7 @@ The repository SHALL map each deterministic workflow gate to a local command and
 
 ### Requirement: Runner selection is verified with missing and configured variables
 
-Jobs SHALL use the approved `CI_RUNNER_LABELS` selector with a GitHub-hosted default when the variable is unset. Verification SHALL exercise the exact expression on GitHub Actions with the variable absent and with the trusted configured runner labels, and SHALL retain fork guards before private-runner assignment.
+Jobs SHALL use `CI_RUNNER_LABELS` with an `ubuntu-latest` default and guard private runners before assignment. Qualification SHALL verify actual hosted and configured runner placement, evaluate owner and consumer fork guards offline, and retain evidence from a live consumer fork event.
 
 #### Scenario: Variable absent
 
@@ -40,10 +40,22 @@ Jobs SHALL use the approved `CI_RUNNER_LABELS` selector with a GitHub-hosted def
 - **WHEN** an administrator configures the approved runner-label JSON for trusted repository workflows
 - **THEN** the job uses the selected runner and its receipt identifies the actual registered runner
 
-#### Scenario: Fork pull request
+#### Scenario: Synthetic foreign-head guard evaluation
 
-- **WHEN** a fork-origin pull request could otherwise select a private self-hosted runner
-- **THEN** the job-level guard prevents assignment to that private runner, while trusted same-repository events retain their existing checks
+- **WHEN** the regression evaluates each affected job with synthetic same-repository and fork-origin pull-request payloads
+- **THEN** the foreign-head job is ineligible before private-runner assignment, while the same-repository PR and trusted direct-push jobs remain eligible
+- **AND** the receipt identifies the offline fixture and does not claim a live fork event or execute pull-request code
+
+#### Scenario: Manual-only worker caller
+
+- **WHEN** a reusable worker caller is restricted to `workflow_dispatch` and a pull request triggers its workflow
+- **THEN** the caller remains ineligible for both same-repository and foreign-head pull requests, and the actual worker runs only on the declared manual event
+
+#### Scenario: Consumer fork event
+
+- **WHEN** a consumer enables the workflows and a real fork-origin pull request triggers them
+- **THEN** every affected private job is skipped before runner assignment
+- **AND** the receipt identifies the consumer configuration and event, without executing pull-request code on a private runner
 
 ### Requirement: Synthetic isolation tests do not depend on host Docker access
 
