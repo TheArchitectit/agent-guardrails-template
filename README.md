@@ -63,6 +63,8 @@ Some tests require Linux facilities or configured services. Record skipped or en
 
 For the repository-wide local CI entry point, including the Python and Go
 inventories and deterministic policy gates, see [local validation](docs/ci/local-validation.md).
+Run `python3 scripts/run_local_security_matrix.py` for the 29 named Team Validation
+security checks. Pass a job ID to run just that row. [Command and prerequisites](docs/ci/local-validation.md#named-security-checks)
 For workflow triggers, runner selection, event-specific checks, GitHub-only
 evidence, and the lab’s signed per-build worker check, see [CI workflows
 and local validation](docs/ci/workflows.md) and [per-build worker](docs/ci/guardrails-per-build-worker.md).
