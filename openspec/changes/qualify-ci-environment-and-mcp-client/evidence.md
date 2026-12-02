@@ -1,5 +1,7 @@
 # Evidence
 
+The [v3.8.16 qualification record](runner-and-context-evidence.md) links the CI-HOST-A trusted-main and regression jobs, the outstanding fork PR evidence, and the Docker CLI context logs for LAB-HOST-3, LAB-HOST-4, and LAB-HOST-5.
+
 ## Hosted runner selector default
 
 - Proof repository: [TheArchitectit/ci-runner-selector-proof-20261127](https://github.com/TheArchitectit/ci-runner-selector-proof-20261127) (public, isolated, contains only the selector proof workflow).
