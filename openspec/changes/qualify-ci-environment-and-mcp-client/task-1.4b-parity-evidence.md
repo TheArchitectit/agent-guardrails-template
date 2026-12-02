@@ -73,9 +73,8 @@ ran on `ucs03-guardrails-spare2` / `devgate-runner-ucs03-guardrails-spare2`,
 with Go 1.26.11 linux/amd64 and Python 3.11.18. All 13 classifier fixtures
 passed; the scanner analyzed 35 roots and produced the same 0/0/4 reachability
 counts. The [redacted summary artifact](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46811848318/artifacts/15571402947)
-was downloaded and its SHA-256 matched the GitHub API digest:
-`8b8b540d6964968bf013b94b47b9691f21d42b4a409dbdb1b3deb80b0407e8bf`.
-The artifact omits traces and source locations. The UCS03 Go advisory job log
+was downloaded, and its archive matched the digest reported for the artifact by
+GitHub. It omits traces and source locations. The UCS03 Go advisory job log
 SHA-256 is `f005722d74558df9a8469df6d76ebe4d3ed1907834ecf1e6a18d3e5d81af9a9b`.
 
 ## GitHub-hosted default-fallback execution
