@@ -81,6 +81,8 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
+**27 active proposals**
+
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
 - [audit-javascript-dev-dependencies](changes/audit-javascript-dev-dependencies/proposal.md) · [tasks](changes/audit-javascript-dev-dependencies/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#audit-javascript-dev-dependencies)
@@ -94,7 +96,7 @@ These directories contain proposals still outside the archive. Directory placeme
 - [ops02-verify-external-consumer](changes/ops02-verify-external-consumer/proposal.md) · [tasks](changes/ops02-verify-external-consumer/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#ops02-verify-external-consumer)
 - [ops03-verify-multi-instance-revocation](changes/ops03-verify-multi-instance-revocation/proposal.md) · [tasks](changes/ops03-verify-multi-instance-revocation/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#ops03-verify-multi-instance-revocation)
 - [ops04-rehearse-operational-recovery](changes/ops04-rehearse-operational-recovery/proposal.md) · [tasks](changes/ops04-rehearse-operational-recovery/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#ops04-rehearse-operational-recovery)
-- [qualify-ci-environment-and-mcp-client](changes/qualify-ci-environment-and-mcp-client/proposal.md) · [tasks](changes/qualify-ci-environment-and-mcp-client/tasks.md) · [worker receipts](changes/qualify-ci-environment-and-mcp-client/evidence.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-ci-environment-and-mcp-client)
+- [qualify-ci-environment-and-mcp-client](changes/qualify-ci-environment-and-mcp-client/proposal.md) · [tasks](changes/qualify-ci-environment-and-mcp-client/tasks.md) · [worker receipts](changes/qualify-ci-environment-and-mcp-client/evidence.md) · [security-row parity](changes/qualify-ci-environment-and-mcp-client/security-row-parity.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-ci-environment-and-mcp-client)
 - [qualify-jetbrains-plugin-compatibility](changes/qualify-jetbrains-plugin-compatibility/proposal.md) · [tasks](changes/qualify-jetbrains-plugin-compatibility/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-jetbrains-plugin-compatibility)
 - [reconcile-devgate-pin-ownership](changes/reconcile-devgate-pin-ownership/proposal.md) · [tasks](changes/reconcile-devgate-pin-ownership/tasks.md) · [sprint plan](../docs/sprints/plans/active-release-and-toolchain.md#reconcile-devgate-pin-ownership)
 - [reconcile-team-cli-output-contract](changes/reconcile-team-cli-output-contract/proposal.md) · [tasks](changes/reconcile-team-cli-output-contract/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#reconcile-team-cli-output-contract)
@@ -112,6 +114,8 @@ These directories contain proposals still outside the archive. Directory placeme
 - [verify-semantic-conformance-evidence](changes/verify-semantic-conformance-evidence/proposal.md) · [tasks](changes/verify-semantic-conformance-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#verify-semantic-conformance-evidence)
 
 ## Archived changes
+
+**37 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 

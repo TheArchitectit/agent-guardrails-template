@@ -89,11 +89,11 @@ and mode at both revisions.
   pass. The focused source-parity and shell-mock tests passed 6/6. The
   missing-key diagnostic is the exact `main.go:208-211` error contract, and
   the help check reads the options registered by the `issue` flag set in
-  `mcp-server/cmd/credctl/main.go`. The other 28 named
-  security rows remain explicit 1.4 gaps.
+  `mcp-server/cmd/credctl/main.go`. At this point the other 28 named security rows still lacked local receipts.
+  The [three-environment comparison](security-row-parity.md) records the subsequent qualification.
 - The configured Linux execution was independently completed on 2026-12-01
   for source `bfdd7b5aac4d445c2e2ed8f93b16b7d5800003af` in the
-  [credential-issuance hosted job](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46741032135/job/142977954593).
+  [credential-issuance UCS03 job](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46741032135/job/142977954593).
   The `guardrails-ucs03` Linux x64 runner completed from 20:50:13Z to
   20:50:22Z; the structured checker printed all ten named tests as passed and
   the runner completed both credential CLI checks. This is configured Linux

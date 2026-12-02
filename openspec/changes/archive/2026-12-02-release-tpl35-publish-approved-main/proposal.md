@@ -1,15 +1,16 @@
-# TPL-35 release publication and closure
+# Proposal
+
+> Historical proposal drafted 2026-11-25; original rationale and decisions are retained below. The v3.8.15 closure and release evidence (published 2026-12-02 UTC) are recorded in [evidence.md](evidence.md).
 
 ## Why
 
-The 2026-11-25 release rehearsal found that main did not match the then-current v3.8.11 annotated tag. That observation is historical. Release v3.8.15 has since been published from the reviewed main commit and its release checks and tag-bound acceptance evidence passed.
+Release Coverage run `45556758733` on main `943bcf6` correctly reports that HEAD is not release `v3.8.11` at `c7c4044`, where VERSION and its annotated tag point. The current gate enforces the declared tag-at-HEAD contract; approved release metadata and the authorized release operation are pending.
 
 ## What Changes
 
-- Record the released version, exact commit and annotated tag object, public release URL, and successful release workflow jobs.
-- Record the signed AI05 per-build acceptance receipt produced for the v3.8.15 tag.
-- Preserve the earlier v3.8.11 mismatch as historical evidence rather than current release status.
-- Close the release preparation and authorized publication follow-up based on the supplied release evidence.
+- Prepare VERSION and changelog metadata for the approved commit under project policy.
+- Test the existing gate with isolated matching and stale-tag fixtures without modifying real refs or publishing.
+- Keep actual tag creation and publication separate as an authorized release-owner follow-up; do not weaken Release Coverage.
 
 ## Capabilities
 
@@ -23,4 +24,4 @@ None.
 
 ## Impact
 
-This is a release evidence and traceability update. It does not change implementation or release workflows.
+Affects VERSION, CHANGELOG, and release-coverage test procedures. Tests must not create a tag or release in the real repository or contact a remote. No implementation or release action is included in this planning package.

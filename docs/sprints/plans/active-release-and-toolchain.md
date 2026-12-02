@@ -1,8 +1,9 @@
 # Active plans: release and toolchain integrity
 
-Three active OpenSpec changes govern version selection, conformance-report
-retention, and release metadata. The source proposals keep real publication
-operations separate from local tests; this plan preserves that boundary.
+Two active OpenSpec changes govern release conformance-report retention and
+DevGate pin ownership. The closed TPL-35 release record remains here for
+traceability. The source proposals keep real publication operations separate
+from local tests; this plan preserves that boundary.
 
 The lead agent owns design choices and final signoff. Team assignments below
 are implementation and independent-validation lanes, not extra approval

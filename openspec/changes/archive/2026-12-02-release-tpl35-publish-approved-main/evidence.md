@@ -2,7 +2,7 @@
 
 ## Historical rehearsal (2026-11-25)
 
-The initial release rehearsal observed that main was not release `v3.8.11` at `c7c4044`, where `VERSION` and its annotated tag pointed. This was the state at that time, not the current release status. The isolated release-coverage harness recorded 7 passing tests, including the matching annotated-tag fixture and expected failures for missing tag, lightweight tag, stale tag, missing changelog heading, and mixed generated/product changes with a stale tag. It made no changes to real refs and did not publish. Strict validation of the active change was recorded as valid at that time.
+The initial release rehearsal observed that main was not release `v3.8.11` at `c7c4044`, where `VERSION` and its annotated tag pointed. The isolated release-coverage harness recorded 7 passing tests, including the matching annotated-tag fixture and expected failures for missing tag, lightweight tag, stale tag, missing changelog heading, and mixed generated/product changes with a stale tag. It made no changes to real refs and did not publish. Strict validation of the active change was recorded as valid at that time.
 
 ## Published release (2026-12-02 UTC)
 
@@ -13,7 +13,7 @@ The initial release rehearsal observed that main was not release `v3.8.11` at `c
 - Public release: [v3.8.15](https://github.com/TheArchitectit/agent-guardrails-template/releases/tag/v3.8.15)
 - Release notes match the changelog: yes
 
-The public run pages below link directly to each completed job, where GitHub exposes its job logs. All runs and jobs completed successfully on the exact reviewed commit. Runner and machine names are recorded from the verified evidence bundle.
+The public run pages below link directly to each completed job, where GitHub exposes its job logs. Release Coverage passed on attempt 2 after the tag was published. All five jobs in the table passed on the reviewed commit. Runner and machine names are recorded from the verified evidence bundle.
 
 | Workflow / job | Run | Direct job/log page | Runner | Machine | Result |
 |---|---:|---|---|---|---|
@@ -29,4 +29,4 @@ The successful per-build acceptance run `46803457635`, attempt 1, produced a sig
 
 The receipt records image digest `sha256:897b48fe24d1b86d6b67164c31b6f6427854af976f2bb5f3ce51a9580287ab0a`, a successful protocol initialize, 50 listed tools, and 9 benign results from `guardrail_advisor_list`. It records cleanup of the created resource. This was deterministic, model-free acceptance: the signed receipt reports `codex: not-run`. It was signed at **2026-12-01 9:37:51 PM CST** (2026-12-02 03:37:51 UTC) and verified against the checked public key (DER SHA-256 `d9eead7e57a06b046c9cb872e185bd4d28b8aa19113c1800419c768bed6bc0eb`). Receipt SHA-256: `4aa8bcdcfb120267e4bc89ac888bb387854b1d4c3e395c33535f45bb4d6ef5b3`.
 
-The supplied machine-readable release checks and verified receipt were reviewed from the release evidence bundle. No private key, credential, or internal service URL is included here.
+The archive retains the [original signed receipt](v3.8.15-signed-receipt.json) after the Actions artifact expires.

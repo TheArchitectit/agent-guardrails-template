@@ -15,6 +15,12 @@ The repository SHALL map each deterministic workflow gate to a local command and
 - **WHEN** a supported CI environment runs the required validation suite
 - **THEN** the receipt identifies every required gate, its command, environment, tool versions, result, and any explicitly unavailable prerequisite
 
+#### Scenario: Named security jobs select the same tests in three environments
+
+- **WHEN** the named Team Validation security checks run from the same source revision locally, on a default GitHub-hosted runner, and on the configured UCS03 pool
+- **THEN** the comparison identifies each job, Go package, test and subtest, confirms that their outcomes match, and links both CI environments to their runner evidence
+- **AND** a missing job, empty test selection, skipped test, cached package result, failed check, or mismatched test identity prevents a passing parity result
+
 #### Scenario: GitHub-only evidence
 
 - **WHEN** a check depends on GitHub events, PR comments, Actions artifacts, repository variables, branch settings, release publication, or remote-runner attestations
