@@ -151,7 +151,7 @@ The table records each tracked change at the audited revision. Task totals come 
 | [reconcile-devgate-pin-ownership](../changes/reconcile-devgate-pin-ownership/tasks.md) | Active | 0/4 | 1 | — |
 | [reconcile-platform-current-state](../changes/archive/2026-11-25-reconcile-platform-current-state/tasks.md) | Archived | 4/4 | 1 | [Receipt](../changes/archive/2026-11-25-reconcile-platform-current-state/evidence.md) |
 | [release-gate-conformance-reports](../changes/release-gate-conformance-reports/tasks.md) | Active | 0/3 | 2 | — |
-| [release-tpl35-publish-approved-main](../changes/release-tpl35-publish-approved-main/tasks.md) | Active | 0/4 | 1 | — |
+| [release-tpl35-publish-approved-main](../changes/archive/2026-12-02-release-tpl35-publish-approved-main/tasks.md) | Active | 0/4 | 1 | — |
 | [trace-action-and-ingress-boundaries](../changes/trace-action-and-ingress-boundaries/tasks.md) | Active | 0/4 | 2 | — |
 | [use-timezone-aware-python-utc](../changes/archive/2026-11-25-use-timezone-aware-python-utc/tasks.md) | Active | 0/3 | 1 | — |
 | [verify-sandbox-runtime-conformance](../changes/verify-sandbox-runtime-conformance/tasks.md) | Active | 0/6 | 1 | — |

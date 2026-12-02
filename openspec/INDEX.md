@@ -11,7 +11,7 @@
 
 ## Canonical specifications
 
-**46 specs** — CLOSED 19 | PARTIAL 0 | OPEN 0 | UNKNOWN 27
+**47 specs** — CLOSED 20 | PARTIAL 0 | OPEN 0 | UNKNOWN 27
 
 | Spec path | Title | Status | Evidence |
 |---|---|---|---|
@@ -53,6 +53,7 @@
 | [`python-utc-timestamps/spec.md`](specs/python-utc-timestamps/spec.md) | python-utc-timestamps Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-quality-evidence.md#python-utc-timestamps) |
 | [`regression-guard-committed-diff/spec.md`](specs/regression-guard-committed-diff/spec.md) | regression-guard-committed-diff Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-platform-ci.md#regression-guard-committed-diff) |
 | [`regression-guard-step-output/spec.md`](specs/regression-guard-step-output/spec.md) | regression-guard-step-output Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-platform-ci.md#regression-guard-step-output) |
+| [`release-metadata-delivery/spec.md`](specs/release-metadata-delivery/spec.md) | release-metadata-delivery Specification | **CLOSED** | Status: CLOSED (EXERCISED 1); [v3.8.15 release evidence](changes/archive/2026-12-02-release-tpl35-publish-approved-main/evidence.md)  [Plan](../docs/sprints/plans/canonical-plan-platform-ci.md#release-metadata-delivery) |
 | [`sandbox-conformance-and-evidence/spec.md`](specs/sandbox-conformance-and-evidence/spec.md) | Sandbox Conformance and Evidence | **CLOSED** | Status: CLOSED (EXERCISED 2)  [Plan](../docs/sprints/plans/canonical-plan-security-conformance.md#sandbox-conformance-and-evidence) |
 | [`sandbox-isolation-levels/spec.md`](specs/sandbox-isolation-levels/spec.md) | Sandbox Isolation Levels | **CLOSED** | Status: CLOSED (EXERCISED 3)  [Plan](../docs/sprints/plans/canonical-plan-security-conformance.md#sandbox-isolation-levels) |
 | [`semantic-filtering-categories-and-actions/spec.md`](specs/semantic-filtering-categories-and-actions/spec.md) | Semantic Filtering Categories and Actions | **CLOSED** | Status: CLOSED (EXERCISED 3)  [Plan](../docs/sprints/plans/canonical-plan-security-conformance.md#semantic-filtering-categories-and-actions) |
@@ -73,7 +74,7 @@
   a documentation gap, not a claim that the work is unfinished.
 
 The audit snapshot at `943bcf6` contained 15 specs (the eight verbose paths and
-seven short paths). This inventory contains 46 paths as archived changes added specifications;
+seven short paths). This inventory contains 47 paths as archived changes added specifications;
 every added path remains independently listed.
 See the [2026-11-25 template inventory evidence](changes/archive/2026-11-25-inv01-canonical-openspec-inventory/evidence.md)
 for the count reconciliation and the historically distinct AIGGP specs.
@@ -98,7 +99,6 @@ These directories contain proposals still outside the archive. Directory placeme
 - [reconcile-devgate-pin-ownership](changes/reconcile-devgate-pin-ownership/proposal.md) · [tasks](changes/reconcile-devgate-pin-ownership/tasks.md) · [sprint plan](../docs/sprints/plans/active-release-and-toolchain.md#reconcile-devgate-pin-ownership)
 - [reconcile-team-cli-output-contract](changes/reconcile-team-cli-output-contract/proposal.md) · [tasks](changes/reconcile-team-cli-output-contract/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#reconcile-team-cli-output-contract)
 - [release-gate-conformance-reports](changes/release-gate-conformance-reports/proposal.md) · [tasks](changes/release-gate-conformance-reports/tasks.md) · [sprint plan](../docs/sprints/plans/active-release-and-toolchain.md#release-gate-conformance-reports)
-- [release-tpl35-publish-approved-main](changes/release-tpl35-publish-approved-main/proposal.md) · [tasks](changes/release-tpl35-publish-approved-main/tasks.md) · [sprint plan](../docs/sprints/plans/active-release-and-toolchain.md#release-tpl35-publish-approved-main)
 - [tpl43-windows-cold-start-acceptance](changes/tpl43-windows-cold-start-acceptance/proposal.md) · [tasks](changes/tpl43-windows-cold-start-acceptance/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#tpl43-windows-cold-start-acceptance)
 - [tpl44-pi-consumer-runtime-evidence](changes/tpl44-pi-consumer-runtime-evidence/proposal.md) · [tasks](changes/tpl44-pi-consumer-runtime-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#tpl44-pi-consumer-runtime-evidence)
 - [tpl45-policy-pack-activation-evidence](changes/tpl45-policy-pack-activation-evidence/proposal.md) · [tasks](changes/tpl45-policy-pack-activation-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#tpl45-policy-pack-activation-evidence)
@@ -151,6 +151,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-11-26-package-team-cli-python-backend](changes/archive/2026-11-26-package-team-cli-python-backend/proposal.md)
 - [2026-11-26-pkg02-align-pi-package-name](changes/archive/2026-11-26-pkg02-align-pi-package-name/proposal.md)
 - [2026-11-26-tpl55-reconcile-audit-work-item-identifiers](changes/archive/2026-11-26-tpl55-reconcile-audit-work-item-identifiers/proposal.md)
+- [2026-12-02-release-tpl35-publish-approved-main](changes/archive/2026-12-02-release-tpl35-publish-approved-main/proposal.md) · [tasks](changes/archive/2026-12-02-release-tpl35-publish-approved-main/tasks.md) · [evidence](changes/archive/2026-12-02-release-tpl35-publish-approved-main/evidence.md)
 
 ## Audit records
 

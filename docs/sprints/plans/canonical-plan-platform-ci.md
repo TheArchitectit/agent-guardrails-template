@@ -142,3 +142,14 @@
 - **Evidence:** record exact revision, commands, tool versions, scenario outcomes, and logs or hashes in the owning change/evidence file; explicitly mark unavailable environments and failed checks. UNKNOWN remains UNKNOWN until source-backed implementation and test evidence justify a status update.
 - **Ownership:** Platform (lead); Security (threat-boundary review); QA (acceptance). **Coding-platform scope:** Editor-neutral source/CI behavior; no platform runtime compatibility claim.
 - **Models/time:** Execution and evidence: Luna (1–2h); lead decision and sign-off: 0.5–1h). Estimate excludes unavailable approvals or infrastructure.
+
+
+<a id="release-metadata-delivery"></a>
+### [release-metadata-delivery](../../../openspec/specs/release-metadata-delivery/spec.md) — CLOSED
+
+- **Disposition:** regression and evidence review; keep closed unless new contradictory release evidence appears.
+- **Scope:** `VERSION`, changelog notes, annotated version tag, and Release Coverage identify the same reviewed release candidate; mismatches fail without moving refs.
+- **Steps:** review the candidate version and changelog entry; verify the annotated tag points to the reviewed commit; exercise matching, stale, lightweight, missing-tag, and missing-notes cases in isolated repositories; confirm published release checks bind to the same commit.
+- **Evidence:** record the exact version, commit, tag object, release URL, check and job links, runner identities, and signed acceptance receipt when available. The v3.8.15 exercise is in the [TPL-35 release evidence](../../../openspec/changes/archive/2026-12-02-release-tpl35-publish-approved-main/evidence.md).
+- **Ownership:** Release Manager (lead); Platform/CI and QA (verification). **Coding-platform scope:** Editor-neutral release workflow; no client runtime compatibility claim.
+- **Models/time:** Release evidence review: Luna (0.5–1h); lead closure decision: 0.5h. Estimate excludes release approval and publication.
