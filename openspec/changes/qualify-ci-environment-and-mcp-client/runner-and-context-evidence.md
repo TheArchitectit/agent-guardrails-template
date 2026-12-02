@@ -57,8 +57,13 @@ zero at imported-package level, and four at module level
 (`GO-2026-5932`, `GO-2026-6860`, `GO-2026-6866`, `GO-2026-6911`).
 The downloaded artifact's SHA-256 matched GitHub's digest
 `cab3e0a0b0547349bde47324a1fb5a1e0216c1a69ff40c0f0f2c5e2580779812`.
-The available AI05 and hosted security-matrix receipts cover the named
-security tests. Comparing advisory findings on all three environments still
-requires corresponding scanner output for those two environments.
+At the historical source SHA `d755cb3be051d803b2ff3536b54ba468dfff70df`,
+the retained AI05 and hosted receipts cover only named security-matrix tests;
+they do not establish a three-environment Go advisory comparison. The later
+v3.8.17 source SHA `238107210fa7ddfc9770a27fa3e843674284e12d` now has
+separately recorded GitHub-hosted, UCS03, and AI05 advisory parity. See the
+[task 1.4b parity record](task-1.4b-parity-evidence.md) for that exact-SHA
+comparison. This newer evidence does not revise the historical v3.8.16 result
+above.
 [UCS03 job and log](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46807235204/job/143208214033)
 · [Redacted scanner artifact](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/46807235204/artifacts/15569251719)

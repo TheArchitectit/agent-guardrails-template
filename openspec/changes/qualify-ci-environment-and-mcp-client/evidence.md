@@ -1,6 +1,7 @@
 # Evidence
 
 The [v3.8.16 qualification record](runner-and-context-evidence.md) links the UCS03 trusted-main and regression jobs, the outstanding fork PR evidence, and the Docker CLI context logs for AI03, AI04, and AI05.
+The later [task 1.4b parity record](task-1.4b-parity-evidence.md) documents the completed exact-SHA local, GitHub-hosted, and UCS03 reconciliation at v3.8.17 source SHA `238107210fa7ddfc9770a27fa3e843674284e12d`. It does not close the separate fork-eligibility or MCP worker-environment tasks.
 
 ## Hosted runner selector default
 

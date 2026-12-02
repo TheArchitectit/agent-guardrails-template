@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.18] - 2026-12-02
+
+### Documentation
+
+- Reconcile task 1.4b local, GitHub-hosted, and UCS03 check coverage, with
+  exact-source advisory and deterministic-gate evidence.
+
 ## [3.8.17] - 2026-12-01
 
 ### Documentation
