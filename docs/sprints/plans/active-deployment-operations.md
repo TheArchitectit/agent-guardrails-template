@@ -74,7 +74,7 @@ approved test identity, or authorized environment retain that prerequisite.
 <a id="tpl52-enforce-optional-surface-authorization"></a>
 ### 7. `tpl52-enforce-optional-surface-authorization`
 
-- **OpenSpec:** [proposal](../../../openspec/changes/tpl52-enforce-optional-surface-authorization/proposal.md) · [tasks](../../../openspec/changes/tpl52-enforce-optional-surface-authorization/tasks.md) · [authorization delta](../../../openspec/changes/tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md)
+- **OpenSpec:** [proposal](../../../openspec/changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/proposal.md) · [tasks](../../../openspec/changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/tasks.md) · [authorization delta](../../../openspec/changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md)
 - **Source task state:** tasks `1.1`–`1.3` are checked; task `2.1` remains unchecked.
 - **Remaining work:** independently verify the checked endpoint map and registered-handler allow/deny/disabled/redaction/effect tests; run pinned strict OpenSpec and relevant repository checks; archive only after the source's three scenarios are evidenced.
 - **Dependencies:** per-operation caller identity, scope/resource rules and decision-audit path already present in the change; confirm optional MCP and REST paths remain configured as source expects.
