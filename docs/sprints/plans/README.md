@@ -18,6 +18,7 @@ evidence and exit criteria. Confirm scope and current state at sprint start.
 - [Active runtime and evidence proposals](active-runtime-evidence.md)
 - [Active deployment and operations proposals](active-deployment-operations.md)
 - [Active release and toolchain proposals](active-release-and-toolchain.md)
+- [Business readiness qualification](business-readiness-qualification.md)
 
 ## Agent roles and model allocation
 

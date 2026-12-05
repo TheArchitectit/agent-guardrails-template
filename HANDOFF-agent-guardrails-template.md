@@ -1,79 +1,71 @@
-# HANDOFF — agent-guardrails-template (DevGate)
+# HANDOFF — Agent Guardrails Template
 
-> **Project:** `agent-guardrails-template`  ·  **Default branch:** `main`
-> **Scope:** DevGate consumer guardrails: gates, workflow templates, runner standard, monitor hub
-> **This file:** `HANDOFF-agent-guardrails-template.md` — a `HANDOFF-<project>` file. If the project name in this
-> filename does not match the work you are doing, you have the wrong handoff.
-> **Spec index:** [`openspec/INDEX.md`](openspec/INDEX.md)
+> **Project:** `agent-guardrails-template` · **Default branch:** `main`
+> **Current source reviewed:** `a445b55715f5ca5d90ea8b3100bf832c048fe000`
+> **Start here:** [generated OpenSpec index](openspec/INDEX.md),
+> [business-readiness gap analysis](docs/enterprise/business-readiness-gap-analysis.md),
+> and its [qualification plan](docs/sprints/plans/business-readiness-qualification.md).
 
-> **Spec status lives in the index: [`openspec/INDEX.md`](openspec/INDEX.md).**
-> Generated from the tree; it is the single answer to "which specs are closed
-> and which are not". Do not keep a second list here.
->
-> Current census (2026-10-20): **4 change packages, 0 archived, 0 capability
-> specs.** All four (`aiggp-03`..`aiggp-06`) are PROPOSED — complete packages
-> with no closure evidence, because `tasks.md` holds phase outlines rather than
-> checked-off work.
+## Current state
 
-## Identity
+- The project is an active engineering repository, not a finished security
+  product. See the [source-verified platform baseline](docs/platform-current-state.md)
+  and [README scope statement](README.md#current-status).
+- OpenSpec index at this candidate: 68 canonical specifications (24 CLOSED,
+  2 PARTIAL, 15 OPEN, 27 UNKNOWN), 25 active proposals, 40 archived changes.
+  Use the generated index for the current per-capability status.
+- Current native push Actions results for `a445b55`: eight workflows passed;
+  [Release Coverage](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/47535817115)
+  failed because `main` (`a445b55`) is newer than the `v3.8.19` tag
+  (`afc1d48`). This is a tag/source mismatch, not a test-suite assertion
+  failure. The earlier [December 2 receipts](openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md)
+  cover `afc1d48` and are historical for the newer source.
+- Business/production readiness is not established. A bounded engineering
+  evaluation or isolated staging qualification may proceed under its owner's
+  scope. Customer identity, data, release, service, legal, privacy, support,
+  recovery, and production decisions remain adopter-owned.
+
+## Active qualification route
+
+The new [business-readiness OpenSpec change](openspec/changes/assess-business-readiness/proposal.md)
+defines revision-bound claims, unresolved-owner handoffs, and a fail-closed
+readiness disposition. Its acceptance cases are still `NOT_RUN`; an
+independent reviewer must replay them. Do not treat this planning package as
+business acceptance.
+
+Use the existing workstream plans for execution:
+
+- [Deployment and operations](docs/sprints/plans/active-deployment-operations.md)
+- [Runtime evidence](docs/sprints/plans/active-runtime-evidence.md)
+- [Platform/client compatibility](docs/sprints/plans/active-platform-compatibility.md)
+- [Release and toolchain](docs/sprints/plans/active-release-and-toolchain.md)
+- [CI environment and MCP-client qualification](openspec/changes/qualify-ci-environment-and-mcp-client/tasks.md)
+
+The CI/MCP package is the producer-side evidence source. The separate
+`guardrails-ci-qualification` project is the witness-side dependency; its
+owner makes its own qualification claims. A project-owned CI run does not
+replace a consumer's protected-branch, runtime, or production acceptance.
+
+## Identity and layout
 
 | Field | Value |
 |---|---|
 | Remote | `git@github.com:TheArchitectit/agent-guardrails-template.git` |
 | Default branch | `main` |
-| Language | Python 3 (stdlib-only gates) + Node scanners |
-| Tests | `python3 -m pytest tests/ -q` |
+| Current product tag | `v3.8.19` at `afc1d481b0a98c60716e3e1510432c536c410b9d` |
+| Main source at review | `a445b55715f5ca5d90ea8b3100bf832c048fe000` |
 
-## What this repo is
+This repository contains the Go MCP/REST service, Python team manager, Go CLI
+wrapper, client integrations, policy material, docs, and workflows. The
+generated OpenSpec index is maintained at `openspec/INDEX.md`; active change
+tasks are under `openspec/changes/`; sprint routing is under
+`docs/sprints/plans/`.
 
-DevGate: the language-agnostic quality-engineering framework consumers embed as
-a `.devgate/` submodule. It ships the static/CI gates (pattern, semantic,
-regression, file-size, charset/encoding/corruption, manifest-join), the gated
-deploy pipeline, the self-hosted runner standard, and the runner-monitor hub.
+## Verification entry points
 
-## Where things live
-
-| Path | Purpose |
-|---|---|
-| `openspec/INDEX.md` | **generated** spec census — start here |
-| `openspec/changes/<change>/` | change packages (proposal, design, adrs, specs, tasks, acceptance) |
-| `scripts/` | the gates themselves (`check_*.py`, `guardrails-scan.mjs`) |
-| `templates/` | consumer-facing copies (workflows, runner, skills) |
-| `tests/` | gate self-tests; floors in `tests/expected-counts.json` |
-| `docs/` | standards, runbooks, advisor personas |
-
-## Open work
-
-Four change packages, all PROPOSED and unarchived. None has been declared
-shipped. Promoting one means checking its tasks, merging its `specs/` deltas
-into a capability spec under `openspec/specs/<capability>/spec.md`, and moving
-the package under `openspec/changes/archive/`.
-
-**Structural gap (resolved 2026-12-04):** `openspec/specs/` existed with 47
-capability specs (added by archived changes per `2026-11-25-inv01-canonical-openspec-inventory`)
-— the earlier "no specs directory" note here was stale. The real gap was 21
-capabilities targeted by active-change deltas with no canonical spec; those
-are now created (`openspec/specs/`, 68 specs total). Three packages are
-ready-to-archive (ide03-jetbrains-runtime-followup,
-reconcile-team-cli-output-contract, tpl52-enforce-optional-surface-authorization);
-10 deltas against already-published EXERCISED requirements are deliberately
-PUBLICATION-DEFERRED (applying unverified drafts over verified text is not
-done here; they stay the authoritative draft for the archive ceremony). Note
-also: `check_charset/check_encoding/check_corruption/check_manifest_join` are
-AIGGP scripts, not this repo's — its gates are pytest, doc-length,
-doc-links and the guardrails scan.
-
-## Gates
-
-```bash
-python3 -m pytest tests/ -q                    # gate self-tests
-python3 scripts/check_charset.py --repo .      # fw-charset-01
-python3 scripts/check_encoding.py --repo .     # fw-encoding-01
-python3 scripts/check_corruption.py --repo .   # fw-corruption-01
-python3 scripts/check_manifest_join.py --repo .# fw-manifest-join-01
-python3 tests/gen_floors.py                    # fw-floor-01
-python3 scripts/guardrails-scan.mjs            # pattern rules
-```
-
-Never weaken a gate to reach green. A `.guardrails/` overlay narrows policy; it
-never disables it.
+Follow current prerequisites and commands in
+[`docs/ci/local-validation.md`](docs/ci/local-validation.md) and
+[`docs/ci/workflows.md`](docs/ci/workflows.md). The Go server's module tests
+are run from `mcp-server/` with `go test ./...`; repository-wide validation
+uses the documented local CI entry point. A historical green suite or CI run
+does not prove a later revision.
