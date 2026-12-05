@@ -11,3 +11,13 @@
 
 QA-04 VS Code packaging evidence is recorded in
 [the 2026-11-27 candidate note](evidence/2026-11-27/vscode-package.md).
+
+## Closure verification — 2026-12-04 (change-closure pass)
+
+**Verdict: GAPS-REMAIN** — task 1.2 (per-entry maintainer dispositions) is open; the named audit gate is currently red on the development tree.
+
+- Task 1.1: VERIFIED — `scripts/audit-javascript-dev-dependencies.mjs` present; dated records in `evidence/2026-11-25/` and `evidence/2026-11-27/` (baseline `ec06a4c`, Node 22.20.0 / npm 10.9.3) carry date, lockfile identity, tool versions, and separate full / `--omit=dev` results.
+- Task 2.1: VERIFIED — release-review checklist at `docs/releases/INDEX.md:48-52` links the repeatable procedure and dated report and requires a dated disposition per package row.
+- Task 1.2: NOT_RUN — no per-entry disposition record. `bash tests/regression/test_vscode_packaging_dependency_audit.sh` re-run 2026-12-04 exits 1: `npm audit --omit=dev` reports 0 vulnerabilities while the full tree reports 11 advisories (1 low, 9 moderate, 1 critical). The runtime/dev split reproduces; dispositions are owed before these records are release evidence.
+- Capability spec published (delta consumed): `openspec/specs/javascript-dependency-advisory-review/spec.md` (PARTIAL: EXERCISED 1, NOT_RUN 1).
+- Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.

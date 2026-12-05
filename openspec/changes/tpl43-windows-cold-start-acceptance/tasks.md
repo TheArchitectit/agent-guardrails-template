@@ -14,3 +14,11 @@
 ## Workflow follow-up
 
 Do not close this change based on TPL-39 startup/restart evidence alone. Keep it open until an authorized separate-host cold process-start and persisted-restart run is reviewed.
+
+## Closure verification — 2026-12-04 (change-closure pass)
+
+**Verdict: GAPS-REMAIN** — tasks 1.1–2.3 are all unchecked; the required separate-host cold-start acceptance has not run.
+
+- Tasks 1.1–2.3: NOT_RUN — the acceptance requires a separate authorized Windows host/VM (stopped Docker Desktop, unavailable `desktop-linux` engine, clean fixed-name project state) followed by a persisted restart. No such run is recorded; per the package's workflow follow-up, TPL-39 startup/restart evidence alone must not close this change. Availability of a separate authorized host is itself unverified from this tree.
+- Delta publication: DEFERRED (see status note in `specs/local-docker-compose-pilot/spec.md`) — MODIFIES two canonical requirements whose acceptance runs are exactly the work this change still owes.
+- Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.

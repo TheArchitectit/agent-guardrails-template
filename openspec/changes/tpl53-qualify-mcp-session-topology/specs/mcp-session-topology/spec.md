@@ -1,5 +1,9 @@
 # Spec Delta
 
+> **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
+> [`openspec/specs/mcp-session-topology/spec.md`](../../../../specs/mcp-session-topology/spec.md)
+> by the change-closure pass. Do not re-apply this delta at archive ceremony.
+
 ## Purpose
 
 Session state is process-local and the existing Kubernetes example requests two replicas. Adopters require a route and restart contract for each supported profile.

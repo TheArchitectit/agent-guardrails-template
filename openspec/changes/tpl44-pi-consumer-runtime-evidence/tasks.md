@@ -15,3 +15,11 @@
 ## Workflow follow-up
 
 Do not alter a user Pi installation. Keep all tasks open until the isolated integration run and independent review are recorded.
+
+## Closure verification — 2026-12-04 (change-closure pass)
+
+**Verdict: GAPS-REMAIN** — tasks 1.1–2.2 are all unchecked; the gap crosswalk (`gaps.md`) names the remaining proof.
+
+- Tasks 1.1–2.2: NOT_RUN — no isolated Pi host-lifecycle fixture run through production handler registration/dispatch, no decision-to-effect ordering evidence, no synthetic secret fixture through the real output-validation lifecycle, and no independent review recorded. The package's workflow follow-up keeps every task open by design until that run exists.
+- Capability spec published (delta consumed): `openspec/specs/pi-consumer-runtime-evidence/spec.md` (OPEN: NOT_RUN 2).
+- Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.

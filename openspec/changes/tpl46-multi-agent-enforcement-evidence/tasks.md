@@ -16,3 +16,11 @@
 ## Workflow follow-up
 
 Do not treat unit/loader tests or a built registry alone as runtime proof. Keep all tasks open until the integrated request path and reviewer checks pass.
+
+## Closure verification — 2026-12-04 (change-closure pass)
+
+**Verdict: GAPS-REMAIN** — tasks 1.1–2.2 are all unchecked.
+
+- Tasks 1.1–2.2: NOT_RUN — no integrated run through the production MCP startup constructor and registered agent-validation tool, no conflict-strategy or fail-closed unavailability evidence, and no independent registry-to-dispatch trace. Per the workflow follow-up, unit/loader tests or a built registry alone must not be treated as runtime proof.
+- Capability spec published (delta consumed): `openspec/specs/multi-agent-runtime-enforcement/spec.md` (OPEN: NOT_RUN 2).
+- Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.

@@ -1,5 +1,9 @@
 # Spec Delta
 
+> **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
+> [`openspec/specs/external-consumer-verification/spec.md`](../../../../specs/external-consumer-verification/spec.md)
+> by the change-closure pass. Do not re-apply this delta at archive ceremony.
+
 ## Purpose
 
 Defines reviewable evidence for verify the external consumer contract as part of an enterprise deployment rollout.

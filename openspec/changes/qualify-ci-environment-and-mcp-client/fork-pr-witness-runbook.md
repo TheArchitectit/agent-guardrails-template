@@ -1,5 +1,14 @@
 # Fork-PR witness runbook — task 1.3b runtime acceptance
 
+> **Final disposition (2026-12-04): TERMINAL — unattainable in this
+> project's reality.** This is a single-operator project; no second GitHub
+> party exists and none will. The scenario is therefore permanently
+> NOT_RUN-unattainable — see
+> [fork-pr-1.3b-blocked.md](fork-pr-1.3b-blocked.md) for the closing record.
+> This runbook is retained only as the specification of what the scenario
+> would have demanded — it is not a pending work item and no one is expected
+> to execute it.
+>
 > PRIVATE. Preparation record for the one remaining open scenario of
 > `qualify-ci-environment-and-mcp-client` task 1.3b: observing a **real
 > fork-origin pull request** against a consumer with these workflows enabled,
