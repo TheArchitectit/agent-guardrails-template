@@ -30,12 +30,13 @@
   every required control PASS and a simulated owner receipt bound to the exact
   source/artifact/profile/scope. The rehearsal supports only the expected
   scoped disposition; it is not real owner approval, runtime evidence, or
-  adopter acceptance. Independent replay remains open under 3.3.
-- [ ] 3.2 Record negative cases for missing owner/environment, stale CI or
+  adopter acceptance. The five prepared contract cases were replayed; broader
+  source/catalog review remains open under 3.3.
+- [x] 3.2 Record negative cases for missing owner/environment, stale CI or
   artifact receipt, skipped/unavailable control, and advisory-only client
   coverage; each must stay `NOT_RUN`/`UNPROVEN` and block acceptance. Attach
-  the structured case record and reviewer verdict; no runtime feature is
-  introduced by this package.
+  the structured case record and reviewer verdict in
+  `acceptance-record.md`; no runtime feature is introduced by this package.
 - [ ] 3.3 A separate reviewer verifies catalog counts, every active package
   route, CI run identities/outcomes, the current release/tag mismatch, and the
   evidence-class boundary against the exact source SHA.
