@@ -4,7 +4,7 @@
     {
       "module": "mcp-server",
       "path": "mcp-server",
-      "test_command": "go test ./... -race -count=1",
+      "test_command": "go test ./... -race -count=1 -timeout 30m",
       "build_command": "go build ./...",
       "min_tests": 250,
       "applicability": "required always: the MCP/guardrail server binary and its security matrix"

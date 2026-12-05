@@ -27,7 +27,13 @@ jobs:
           test "$RUNNER_KIND" = self-hosted
           test -n "$WORKER_SERVICE"
           if [[ "$GITHUB_REPOSITORY" == TheArchitectit/agent-guardrails-template ]]; then
-            [[ "$ACTUAL_RUNNER" == ucs03-guardrails || "$ACTUAL_RUNNER" =~ ^ucs03-guardrails-spare[12]$ ]]
+            # Lane identity, not spare count: the reviewed pool is the base
+            # runner plus every ucs03-guardrails-spareN. Operator-created
+            # spares join the same lane (spare3/spare4 did on 2026-12-05),
+            # so pinning a fixed spare list breaks the placement check the
+            # moment the pool grows. Fails closed, naming the runner.
+            [[ "$ACTUAL_RUNNER" == ucs03-guardrails || "$ACTUAL_RUNNER" =~ ^ucs03-guardrails-spare[0-9]+$ ]] \
+              || { echo "::error::job landed on unreviewed runner '$ACTUAL_RUNNER' (want ucs03-guardrails or ucs03-guardrails-spareN)"; exit 1; }
           fi
       - name: Check out pinned worker client
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

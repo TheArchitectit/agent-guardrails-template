@@ -15,6 +15,7 @@ package mutationkill
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"io"
 	"io/fs"
@@ -23,6 +24,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 const modulePath = "github.com/thearchitectit/guardrail-mcp"
@@ -1022,13 +1024,24 @@ func copyModule(t *testing.T, src, dst string) {
 
 // runGoTest runs `go test <pkg> -run <regex> -count=1` inside dir and returns
 // the combined output and the command error (nil on PASS).
+//
+// The nested run is bounded by its own context: a child that hangs (a busy
+// shared runner, a wedged build cache) must fail THIS test with a named
+// timeout rather than consume the whole package budget and trip the outer
+// `go test` panic with no cause named. The budget is generous because each
+// case compiles the module fresh.
 func runGoTest(dir, pkg, regex string) (string, error) {
-	cmd := exec.Command("go", "test", pkg, "-run", regex, "-count=1")
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Minute)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "go", "test", pkg, "-run", regex, "-count=1")
 	cmd.Dir = dir
 	var buf bytes.Buffer
 	cmd.Stdout = &buf
 	cmd.Stderr = &buf
 	err := cmd.Run()
+	if ctx.Err() == context.DeadlineExceeded {
+		return buf.String(), fmt.Errorf("nested go test %s -run %s exceeded its 8m budget (hung child, not a test failure)", pkg, regex)
+	}
 	return buf.String(), err
 }
 
