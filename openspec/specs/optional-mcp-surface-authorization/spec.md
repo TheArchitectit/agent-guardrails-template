@@ -26,9 +26,9 @@ Every enabled optional operation SHALL pass the same trusted caller, scope, role
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md`](../../changes/tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md);
+[`changes/tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md`](../../changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `Enabled optional tools use the registered authorization and audit boundary` | **EXERCISED** | Per-operation authorization + decision audit reused before optional handlers; disabled-by-default exposure preserved (tasks 1.1–1.2) | `bash tests/regression/test_optional_vision_authorization.sh` PASS 2026-12-04 (`internal/auth`, `internal/web`, `internal/mcp` Go tests); acceptance matrix in [evidence.md](../../changes/tpl52-enforce-optional-surface-authorization/evidence.md) |
+| `Enabled optional tools use the registered authorization and audit boundary` | **EXERCISED** | Per-operation authorization + decision audit reused before optional handlers; disabled-by-default exposure preserved (tasks 1.1–1.2) | `bash tests/regression/test_optional_vision_authorization.sh` PASS 2026-12-04 (`internal/auth`, `internal/web`, `internal/mcp` Go tests); acceptance matrix in [evidence.md](../../changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/evidence.md) |

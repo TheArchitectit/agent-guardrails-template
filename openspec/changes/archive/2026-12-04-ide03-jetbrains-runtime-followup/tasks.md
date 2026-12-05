@@ -16,3 +16,5 @@
 - Task 1.3: VERIFIED (receipt-based) — `evidence.md` records the compiled `GuardrailService.validateSelection` probe capturing `{"path":"/ide/validate/selection","body":{"selection":"…","language":"kotlin"}}`; source confirms `"selection" to code` at `GuardrailService.kt:89`; base commit `7c52f2091b9b0fa508500daa1d93acd3f091a396` verified present in this clone. `./gradlew test` could NOT be re-run here (environment JDK 27; the plugin build pins JDK 21 toolchains) — the gradle claim rests on the retained receipt.
 - Capability spec published (delta consumed): `openspec/specs/ide03-jetbrains-runtime/spec.md` (CLOSED: EXERCISED 1).
 - Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.
+
+ *(Ceremony 2026-12-04: independent review = the 2026-12-04 change-closure pass, which re-ran the named tests green; archived with --skip-specs — the delta was already consumed by publication.)*

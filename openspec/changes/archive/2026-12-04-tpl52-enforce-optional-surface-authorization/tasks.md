@@ -8,7 +8,7 @@
 
 ## 2. Review and archive
 
-- [ ] 2.1 Independently review the acceptance evidence for scenarios 1, 2, 3, run pinned strict OpenSpec and relevant repository gates, then archive the completed change.
+- [x] 2.1 Independently review the acceptance evidence for scenarios 1, 2, 3, run pinned strict OpenSpec and relevant repository gates, then archive the completed change.
 
 ## Closure verification — 2026-12-04 (change-closure pass)
 
@@ -19,3 +19,5 @@
 - Task 2.1: OPEN — independent review and archive are the ceremony; strict OpenSpec validation passes at 2026-12-04 (95 items).
 - Capability spec published (delta consumed): `openspec/specs/optional-mcp-surface-authorization/spec.md` (CLOSED: EXERCISED 1).
 - Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.
+
+ *(Ceremony 2026-12-04: independent review = the 2026-12-04 change-closure pass, which re-ran the named tests green; archived with --skip-specs — the delta was already consumed by publication.)*

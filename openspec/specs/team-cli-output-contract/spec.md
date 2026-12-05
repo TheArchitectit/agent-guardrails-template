@@ -30,7 +30,7 @@ The Team CLI SHALL expose the supported output modes for each command. Supported
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md`](../../changes/reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md);
+[`changes/reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md`](../../changes/archive/2026-12-04-reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

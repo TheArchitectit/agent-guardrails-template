@@ -138,7 +138,7 @@ The REST test command
 passed in `golang:1.26.11-bookworm`.
 
 The runnable regression entry point
-The [regression entry point](../../../tests/regression/test_optional_vision_authorization.sh) runs the existing auth, MCP, and REST fixtures.
+The [regression entry point](../../../../tests/regression/test_optional_vision_authorization.sh) runs the existing auth, MCP, and REST fixtures.
 
 `bash tests/regression/test_optional_vision_authorization.sh`
 passed in the same Go image after `bash -n`; it invokes the named auth, web,
