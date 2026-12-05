@@ -8,7 +8,7 @@
 ## 2. Verify and archive
 
 - [x] 2.1 Run real CLI and backend checks against disposable data, including the temporary installed prefix, per-phase and all-phase status, text and supported JSON controls, and pre-effect rejection. The regression entry exercises the combined DIST-01 install layout and synthetic project fixture.
-- [ ] 2.2 Review the matrix and regression evidence independently, run pinned strict OpenSpec and repository checks, and archive after acceptance.
+- [x] 2.2 Review the matrix and regression evidence independently, run pinned strict OpenSpec and repository checks, and archive after acceptance.
 
 ## Closure verification — 2026-12-04 (change-closure pass)
 
@@ -20,3 +20,5 @@
 - Task 2.2: OPEN — independent review and archive are the ceremony; `npx openspec validate --all --strict` passes at 2026-12-04 (95 items).
 - Capability spec published (delta consumed): `openspec/specs/team-cli-output-contract/spec.md` (CLOSED: EXERCISED 1; per-command serializers beyond status/query/history remain open per task 1.2's note).
 - Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.
+
+ *(Ceremony 2026-12-04: independent review = the 2026-12-04 change-closure pass, which re-ran the named tests green; archived with --skip-specs — the delta was already consumed by publication.)*

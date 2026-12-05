@@ -1,5 +1,5 @@
 > **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
-> [`openspec/specs/ide03-jetbrains-runtime/spec.md`](../../../../specs/ide03-jetbrains-runtime/spec.md)
+> [`openspec/specs/ide03-jetbrains-runtime/spec.md`](../../../../../specs/ide03-jetbrains-runtime/spec.md)
 > by the change-closure pass. Do not re-apply this delta at archive ceremony.
 
 ## ADDED Requirements

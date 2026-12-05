@@ -114,7 +114,6 @@ These directories contain proposals still outside the archive. Directory placeme
 - [bind-decision-evidence-context](changes/bind-decision-evidence-context/proposal.md) · [tasks](changes/bind-decision-evidence-context/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#bind-decision-evidence-context)
 - [dep01-render-kubernetes-profile](changes/dep01-render-kubernetes-profile/proposal.md) · [tasks](changes/dep01-render-kubernetes-profile/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#dep01-render-kubernetes-profile)
 - [dep02-reconcile-production-guide](changes/dep02-reconcile-production-guide/proposal.md) · [tasks](changes/dep02-reconcile-production-guide/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#dep02-reconcile-production-guide)
-- [ide03-jetbrains-runtime-followup](changes/ide03-jetbrains-runtime-followup/proposal.md) · [tasks](changes/ide03-jetbrains-runtime-followup/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#ide03-jetbrains-runtime-followup)
 - [implement-semantic-redaction-evidence](changes/implement-semantic-redaction-evidence/proposal.md) · [tasks](changes/implement-semantic-redaction-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#implement-semantic-redaction-evidence)
 - [ops01-approve-rollout-inventory](changes/ops01-approve-rollout-inventory/proposal.md) · [tasks](changes/ops01-approve-rollout-inventory/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#ops01-approve-rollout-inventory)
 - [ops02-verify-external-consumer](changes/ops02-verify-external-consumer/proposal.md) · [tasks](changes/ops02-verify-external-consumer/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#ops02-verify-external-consumer)
@@ -123,14 +122,12 @@ These directories contain proposals still outside the archive. Directory placeme
 - [qualify-ci-environment-and-mcp-client](changes/qualify-ci-environment-and-mcp-client/proposal.md) · [tasks](changes/qualify-ci-environment-and-mcp-client/tasks.md) · [worker receipts](changes/qualify-ci-environment-and-mcp-client/evidence.md) · [security-row parity](changes/qualify-ci-environment-and-mcp-client/security-row-parity.md) · [runner and Docker context evidence](changes/qualify-ci-environment-and-mcp-client/runner-and-context-evidence.md) · [MCP image and runner qualification](changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) · [offline fork guard matrix](changes/qualify-ci-environment-and-mcp-client/fork-guard-matrix.md) · [task 1.4b parity evidence](changes/qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-ci-environment-and-mcp-client)
 - [qualify-jetbrains-plugin-compatibility](changes/qualify-jetbrains-plugin-compatibility/proposal.md) · [tasks](changes/qualify-jetbrains-plugin-compatibility/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-jetbrains-plugin-compatibility)
 - [reconcile-devgate-pin-ownership](changes/reconcile-devgate-pin-ownership/proposal.md) · [tasks](changes/reconcile-devgate-pin-ownership/tasks.md) · [sprint plan](../docs/sprints/plans/active-release-and-toolchain.md#reconcile-devgate-pin-ownership)
-- [reconcile-team-cli-output-contract](changes/reconcile-team-cli-output-contract/proposal.md) · [tasks](changes/reconcile-team-cli-output-contract/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#reconcile-team-cli-output-contract)
 - [release-gate-conformance-reports](changes/release-gate-conformance-reports/proposal.md) · [tasks](changes/release-gate-conformance-reports/tasks.md) · [sprint plan](../docs/sprints/plans/active-release-and-toolchain.md#release-gate-conformance-reports)
 - [tpl43-windows-cold-start-acceptance](changes/tpl43-windows-cold-start-acceptance/proposal.md) · [tasks](changes/tpl43-windows-cold-start-acceptance/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#tpl43-windows-cold-start-acceptance)
 - [tpl44-pi-consumer-runtime-evidence](changes/tpl44-pi-consumer-runtime-evidence/proposal.md) · [tasks](changes/tpl44-pi-consumer-runtime-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#tpl44-pi-consumer-runtime-evidence)
 - [tpl45-policy-pack-activation-evidence](changes/tpl45-policy-pack-activation-evidence/proposal.md) · [tasks](changes/tpl45-policy-pack-activation-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#tpl45-policy-pack-activation-evidence)
 - [tpl46-multi-agent-enforcement-evidence](changes/tpl46-multi-agent-enforcement-evidence/proposal.md) · [tasks](changes/tpl46-multi-agent-enforcement-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#tpl46-multi-agent-enforcement-evidence)
 - [tpl47-compliance-live-probe-evidence](changes/tpl47-compliance-live-probe-evidence/proposal.md) · [tasks](changes/tpl47-compliance-live-probe-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#tpl47-compliance-live-probe-evidence)
-- [tpl52-enforce-optional-surface-authorization](changes/tpl52-enforce-optional-surface-authorization/proposal.md) · [tasks](changes/tpl52-enforce-optional-surface-authorization/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#tpl52-enforce-optional-surface-authorization)
 - [tpl53-qualify-mcp-session-topology](changes/tpl53-qualify-mcp-session-topology/proposal.md) · [tasks](changes/tpl53-qualify-mcp-session-topology/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#tpl53-qualify-mcp-session-topology)
 - [tpl54-qualify-organization-scoped-documents](changes/tpl54-qualify-organization-scoped-documents/proposal.md) · [tasks](changes/tpl54-qualify-organization-scoped-documents/tasks.md) · [sprint plan](../docs/sprints/plans/active-deployment-operations.md#tpl54-qualify-organization-scoped-documents)
 - [trace-action-and-ingress-boundaries](changes/trace-action-and-ingress-boundaries/proposal.md) · [tasks](changes/trace-action-and-ingress-boundaries/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#trace-action-and-ingress-boundaries)
@@ -139,7 +136,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**37 archived changes**
+**40 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -180,6 +177,9 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-11-26-pkg02-align-pi-package-name](changes/archive/2026-11-26-pkg02-align-pi-package-name/proposal.md)
 - [2026-11-26-tpl55-reconcile-audit-work-item-identifiers](changes/archive/2026-11-26-tpl55-reconcile-audit-work-item-identifiers/proposal.md)
 - [2026-12-02-release-tpl35-publish-approved-main](changes/archive/2026-12-02-release-tpl35-publish-approved-main/proposal.md) · [tasks](changes/archive/2026-12-02-release-tpl35-publish-approved-main/tasks.md) · [evidence](changes/archive/2026-12-02-release-tpl35-publish-approved-main/evidence.md)
+- [2026-12-04-ide03-jetbrains-runtime-followup](changes/archive/2026-12-04-ide03-jetbrains-runtime-followup/proposal.md)
+- [2026-12-04-reconcile-team-cli-output-contract](changes/archive/2026-12-04-reconcile-team-cli-output-contract/proposal.md)
+- [2026-12-04-tpl52-enforce-optional-surface-authorization](changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/proposal.md)
 
 ## Audit records
 

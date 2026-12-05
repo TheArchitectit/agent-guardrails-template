@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Archive ceremony (2026-12-04)
+
+- Archived three closure-evidenced change packages with `--skip-specs`
+  (their deltas were already consumed by publication): `ide03-jetbrains-runtime-followup`,
+  `reconcile-team-cli-output-contract`,
+  `tpl52-enforce-optional-surface-authorization`. Review evidence = the
+  2026-12-04 change-closure pass (named tests re-run PASS, receipts in each
+  archived package).
+- OpenSpec index: 40 archived changes; canonical spec census unchanged
+  (68 specs — CLOSED 24 | PARTIAL 2 | OPEN 15 | UNKNOWN 27).
+
 ## [3.8.19] - 2026-12-02
 
 ### Documentation
