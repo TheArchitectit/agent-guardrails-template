@@ -20,6 +20,18 @@ Governing principles
 - Upgradability: clear upgrade paths, deprecation plans, migration tooling where feasible.
 - Documentation as code: front matter, structured content, and CI gates for docs.
 
+## Current evidence and readiness
+
+The enterprise charter, governance playbook, ownership registry, release
+calendar, and tech-stack inventory are planning artifacts. They do not by
+themselves prove that the named boards, owners, release cadence, tools,
+compliance mapping, support terms, or production controls are established.
+Use the [current business-readiness gap analysis](business-readiness-gap-analysis.md)
+for source-pinned implementation status, open evidence, owners, and a
+qualification sequence. Its companion
+[OpenSpec change](../../openspec/changes/assess-business-readiness/proposal.md)
+defines the record and acceptance criteria.
+
 Next steps
 - Review and approve the governance artifacts (Charter, Governance Playbook).
 - Populate the Ownership Registry with core docs and scale outward.

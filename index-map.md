@@ -120,6 +120,10 @@ See [advisors/INDEX.md](docs/advisors/INDEX.md) — cost, privacy, resilience.
 See [enterprise/INDEX.md](docs/enterprise/INDEX.md) — charter, governance,
 ownership, release calendar, tech stack.
 
+| Keyword | Document |
+|---------|----------|
+| business readiness, production readiness, adoption gaps, enterprise evidence | [Business readiness gap analysis](docs/enterprise/business-readiness-gap-analysis.md) |
+
 ## Specs (Guardrail Gaps 2026)
 
 See [specs/INDEX.md](docs/specs/INDEX.md) — design specs and change

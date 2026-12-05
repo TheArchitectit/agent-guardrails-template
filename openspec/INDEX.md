@@ -105,10 +105,11 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**27 active proposals**
+**25 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
+- [assess-business-readiness](changes/assess-business-readiness/proposal.md) · [design](changes/assess-business-readiness/design.md) · [business-readiness evidence delta](changes/assess-business-readiness/specs/business-readiness-evidence/spec.md) · [tasks and acceptance record](changes/assess-business-readiness/tasks.md) · [sprint plan](../docs/sprints/plans/business-readiness-qualification.md)
 - [audit-javascript-dev-dependencies](changes/audit-javascript-dev-dependencies/proposal.md) · [tasks](changes/audit-javascript-dev-dependencies/tasks.md) · [sprint plan](../docs/sprints/plans/active-platform-compatibility.md#audit-javascript-dev-dependencies)
 - [bind-assembly-to-runtime-evidence](changes/bind-assembly-to-runtime-evidence/proposal.md) · [tasks](changes/bind-assembly-to-runtime-evidence/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#bind-assembly-to-runtime-evidence)
 - [bind-decision-evidence-context](changes/bind-decision-evidence-context/proposal.md) · [tasks](changes/bind-decision-evidence-context/tasks.md) · [sprint plan](../docs/sprints/plans/active-runtime-evidence.md#bind-decision-evidence-context)

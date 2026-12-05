@@ -124,6 +124,7 @@ See [advisors/INDEX.md](docs/advisors/INDEX.md) — cost, privacy, resilience.
 ### enterprise/
 See [enterprise/INDEX.md](docs/enterprise/INDEX.md) — charter, governance,
 ownership, release calendar, tech stack.
+- [business-readiness-gap-analysis.md](docs/enterprise/business-readiness-gap-analysis.md) — current source-pinned business adoption gaps and qualification handoffs
 
 ### specs/
 #### guardrail-gaps-2026/
