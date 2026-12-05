@@ -75,6 +75,10 @@ run results.
 | Support, privacy, procurement | The repository has a license and vulnerability-reporting policy, but the reviewed enterprise docs do not establish a support SLA, incident response window, customer DPA, retention/residency terms, procurement approval, or external assurance report. | Business, legal, privacy, security, and service owners decide the customer-specific terms and publish approved references. These cannot be signed by framework CI or inferred from an open-source license. |
 | Catalog maturity | 27 specs are UNKNOWN and 15 OPEN; 2 are PARTIAL. The active plans contain host, runtime, deployment, or owner-dependent gaps. | Capability owners close requirements only with their required evidence and independent review. Keep the maturity statement tied to current generated catalog status; do not convert active or archived package counts into closure claims. |
 
+## Bounded internal S0 disposition — 2026-12-05
+
+The owner approved a bounded internal profile: Agent Guardrails MCP consumer, Codex client, synthetic runbook data, read-only retrieval through the controlled Gateway provider, $0 external spend, stop at any time, and cleanup of disposable copies on failure. The selected evidence environment and synthetic identity boundary, 30-minute session cap, no-on-call condition, and three required outcomes are recorded in the [top-level handoff](../../HANDOFF-agent-guardrails-template.md) and [producer-side local lab evidence](../../openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md). This is internal engineering authorization. The Codex provider route and required outcomes remain NOT_RUN. It does not select a customer or production deployment, and does not close identity, service, recovery, or external owner decisions.
+
 ## Qualification sequence and handoffs
 
 These phases have no calendar promises. They wait on the scope and owners
