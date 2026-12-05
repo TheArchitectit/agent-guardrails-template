@@ -34,7 +34,7 @@ additional approval permissions; optional consultations are identified as such.
 <a id="ide03-jetbrains-runtime-followup"></a>
 ### 2. `ide03-jetbrains-runtime-followup`
 
-- **OpenSpec:** [proposal](../../../openspec/changes/ide03-jetbrains-runtime-followup/proposal.md) · [tasks](../../../openspec/changes/ide03-jetbrains-runtime-followup/tasks.md) · [delta spec](../../../openspec/changes/ide03-jetbrains-runtime-followup/specs/ide03-jetbrains-runtime/spec.md) · [evidence](../../../openspec/changes/ide03-jetbrains-runtime-followup/evidence.md)
+- **OpenSpec:** [proposal](../../../openspec/changes/archive/2026-12-04-ide03-jetbrains-runtime-followup/proposal.md) · [tasks](../../../openspec/changes/archive/2026-12-04-ide03-jetbrains-runtime-followup/tasks.md) · [delta spec](../../../openspec/changes/archive/2026-12-04-ide03-jetbrains-runtime-followup/specs/ide03-jetbrains-runtime/spec.md) · [evidence](../../../openspec/changes/archive/2026-12-04-ide03-jetbrains-runtime-followup/evidence.md)
 - **Source task state:** `1.1`–`1.3` are checked at the base. Do not invent additional implementation tasks or call this a matrix qualification.
 - **Remaining work:** independently inspect the pinned 2023.3.2 compile/instrumentation and compiled `GuardrailService.validateSelection` evidence; run strict OpenSpec and repository documentation/code gates; resolve any validator finding before archive. The proposal is a narrow follow-up, not a platform upgrade.
 - **Dependencies:** the merged IDE-03 selection-field work and pinned IntelliJ 2023.3.2 artifacts.
@@ -70,7 +70,7 @@ additional approval permissions; optional consultations are identified as such.
 <a id="reconcile-team-cli-output-contract"></a>
 ### 5. `reconcile-team-cli-output-contract`
 
-- **OpenSpec:** [proposal](../../../openspec/changes/reconcile-team-cli-output-contract/proposal.md) · [tasks](../../../openspec/changes/reconcile-team-cli-output-contract/tasks.md) · [output contract spec](../../../openspec/changes/reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md) · [evidence](../../../openspec/changes/reconcile-team-cli-output-contract/evidence.md)
+- **OpenSpec:** [proposal](../../../openspec/changes/archive/2026-12-04-reconcile-team-cli-output-contract/proposal.md) · [tasks](../../../openspec/changes/archive/2026-12-04-reconcile-team-cli-output-contract/tasks.md) · [output contract spec](../../../openspec/changes/archive/2026-12-04-reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md) · [evidence](../../../openspec/changes/archive/2026-12-04-reconcile-team-cli-output-contract/evidence.md)
 - **Source task state:** `1.1`, `1.2`, and `2.1` are checked; `2.2` remains unchecked.
 - **Remaining work:** reviewer compares the command-by-command support matrix with actual Go wrapper, Python backend, and installed-prefix behavior; reruns the disposable CLI/backend regression and pinned strict OpenSpec; only then archive if accepted. Additional serializers are not implied by the checked implementation.
 - **Dependencies:** Go Team CLI distribution and Python backend installed-prefix fixture.
