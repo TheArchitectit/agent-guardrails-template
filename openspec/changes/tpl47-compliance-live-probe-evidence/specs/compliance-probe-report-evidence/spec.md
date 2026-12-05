@@ -1,5 +1,9 @@
 # Spec Delta
 
+> **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
+> [`openspec/specs/compliance-probe-report-evidence/spec.md`](../../../../specs/compliance-probe-report-evidence/spec.md)
+> by the change-closure pass. Do not re-apply this delta at archive ceremony.
+
 ## ADDED Requirements
 
 ### Requirement: Compliance report coverage is bound to live probe observations

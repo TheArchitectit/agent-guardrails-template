@@ -15,3 +15,11 @@
 ## Workflow follow-up
 
 Keep all tasks open until authorized live probes run and are independently reviewed. If a control has no observable probe, report it as unmeasured.
+
+## Closure verification — 2026-12-04 (change-closure pass)
+
+**Verdict: GAPS-REMAIN** — tasks 1.1–2.2 are all unchecked.
+
+- Tasks 1.1–2.2: NOT_RUN — no authorized isolated-runtime probe run (positive, absent, empty-input refusal), no measured report export comparison, and no independent review. Per the workflow follow-up, controls without observable probes must be reported unmeasured and no compliance certification may be claimed.
+- Capability spec published (delta consumed): `openspec/specs/compliance-probe-report-evidence/spec.md` (OPEN: NOT_RUN 1).
+- Suite 2026-12-04: `python3 -m pytest tests/ -q` — 79 passed, 2 skipped, 28 subtests passed. Validator: `npx openspec validate --all --strict` — 95 passed, 0 failed.

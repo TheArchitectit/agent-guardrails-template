@@ -1,3 +1,7 @@
+> **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
+> [`openspec/specs/jetbrains-plugin-compatibility/spec.md`](../../../../specs/jetbrains-plugin-compatibility/spec.md)
+> by the change-closure pass. Do not re-apply this delta at archive ceremony.
+
 ## ADDED Requirements
 
 ### Requirement: JetBrains plugin compatibility claims are supported by its artifact

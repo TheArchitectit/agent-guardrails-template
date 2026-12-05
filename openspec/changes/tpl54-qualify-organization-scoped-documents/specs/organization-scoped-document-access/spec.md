@@ -1,5 +1,9 @@
 # Spec Delta
 
+> **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
+> [`openspec/specs/organization-scoped-document-access/spec.md`](../../../../specs/organization-scoped-document-access/spec.md)
+> by the change-closure pass. Do not re-apply this delta at archive ceremony.
+
 ## Purpose
 
 The generic document store supports ID, slug, category and full-text paths. Those paths do not establish the current source permission and trusted organization isolation required for a shared document service.

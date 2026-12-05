@@ -49,9 +49,19 @@ shipped. Promoting one means checking its tasks, merging its `specs/` deltas
 into a capability spec under `openspec/specs/<capability>/spec.md`, and moving
 the package under `openspec/changes/archive/`.
 
-**Structural gap worth naming:** this repo has no `openspec/specs/` capability
-directory at all, so there is nothing to report per-requirement CLOSED/PARTIAL
-against. Creating those capability specs is the blocker to a richer index.
+**Structural gap (resolved 2026-12-04):** `openspec/specs/` existed with 47
+capability specs (added by archived changes per `2026-11-25-inv01-canonical-openspec-inventory`)
+— the earlier "no specs directory" note here was stale. The real gap was 21
+capabilities targeted by active-change deltas with no canonical spec; those
+are now created (`openspec/specs/`, 68 specs total). Three packages are
+ready-to-archive (ide03-jetbrains-runtime-followup,
+reconcile-team-cli-output-contract, tpl52-enforce-optional-surface-authorization);
+10 deltas against already-published EXERCISED requirements are deliberately
+PUBLICATION-DEFERRED (applying unverified drafts over verified text is not
+done here; they stay the authoritative draft for the archive ceremony). Note
+also: `check_charset/check_encoding/check_corruption/check_manifest_join` are
+AIGGP scripts, not this repo's — its gates are pytest, doc-length,
+doc-links and the guardrails scan.
 
 ## Gates
 

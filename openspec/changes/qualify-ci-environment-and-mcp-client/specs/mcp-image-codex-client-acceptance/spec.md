@@ -1,5 +1,9 @@
 # Spec Delta
 
+> **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
+> [`openspec/specs/mcp-image-codex-client-acceptance/spec.md`](../../../../specs/mcp-image-codex-client-acceptance/spec.md)
+> by the change-closure pass. Do not re-apply this delta at archive ceremony.
+
 ## Purpose
 
 The Docker CLI context transport fixture verifies which files the client sends. It does not prove that the production MCP Dockerfile builds a runnable image or that Codex can speak MCP to that image.

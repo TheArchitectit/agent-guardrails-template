@@ -1,5 +1,14 @@
 # Sandbox Conformance and Evidence
 
+> **Delta status (2026-12-04): PUBLICATION DEFERRED — not consumed.** This delta
+> modifies requirements in the existing canonical spec
+> [`openspec/specs/sandbox-conformance-and-evidence/spec.md`](../../../../specs/sandbox-conformance-and-evidence/spec.md).
+> The canonical requirement text it modifies is closure-evidenced (EXERCISED rows), so
+> applying this draft now would replace verified text with unverified text and invalidate
+> the closure table.
+> The delta stays the authoritative draft; publication belongs to the archive ceremony
+> after the originating change is accepted.
+
 ## MODIFIED Requirements
 
 ### Requirement: escape-fixture conformance

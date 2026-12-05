@@ -1,5 +1,9 @@
 # Spec Delta
 
+> **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
+> [`openspec/specs/javascript-dependency-advisory-review/spec.md`](../../../../specs/javascript-dependency-advisory-review/spec.md)
+> by the change-closure pass. Do not re-apply this delta at archive ceremony.
+
 ## Purpose
 
 Defines dated advisory review evidence for JavaScript extension dependency trees, distinguishing runtime dependencies from development tooling.
