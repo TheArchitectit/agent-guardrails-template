@@ -5,6 +5,7 @@
 > **Start here:** [generated OpenSpec index](openspec/INDEX.md),
 > [business-readiness gap analysis](docs/enterprise/business-readiness-gap-analysis.md),
 > and its [qualification plan](docs/sprints/plans/business-readiness-qualification.md). See the [2026-12-05 first-sprint replay](openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md) for the actual bounded result and remaining Codex-host work.
+> **Cheaper-agent pickup:** start with the bounded [synthetic credential revocation boundary task](docs/handoffs/mcp-revocation-boundary-2026-12-05.md). It is engineering evidence only; it cannot close the Codex retrieval outcomes.
 
 ## Current state
 

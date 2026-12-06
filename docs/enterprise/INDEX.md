@@ -32,6 +32,11 @@ qualification sequence. Its companion
 [OpenSpec change](../../openspec/changes/assess-business-readiness/proposal.md)
 defines the record and acceptance criteria.
 
+For the next bounded engineering pickup, use the
+[synthetic credential revocation boundary task](../handoffs/mcp-revocation-boundary-2026-12-05.md).
+It produces local MCP evidence only; the integrated Codex outcomes and any
+adopter acceptance remain separate.
+
 Next steps
 - Review and approve the governance artifacts (Charter, Governance Playbook).
 - Populate the Ownership Registry with core docs and scale outward.
