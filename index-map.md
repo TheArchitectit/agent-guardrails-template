@@ -123,6 +123,7 @@ ownership, release calendar, tech stack.
 | Keyword | Document |
 |---------|----------|
 | business readiness, production readiness, adoption gaps, enterprise evidence | [Business readiness gap analysis](docs/enterprise/business-readiness-gap-analysis.md) |
+| successor task, synthetic credential revocation boundary | [Bounded local MCP revocation task](docs/handoffs/mcp-revocation-boundary-2026-12-05.md) |
 | Codex MCP first sprint, internal lab profile, local image preflight | [2026-12-05 local lab evidence](openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md) |
 
 ## Specs (Guardrail Gaps 2026)
