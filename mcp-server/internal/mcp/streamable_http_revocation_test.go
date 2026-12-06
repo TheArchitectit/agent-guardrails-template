@@ -124,7 +124,7 @@ func revPropWebPost(t *testing.T, base, token string) int {
 // revPropMCPServer wires the real StreamableHTTP MCP endpoint behind the real
 // credential-registry middleware and returns the live registry so the caller
 // can revoke a credential on the running endpoint.
-func revPropMCPServer(t *testing.T, cfg *config.Config, source string) (*httptest.Server, *auth.Registry) {
+func revPropMCPServer(t *testing.T, cfg *config.Config, source string) (*httptest.Server, *auth.Registry, *MCPServer) {
 	t.Helper()
 	registry, err := auth.LoadFromSources(source, "", revPropVerifierKey)
 	if err != nil {
@@ -140,7 +140,15 @@ func revPropMCPServer(t *testing.T, cfg *config.Config, source string) (*httptes
 	mux.Handle("/mcp", requireBearerWithRegistry(cfg.MCPAPIKey, registry, nil, httpSrv))
 	ts := httptest.NewServer(mux)
 	t.Cleanup(ts.Close)
-	return ts, registry
+	return ts, registry, s
+}
+
+// revPropSessionCount reads the in-memory session map under its lock so the
+// revocation assertion is race-safe under `go test -race`.
+func revPropSessionCount(s *MCPServer) int {
+	s.sessionsMu.RLock()
+	defer s.sessionsMu.RUnlock()
+	return len(s.sessions)
 }
 
 // TestLiveRevocationPropagationBound proves that revoking a credential denies
@@ -156,7 +164,7 @@ func TestLiveRevocationPropagationBound(t *testing.T) {
 	}
 
 	webTS := revPropWebServer(t, cfg)
-	mcpTS, registry := revPropMCPServer(t, cfg, initialSource)
+	mcpTS, registry, mcpSrv := revPropMCPServer(t, cfg, initialSource)
 
 	initArgs := map[string]interface{}{
 		"name":      "guardrail_init_session",
@@ -174,6 +182,9 @@ func TestLiveRevocationPropagationBound(t *testing.T) {
 	if tr := decodeToolResult(t, env); tr.IsError {
 		t.Fatalf("pre-revocation MCP call denied: %s", tr.text())
 	}
+	if got := revPropSessionCount(mcpSrv); got != 1 {
+		t.Fatalf("pre-revocation in-memory session count = %d, want 1", got)
+	}
 
 	// Phase 2 — revoke by reloading the source without the credential, and
 	// measure how long it takes before both surfaces deny.
@@ -190,10 +201,22 @@ func TestLiveRevocationPropagationBound(t *testing.T) {
 	cfg.CredentialRegistryJSON = keepSource
 	webTSAfter := revPropWebServer(t, cfg)
 
-	// Phase 3 — both surfaces DENY the revoked credential.
-	codeMCP, _ := rpcPost(t, mcpTS, revPropLiveSecret, "tools/call", initArgs)
+	// Phase 3 — both surfaces DENY the revoked credential. The MCP denial is
+	// asserted at the real request seam to happen BEFORE any second tool
+	// effect: the in-memory session map must not grow and no tool result may
+	// be returned.
+	sessionsBeforeDeny := revPropSessionCount(mcpSrv)
+	codeMCP, envDenied := rpcPost(t, mcpTS, revPropLiveSecret, "tools/call", initArgs)
 	if codeMCP != http.StatusUnauthorized {
 		t.Fatalf("post-revocation MCP status = %d, want 401", codeMCP)
+	}
+	if len(envDenied.Result) != 0 || len(envDenied.Error) != 0 {
+		t.Fatalf("post-revocation MCP response carried a JSON-RPC envelope: result=%s error=%s",
+			envDenied.Result, envDenied.Error)
+	}
+	if got := revPropSessionCount(mcpSrv); got != sessionsBeforeDeny {
+		t.Fatalf("post-revocation in-memory session count grew from %d to %d — a denied request produced a second tool effect",
+			sessionsBeforeDeny, got)
 	}
 	codeWeb := revPropWebPost(t, webTSAfter.URL, revPropLiveSecret)
 	if codeWeb != http.StatusUnauthorized {
