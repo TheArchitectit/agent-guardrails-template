@@ -8,6 +8,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.20] - 2026-12-06
+
+### Added
+
+- Publish 21 canonical capability specifications and triage 27 existing change
+  packages. Add a fork-PR witness runbook, business-readiness gap assessment,
+  and MCP revocation handoff materials that keep unverified work explicit.
+- Add an MCP regression asserting that a request rejected after revocation
+  produces no second tool effect.
+
+### Changed
+
+- Update the Guardrails CI runner check to accept the reviewed self-hosted
+  runner pool as it grows, and bound the mutation-kill harness.
+
 ### Archive ceremony (2026-12-04)
 
 - Archived three closure-evidenced change packages with `--skip-specs`
