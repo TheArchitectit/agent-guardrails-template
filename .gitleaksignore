@@ -74,3 +74,17 @@ a8a82c9fa809e830f4a85728ea92f85759aff2d2:mcp-server/internal/auth/rotation_audit
 50f0d8d03b7a8370a3a113ae266d9cb70b60d9ad:mcp-server/internal/config/secret_sources_test.go:generic-api-key:38
 # prevention-rules-examples.json: documented BAD-example strings for the prevention-rule catalogue
 f53c8f71f493163639f18b44391e3b1efd3e1d80:examples/regression-prevention/prevention-rules-examples.json:generic-api-key:121
+
+# 2026-12-06 owner disposition (Roger, via main): the API keys in these historical hits were local-container keys and have been rotated; no real Stripe key ever existed (the sk_live_ string is a documentation example).
+# cpofopencode:111 (generic-api-key)
+0c962def210e488555604a0eaaab2caf48f07d43:cpofopencode:generic-api-key:111
+# cpofopencode:118 (generic-api-key)
+0c962def210e488555604a0eaaab2caf48f07d43:cpofopencode:generic-api-key:118
+# cpofopencode:143 (generic-api-key)
+0c962def210e488555604a0eaaab2caf48f07d43:cpofopencode:generic-api-key:143
+# cpofopencode:204 (generic-api-key)
+0c962def210e488555604a0eaaab2caf48f07d43:cpofopencode:generic-api-key:204
+# docs/MCP_TOOLS_REFERENCE.md:216 (stripe-access-token)
+5bb0a205c725683ff7a898ec4da80fcf2dd300f6:docs/MCP_TOOLS_REFERENCE.md:stripe-access-token:216
+# STATUS.md:68 (generic-api-key)
+b651730c8be9a5ff03a975eb832366708da006e4:STATUS.md:generic-api-key:68
