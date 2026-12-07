@@ -52,3 +52,25 @@ f4dd7838a98b467b1fd47be2b75f3a2259d55836:examples/regression-prevention/preventi
 e3ff2267b9c18317bf41e4ad9bb6f58e752369f0:mcp-server/internal/config/team_encryption_test.go:generic-api-key:47
 e3ff2267b9c18317bf41e4ad9bb6f58e752369f0:mcp-server/internal/config/team_encryption_test.go:generic-api-key:59
 e3ff2267b9c18317bf41e4ad9bb6f58e752369f0:mcp-server/internal/config/team_encryption_test.go:generic-api-key:74
+
+# 2026-12-06 takeover review: each line read in the finding commit (long tokens masked while reading); all synthetic or documentation values.
+# task-1.4b-parity-evidence.md: SHA-256 digest in evidence prose, not a credential
+2c6ff373035502e926d76f68361263661c3e8aa5:openspec/changes/qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md:generic-api-key:76
+# redact_test.go: redaction test input asserted to be removed
+53c08032f1d2e8085c944b026d477611e4f5283b:mcp-server/internal/controlplane/redact_test.go:generic-api-key:45
+# evidence_test.go: PEM header strings used as malformed-input negative cases, no key material
+e5d91d90d4846bdad9f3c7a1dab844a11bf54c66:mcp-server/internal/config/evidence_test.go:private-key:91
+# verifier_key_test.go: synthetic verifier-key test constant
+6eca21bcbc86028b25067a35544d15eaa2c85310:mcp-server/internal/config/verifier_key_test.go:generic-api-key:52
+# verifier_key_test.go: synthetic verifier-key test constant
+6eca21bcbc86028b25067a35544d15eaa2c85310:mcp-server/internal/config/verifier_key_test.go:generic-api-key:77
+# rotation_test.go: synthetic key-fingerprint test value
+a8a82c9fa809e830f4a85728ea92f85759aff2d2:mcp-server/internal/audit/rotation_test.go:generic-api-key:66
+# rotation_audit_test.go: synthetic rotation-audit test constants
+a8a82c9fa809e830f4a85728ea92f85759aff2d2:mcp-server/internal/auth/rotation_audit_test.go:generic-api-key:131
+# rotation_audit_test.go: synthetic rotation-audit test constants
+a8a82c9fa809e830f4a85728ea92f85759aff2d2:mcp-server/internal/auth/rotation_audit_test.go:generic-api-key:173
+# secret_sources_test.go: synthetic secret-file test contents
+50f0d8d03b7a8370a3a113ae266d9cb70b60d9ad:mcp-server/internal/config/secret_sources_test.go:generic-api-key:38
+# prevention-rules-examples.json: documented BAD-example strings for the prevention-rule catalogue
+f53c8f71f493163639f18b44391e3b1efd3e1d80:examples/regression-prevention/prevention-rules-examples.json:generic-api-key:121
