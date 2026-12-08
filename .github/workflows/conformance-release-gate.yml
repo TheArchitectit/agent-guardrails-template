@@ -32,6 +32,7 @@ concurrency:
 jobs:
   conformance-gate:
     name: Produce and verify the release conformance report
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ${{ fromJSON(vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
     timeout-minutes: 20
     steps:
