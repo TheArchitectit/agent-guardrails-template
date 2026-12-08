@@ -8,8 +8,8 @@
   "components": [
     {
       "id": "policy-engine",
-      "version": "1.2.0",
-      "digest": "sha256:f7383db6898586caa68732e5ad9bfbc4b0eefb6b4591c16bcb379d0aa1e823b9",
+      "version": "1.2.1",
+      "digest": "sha256:5feda40b8393efa973e2ebb006df7dc5c95506b8cf19c1bca282ac727ebebbae",
       "source_paths": [
         "mcp-server/internal/guardrails/engine.go",
         "mcp-server/internal/guardrails/policy_pack.go",
@@ -48,13 +48,14 @@
     },
     {
       "id": "content-filter",
-      "version": "1.1.0",
-      "digest": "sha256:6ef03a55fa714cd53dfd33f338454d99c399be964d4103260c163d147b1ddb3a",
+      "version": "1.1.1",
+      "digest": "sha256:0983f46888bb307d278ade2597f0238c8d310b1009741a0e542f339c9b1d6f85",
       "source_paths": [
         "mcp-server/internal/guardrails/content_filter.go",
         "mcp-server/internal/guardrails/content_filter_backends.go",
         "mcp-server/internal/guardrails/content_filter_config.go",
-        "mcp-server/internal/guardrails/content_filter_policy.go"
+        "mcp-server/internal/guardrails/content_filter_policy.go",
+        "mcp-server/internal/guardrails/content_filter_redact.go"
       ],
       "owner": "guardrails",
       "interface": "controlplane.component/v1",
