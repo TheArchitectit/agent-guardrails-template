@@ -85,7 +85,11 @@ type ContentFilter struct {
 	policyEngine *PolicyEngine
 	cache        *ResultCache
 	config       *ContentFilterConfig
-	mu           sync.RWMutex
+	// redaction is the configured span-removal runtime (nil when the config
+	// declares no redaction rules). A redact-action category mediated
+	// against a nil engine fails closed — the runtime lacks span removal.
+	redaction *RedactionEngine
+	mu        sync.RWMutex
 }
 
 // NewContentFilter creates a content filter with the specified backends and policies.
@@ -106,8 +110,26 @@ func NewContentFilter(backends []SemanticClassifier, policies []PolicyRule, opts
 	if cf.config != nil {
 		cf.policyEngine = NewPolicyEngineWithConfig(policies, cf.config.Thresholds,
 			cf.config.Taxonomy.EnabledCategories, cf.config.Taxonomy.CustomCategories)
+		cf.redaction = buildRedactionEngine(cf.config)
 	}
 	return cf
+}
+
+// buildRedactionEngine compiles the config's declared redaction rules. A
+// file-loaded config was already validated by LoadContentConfig/ReloadConfig;
+// a programmatic construction can bypass that, so a broken declaration leaves
+// the engine nil (logged) and every redact selection fails closed at decision
+// time instead of panicking at construction.
+func buildRedactionEngine(cfg *ContentFilterConfig) *RedactionEngine {
+	if cfg == nil || len(cfg.Redaction) == 0 {
+		return nil
+	}
+	engine, err := NewRedactionEngine(cfg.Redaction)
+	if err != nil {
+		slog.Error("redaction rules failed to compile; redaction will fail closed", "error", err)
+		return nil
+	}
+	return engine
 }
 
 // FilterOption configures the content filter.
@@ -290,6 +312,7 @@ func (cf *ContentFilter) ReloadConfig(cfg *ContentFilterConfig) error {
 	cf.config = cfg
 	cf.policyEngine = NewPolicyEngineWithConfig(cfg.Policies, cfg.Thresholds,
 		cfg.Taxonomy.EnabledCategories, cfg.Taxonomy.CustomCategories)
+	cf.redaction = buildRedactionEngine(cfg)
 	if cf.cache != nil {
 		cf.cache.Clear()
 	}
@@ -338,6 +361,90 @@ func (cf *ContentFilter) CheckPolicy(ctx context.Context, text string, policyID 
 	}
 
 	return cf.policyEngine.CheckPolicy(result, policyID), nil
+}
+
+// RedactContent is the redaction decision path (Spec 02, RUN-05): it
+// classifies the text and, for every category whose policy action is redact,
+// removes the declared offending spans BEFORE returning content, recording
+// the removed-span digest, category, and rule in the evidence ledger.
+//
+// Fail-closed semantics (both seams required by the evidence delta):
+//
+//   - A redact category with no span-removal rule declared (engine nil or no
+//     rule for the category) means the runtime cannot remove spans: the
+//     decision fails closed and redaction is NOT reported as exercised.
+//   - A redact category whose declared rules match no span means nothing was
+//     removed: same fail-closed treatment. A redaction that removes nothing
+//     is not a redaction.
+//   - Any failure fails the whole decision closed: the original text is
+//     returned (no partial redaction claim), nothing is recorded in the
+//     ledger, and the caller blocks.
+func (cf *ContentFilter) RedactContent(ctx context.Context, text string, direction ContentDirection) (*RedactionOutcome, error) {
+	result, err := cf.Classify(ctx, text, direction)
+	if err != nil {
+		return nil, err
+	}
+
+	cats := redactCategories(result)
+	if len(cats) == 0 {
+		return &RedactionOutcome{Text: text, Classification: result}, nil
+	}
+
+	cf.mu.RLock()
+	engine := cf.redaction
+	cf.mu.RUnlock()
+
+	outcome := &RedactionOutcome{Classification: result}
+	redactedText := text
+	var evidence []RedactionEvidence
+	var failures []RedactionFailure
+
+	for _, cat := range cats {
+		if !engine.SupportsCategory(cat) {
+			failures = append(failures, RedactionFailure{
+				Category: cat,
+				Reason:   fmt.Sprintf("category %s selected redact but the configured runtime declares no span-removal rule for it", cat),
+			})
+			continue
+		}
+		rt, ev, ok := engine.Redact(redactedText, cat)
+		if !ok {
+			failures = append(failures, RedactionFailure{
+				Category: cat,
+				Reason:   fmt.Sprintf("category %s selected redact but no declared span matched the content", cat),
+			})
+			continue
+		}
+		redactedText = rt
+		evidence = append(evidence, ev...)
+	}
+
+	if len(failures) > 0 {
+		// Fail closed: redaction was not exercised; the content is blocked
+		// rather than returned half-redacted.
+		outcome.Text = text
+		outcome.FailedClosed = failures
+		return outcome, nil
+	}
+
+	outcome.Text = redactedText
+	outcome.Redacted = true
+	outcome.Redactions = evidence
+	engine.Ledger().Record(evidence...)
+	return outcome, nil
+}
+
+// RedactionLedgerEntries returns a copy of the evidence ledger: every
+// exercised redaction's digest, category, and rule — never raw removed
+// content.
+func (cf *ContentFilter) RedactionLedgerEntries() []RedactionEvidence {
+	cf.mu.RLock()
+	engine := cf.redaction
+	cf.mu.RUnlock()
+	if engine == nil {
+		return nil
+	}
+	return engine.Ledger().Entries()
 }
 
 func (cf *ContentFilter) cacheKey(text string, direction ContentDirection) string {

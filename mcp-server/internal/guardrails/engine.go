@@ -298,6 +298,14 @@ type EvalResult struct {
 	Sandbox    *SandboxResult        `json:"sandbox,omitempty"`
 	LatencyMs  int64                 `json:"latency_ms"`
 	Warnings   []string              `json:"warnings,omitempty"`
+	// Redacted is the content to return when the content filter exercised a
+	// redaction action: the input text with the declared offending spans
+	// removed and disclosed. Empty when no redaction was exercised (the
+	// caller returns the original text).
+	Redacted string `json:"redacted_text,omitempty"`
+	// Redactions are the evidence entries recorded for this evaluation's
+	// exercised redactions (digest, category, rule — never raw content).
+	Redactions []RedactionEvidence `json:"redactions,omitempty"`
 }
 
 // Evaluate runs the full guardrail pipeline on the given input.
@@ -371,6 +379,31 @@ func (e *Engine) Evaluate(ctx context.Context, input EvalInput) *EvalResult {
 				result.Reason = fmt.Sprintf("content policy violation: %v", blocked)
 				result.LatencyMs = time.Since(start).Milliseconds()
 				return result
+			}
+			// Redaction mediation (Spec 02, RUN-05): a redact-action
+			// category does not block by itself — the declared spans are
+			// removed and the redacted text returned. A redaction the runtime
+			// cannot execute (no span-removal support) or cannot demonstrate
+			// (no span matched) fails the decision closed.
+			if contentResult != nil && hasRedactAction(contentResult) {
+				outcome, rerr := e.filter.RedactContent(ctx, input.Text, direction)
+				if rerr != nil {
+					e.logger.Warn("content redaction failed", "error", rerr)
+					result.Warnings = append(result.Warnings, fmt.Sprintf("content_redaction: %v", rerr))
+				} else if outcome.Blocked() {
+					result.Safe = false
+					result.Decision = "block"
+					var failed []string
+					for _, f := range outcome.FailedClosed {
+						failed = append(failed, fmt.Sprintf("%s: %s", f.Category, f.Reason))
+					}
+					result.Reason = fmt.Sprintf("redaction failed closed: %v", failed)
+					result.LatencyMs = time.Since(start).Milliseconds()
+					return result
+				} else if outcome.Redacted {
+					result.Redacted = outcome.Text
+					result.Redactions = outcome.Redactions
+				}
 			}
 		}
 	}
@@ -480,6 +513,27 @@ func (e *Engine) CheckPolicy(ctx context.Context, text string, policyID string) 
 		return &PolicyResult{PolicyID: policyID, Compliant: true}, nil
 	}
 	return e.filter.CheckPolicy(ctx, text, policyID)
+}
+
+// RedactContent is a convenience method for the redaction decision path: it
+// classifies and, for every redact-action category, removes the declared
+// offending spans before returning content.
+func (e *Engine) RedactContent(ctx context.Context, text string, direction ContentDirection) (*RedactionOutcome, error) {
+	if e == nil || e.filter == nil {
+		return &RedactionOutcome{Text: text, FailedClosed: []RedactionFailure{{
+			Category: "SYSTEM",
+			Reason:   "content filter is not configured; redaction cannot be exercised",
+		}}}, nil
+	}
+	return e.filter.RedactContent(ctx, text, direction)
+}
+
+// RedactionLedgerEntries returns a copy of the redaction evidence ledger.
+func (e *Engine) RedactionLedgerEntries() []RedactionEvidence {
+	if e == nil || e.filter == nil {
+		return nil
+	}
+	return e.filter.RedactionLedgerEntries()
 }
 
 // ExecuteSandbox is a convenience method for sandbox-only execution.
