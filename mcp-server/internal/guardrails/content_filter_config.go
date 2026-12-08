@@ -18,6 +18,14 @@ const (
 	ActionAllow        Action = "allow"
 	ActionScanAndWarn  Action = "scan_and_warn"
 	ActionScanAndBlock Action = "scan_and_block"
+	// ActionRedact is the semantic redaction mediation action (Spec 02,
+	// change `implement-semantic-redaction-evidence`): the offending span is
+	// removed before content is returned and the removed-span digest,
+	// category, and rule are recorded in the evidence ledger. A bundle
+	// selecting redact is accepted only when the configured runtime declares
+	// span-removal support (see validateRedactionSelections); otherwise the
+	// load or the decision fails closed.
+	ActionRedact Action = "redact"
 )
 
 // ContentFailPolicy defines the behavior when all classification backends fail.
@@ -37,6 +45,11 @@ type ContentFilterConfig struct {
 	Thresholds    ThresholdConfig   `yaml:"thresholds"`
 	Policies      []PolicyRule      `yaml:"policies"`
 	FailPolicy    ContentFailPolicy `yaml:"fail_policy"`
+	// Redaction declares the span-removal rules the runtime enforces for
+	// redact-action categories. An empty declaration means the runtime has
+	// no span-removal support, so a redact selection fails closed (load seam
+	// when loaded from file; decision seam at RedactContent time).
+	Redaction []RedactionRuleConfig `yaml:"redaction"`
 }
 
 // BackendConfig holds configuration for individual classifier backends.
@@ -155,15 +168,27 @@ func (c *ContentFilterConfig) Validate() error {
 			}
 		}
 	}
+	// Redaction support is declared, not assumed (RUN-05): the rule set must
+	// be well-formed, and every redact selection must have span-removal
+	// support declared for its category or the config is refused at load.
+	if err := validateRedactionRules(c.Redaction); err != nil {
+		return err
+	}
+	if err := validateRedactionSelections(c.Redaction, c.Policies); err != nil {
+		return err
+	}
 	return nil
 }
 
 // validContentAction reports whether an action is one the policy engine can
 // apply. An unrecognised action previously fell through Evaluate's switch and
 // left the category at its default action, so a typo silently did nothing.
+// `redact` is valid here; whether the runtime can EXECUTE it is the separate
+// support question validateRedactionSelections answers (a selection without
+// declared span-removal rules fails closed at load).
 func validContentAction(a Action) bool {
 	switch a {
-	case ActionBlock, ActionWarn, ActionAllow:
+	case ActionBlock, ActionWarn, ActionAllow, ActionRedact:
 		return true
 	default:
 		return false
@@ -186,13 +211,14 @@ var implementedBackends = map[string]bool{
 // the zero value", which is how a file naming only `max_mb` would silently turn
 // a security switch off elsewhere in this tree.
 type contentFilterSectionYAML struct {
-	Enabled       *bool              `yaml:"enabled"`
-	Backend       string             `yaml:"backend"`
-	BackendConfig *backendConfigYAML `yaml:"backend_config"`
-	Taxonomy      *taxonomyYAML      `yaml:"taxonomy"`
-	Thresholds    *thresholdsYAML    `yaml:"thresholds"`
-	Policies      []PolicyRule       `yaml:"policies"`
-	FailPolicy    string             `yaml:"fail_policy"`
+	Enabled       *bool                 `yaml:"enabled"`
+	Backend       string                `yaml:"backend"`
+	BackendConfig *backendConfigYAML    `yaml:"backend_config"`
+	Taxonomy      *taxonomyYAML         `yaml:"taxonomy"`
+	Thresholds    *thresholdsYAML       `yaml:"thresholds"`
+	Policies      []PolicyRule          `yaml:"policies"`
+	FailPolicy    string                `yaml:"fail_policy"`
+	Redaction     []RedactionRuleConfig `yaml:"redaction"`
 }
 
 type backendConfigYAML struct {
@@ -336,6 +362,9 @@ func LoadContentConfig(path string) (*ContentFilterConfig, error) {
 	}
 	if section.Policies != nil {
 		cfg.Policies = section.Policies
+	}
+	if section.Redaction != nil {
+		cfg.Redaction = section.Redaction
 	}
 
 	if err := cfg.Validate(); err != nil {
