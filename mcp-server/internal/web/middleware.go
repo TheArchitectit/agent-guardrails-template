@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
@@ -12,7 +13,6 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/thearchitectit/guardrail-mcp/internal/audit"
 	"github.com/thearchitectit/guardrail-mcp/internal/auth"
-	"github.com/thearchitectit/guardrail-mcp/internal/cache"
 	"github.com/thearchitectit/guardrail-mcp/internal/config"
 	"github.com/thearchitectit/guardrail-mcp/internal/metrics"
 )
@@ -292,8 +292,16 @@ func buildCredentialRegistry(cfg *config.Config) (*auth.Registry, error) {
 	return registry, nil
 }
 
+// RateAllower is the part of the distributed limiter RateLimitMiddleware needs.
+// *cache.DistributedRateLimiter satisfies it; the seam exists so a test can
+// supply a limiter that denies everything and prove which routes the exposure
+// registry exempts from limiting.
+type RateAllower interface {
+	Allow(ctx context.Context, key string, limit int) bool
+}
+
 // RateLimitMiddleware creates middleware for rate limiting
-func RateLimitMiddleware(limiter *cache.DistributedRateLimiter, cfg *config.Config) echo.MiddlewareFunc {
+func RateLimitMiddleware(limiter RateAllower, cfg *config.Config) echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
 			requestPath := c.Request().URL.Path
