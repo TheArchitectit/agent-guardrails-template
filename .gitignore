@@ -76,3 +76,7 @@ mcp-server/config/llama-server.env
 
 # Local approved AIGGP checkout (materialized by CI)
 /.devgate/
+
+# Conformance report retention (RUN-06: runtime artifacts, never commit)
+conformance-reports/
+mcp-server/conformance-gate

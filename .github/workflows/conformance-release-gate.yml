@@ -1,0 +1,75 @@
+# Conformance Release Gate — RUN-06 (change
+# `release-gate-conformance-reports`).
+#
+# The required release status check for verified promotion: the real
+# injection and semantic conformance harnesses run over the declared corpora,
+# the version-bound report is retained immutably under its content-addressed
+# identity (source revision, corpus, classifier, policy, candidate, runtime
+# profile), and the release gate retrieves it, verifies its digest, and
+# evaluates freshness, per-category bars, false-positive budgets, and artifact
+# completeness. A blocked verdict fails the job — verified promotion does not
+# proceed on an absent, stale, altered, unavailable, incomplete, or failing
+# report.
+#
+# A second `-verify-only` pass exercises the gate-time retrieval path alone:
+# retrieve the retained report for the identity, verify, evaluate. No overwrite
+# is possible for the same identity; a rerun on the same revision evaluates
+# the retained artifact.
+name: Conformance Release Gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-release-gate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  conformance-gate:
+    name: Produce and verify the release conformance report
+    runs-on: ${{ fromJSON(vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: mcp-server/go.mod
+          cache-dependency-path: mcp-server/go.sum
+
+      - name: Build the conformance gate CLI
+        working-directory: mcp-server
+        run: go build -o "$RUNNER_TEMP/conformance-gate" ./cmd/conformance-gate
+
+      - name: Produce the version-bound conformance report and evaluate the gate
+        run: |
+          "$RUNNER_TEMP/conformance-gate" \
+            -revision "${{ github.sha }}" \
+            -candidate "ci-${{ github.ref_name }}" \
+            -store "$RUNNER_TEMP/conformance-reports"
+
+      - name: Retrieve, verify, and gate the retained report (independent pass)
+        run: |
+          "$RUNNER_TEMP/conformance-gate" \
+            -revision "${{ github.sha }}" \
+            -candidate "ci-${{ github.ref_name }}" \
+            -store "$RUNNER_TEMP/conformance-reports" \
+            -verify-only
+
+      - name: Upload the retained report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: conformance-reports-${{ github.sha }}
+          path: ${{ runner.temp }}/conformance-reports/
+          if-no-files-found: warn
