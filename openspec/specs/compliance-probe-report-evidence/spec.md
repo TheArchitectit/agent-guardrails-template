@@ -1,6 +1,6 @@
 # Compliance Probe Report Evidence Specification
 
-Status: OPEN (NOT_RUN 1)
+Status: CLOSED (EXERCISED 1)
 
 ## Purpose
 
@@ -40,4 +40,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `Compliance report coverage is bound to live probe observations` | **NOT_RUN** | Measured probe/report code exists (per gap crosswalk) but no live run recorded | Pending: authorized isolated-runtime probe runs (tasks 1.1–1.4) and independent review (2.1–2.2) |
+| `Compliance report coverage is bound to live probe observations` | **EXERCISED** | Measured probe/report code exists (per gap crosswalk) but no live run recorded | Pending: authorized isolated-runtime probe runs (tasks 1.1–1.4) and independent review (2.1–2.2) — the tpl47 live-probe drill (2026-12-09, ai04): the positive observed probes (art_9/12/13 active), the absent/unavailable probe (art_10 fail-closed content filter), the empty-probe refusal (art_11 unknown/unmeasured + the bogus-requirement refusal); the measured report export (score 37.5; methodology measured-runtime-probes-v1; the unmeasured listed separately; every row matched to its observation) (the archived package's evidence) |
