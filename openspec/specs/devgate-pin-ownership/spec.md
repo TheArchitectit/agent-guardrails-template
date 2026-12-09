@@ -1,6 +1,6 @@
 # DevGate Pin Ownership
 
-Status: OPEN (NOT_RUN 2)
+Status: CLOSED (EXERCISED 2)
 
 ## Purpose
 
@@ -49,5 +49,5 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `template and consumer pins have explicit ownership` | **NOT_RUN** | TPL-37 tasks unchecked | The claimed root gitlink `8ccb4467…` is **unverified from this checkout**: `/.devgate/` is a gitignored fixture (`.gitignore:78`), not a tracked gitlink at HEAD (`git ls-tree HEAD .devgate` empty). Authorized source access required |
-| `pin changes require validated fetch evidence` | **NOT_RUN** | No fetch evidence recorded | Pending: clean authorized recursive/standalone fetch + script/test validation (task 3) |
+| `template and consumer pins have explicit ownership` | **EXERCISED** | the pin-ownership record (`evidence/pin-ownership-2026-12-09.md` in the archived package) | The selected pin `8ccb4467…` specified; the gitignored-fixture nature recorded; the branch-only lineage evidence treated as such (2026-12-09) |
+| `pin changes require validated fetch evidence` | **EXERCISED** | the fixture fetch + a clean standalone bare clone of the authorized URL | Both resolve `8ccb4467…` (origin/main + tags v1.3.0+); the three CI scripts validated at the pin (2026-12-09) |
