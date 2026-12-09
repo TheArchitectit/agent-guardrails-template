@@ -1,6 +1,6 @@
 # javascript-dependency-advisory-review Specification
 
-Status: PARTIAL (EXERCISED 1, NOT_RUN 1)
+Status: CLOSED (EXERCISED 2)
 
 ## Purpose
 
@@ -35,4 +35,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
 | `Dependency advisory results are dated and scoped` | **EXERCISED** | `scripts/audit-javascript-dev-dependencies.mjs`; dated records in [evidence/2026-11-25](../../changes/audit-javascript-dev-dependencies/evidence/2026-11-25/audit.md) and [evidence/2026-11-27](../../changes/audit-javascript-dev-dependencies/evidence/2026-11-27/audit.md) (baseline `ec06a4c`, Node 22.20.0 / npm 10.9.3) | `bash tests/regression/test_vscode_packaging_dependency_audit.sh` re-run 2026-12-04: `--omit=dev` tree 0 vulnerabilities; full tree 11 advisories (1 low, 9 moderate, 1 critical) — the recorded runtime/dev split reproduces |
-| `Advisory results receive an explicit disposition` | **NOT_RUN** | No per-entry disposition record | Task 1.2 unchecked. The named gate exits 1 while dev-tree advisories persist; dispositions required before the records are release evidence |
+| `Advisory results receive an explicit disposition` | **EXERCISED** | `evidence/2026-12-09/audit-dispositions.md` — all 12 reported entries dispositioned; the runtime-only audits prove 0 runtime entries on both packages (2026-12-09 pass) | Task 1.2 unchecked. The named gate exits 1 while dev-tree advisories persist; dispositions required before the records are release evidence |
