@@ -3,7 +3,14 @@
 ## 1. Establish dated audit evidence
 
 - [x] 1.1 Add a repeatable lockfile-backed audit procedure for Pi and VS Code and verify it records date, lockfile identity, tool version, and separate `npm audit` and `npm audit --omit=dev` results. The current QA-04 update evidence is [2026-11-27](evidence/2026-11-27/audit.md).
-- [ ] 1.2 Record a maintainer disposition for each reported package entry and verify that the record distinguishes development-only results from runtime results without inferred reachability.
+- [x] 1.2 Record a maintainer disposition for each reported package entry and verify that the record distinguishes development-only results from runtime results without inferred reachability.
+  — **RECORDED 2026-12-09**: all 12 reported entries dispositioned in
+  [evidence/2026-12-09/audit-dispositions.md](evidence/2026-12-09/audit-dispositions.md)
+  — the runtime-only audits prove 0 runtime entries on both packages (the
+  dev-only vs runtime distinction); cross-spawn (critical, both) + minimatch
+  FIXED (non-major); the 9-entry eslint toolchain chain DEV-ONLY/DEFERRED to
+  the eslint major window (the named gate stays red on the dev tree by
+  exactly those nine — the recorded expected state).
 
 ## 2. Integrate review
 

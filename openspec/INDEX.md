@@ -37,7 +37,7 @@
 | [`ide03-jetbrains-runtime/spec.md`](specs/ide03-jetbrains-runtime/spec.md) | ide03-jetbrains-runtime Specification | **CLOSED** | Status: CLOSED (EXERCISED 1); source-verified 2026-12-04, gradle re-run NOT_RUN  [Plan](../docs/sprints/plans/active-platform-compatibility.md#ide03-jetbrains-runtime-followup) |
 | [`indirect-injection-provenance-records/spec.md`](specs/indirect-injection-provenance-records/spec.md) | Provenance Records | **CLOSED** | Status: CLOSED (EXERCISED 3)  [Plan](../docs/sprints/plans/canonical-plan-security-conformance.md#indirect-injection-provenance-records) |
 | [`isolation-levels/spec.md`](specs/isolation-levels/spec.md) | isolation-levels Specification | **CLOSED** | Status: CLOSED (EXERCISED 3)  [Plan](../docs/sprints/plans/canonical-plan-security-conformance.md#isolation-levels) |
-| [`javascript-dependency-advisory-review/spec.md`](specs/javascript-dependency-advisory-review/spec.md) | javascript-dependency-advisory-review Specification | **PARTIAL** | Status: PARTIAL (EXERCISED 1, NOT_RUN 1)  [Plan](../docs/sprints/plans/active-platform-compatibility.md#audit-javascript-dev-dependencies) |
+| [`javascript-dependency-advisory-review/spec.md`](specs/javascript-dependency-advisory-review/spec.md) | javascript-dependency-advisory-review Specification | **CLOSED (EXERCISED 2)** | Status: PARTIAL (EXERCISED 1, NOT_RUN 1)  [Plan](../docs/sprints/plans/active-platform-compatibility.md#audit-javascript-dev-dependencies) |
 | [`jetbrains-plugin-compatibility/spec.md`](specs/jetbrains-plugin-compatibility/spec.md) | jetbrains-plugin-compatibility Specification | **OPEN** | Status: OPEN (NOT_RUN 1)  [Plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-jetbrains-plugin-compatibility) |
 | [`kubernetes-profile-evidence/spec.md`](specs/kubernetes-profile-evidence/spec.md) | kubernetes-profile-evidence Specification | **OPEN** | Status: OPEN (NOT_RUN 1)  [Plan](../docs/sprints/plans/active-deployment-operations.md#dep01-render-kubernetes-profile) |
 | [`legacy-ci-go-toolchain-selection/spec.md`](specs/legacy-ci-go-toolchain-selection/spec.md) | legacy-ci-go-toolchain-selection Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-platform-ci.md#legacy-ci-go-toolchain-selection) |
@@ -105,7 +105,7 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**24 active proposals**
+**23 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
@@ -137,7 +137,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**41 archived changes**
+**42 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -182,6 +182,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-12-04-reconcile-team-cli-output-contract](changes/archive/2026-12-04-reconcile-team-cli-output-contract/proposal.md)
 - [2026-12-04-tpl52-enforce-optional-surface-authorization](changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/proposal.md)
 - [2026-12-07-digest-followups](changes/archive/2026-12-07-digest-followups/proposal.md)
+- [2026-12-09-audit-javascript-dev-dependencies](changes/archive/2026-12-09-audit-javascript-dev-dependencies/proposal.md)
 
 ## Audit records
 
