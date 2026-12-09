@@ -105,7 +105,7 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**18 active proposals**
+**17 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
@@ -137,7 +137,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**47 archived changes**
+**48 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -188,6 +188,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-12-09-ops01-approve-rollout-inventory](changes/archive/2026-12-09-ops01-approve-rollout-inventory/proposal.md)
 - [2026-12-09-ops02-verify-external-consumer](changes/archive/2026-12-09-ops02-verify-external-consumer/proposal.md)
 - [2026-12-09-tpl54-qualify-organization-scoped-documents](changes/archive/2026-12-09-tpl54-qualify-organization-scoped-documents/proposal.md)
+- [2026-12-09-reconcile-devgate-pin-ownership](changes/archive/2026-12-09-reconcile-devgate-pin-ownership/proposal.md)
 
 ## Audit records
 
