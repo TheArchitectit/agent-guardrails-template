@@ -1,0 +1,24 @@
+{
+  "exclusions": [
+    {
+      "pattern": "mcp-server/internal/security/secrets_scanner_test\\.go",
+      "owning_scan": "gitleaks (.gitleaks.toml [allowlist].paths)",
+      "reason": "Scanner test vectors: the file exists to contain secret-shaped strings"
+    },
+    {
+      "pattern": "mcp-server/internal/config/config_test\\.go",
+      "owning_scan": "gitleaks (.gitleaks.toml [allowlist].paths)",
+      "reason": "Dummy values used to exercise config validation"
+    },
+    {
+      "pattern": "pi-extension/output-validator/validator\\.test\\.ts",
+      "owning_scan": "gitleaks (.gitleaks.toml [allowlist].paths)",
+      "reason": "Output-validator test fixtures, removed from tree but still in history"
+    },
+    {
+      "pattern": "reports/guardrail_mcp_(re)?test_report\\.md",
+      "owning_scan": "gitleaks (.gitleaks.toml [allowlist].paths)",
+      "reason": "Old MCP test reports, removed from tree, session tokens invalidated by the pre-v3.3.0 transport migration"
+    }
+  ]
+}
