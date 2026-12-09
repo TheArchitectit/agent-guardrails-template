@@ -29,7 +29,7 @@ compliance mapping, support terms, or production controls are established.
 Use the [current business-readiness gap analysis](business-readiness-gap-analysis.md)
 for source-pinned implementation status, open evidence, owners, and a
 qualification sequence. Its companion
-[OpenSpec change](../../openspec/changes/assess-business-readiness/proposal.md)
+[OpenSpec change](../../openspec/changes/archive/2026-12-09-assess-business-readiness/proposal.md)
 defines the record and acceptance criteria.
 
 For the next bounded engineering pickup, use the

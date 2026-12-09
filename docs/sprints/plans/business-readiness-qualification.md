@@ -28,7 +28,7 @@ source receipts:
    `UNPROVEN`, identifies the dependency, and blocks acceptance.
 
 The reviewer records case input, source SHA, relevant receipt, expected and
-observed disposition, and verdict in `openspec/changes/assess-business-readiness/acceptance-record.md`.
+observed disposition, and verdict in `openspec/changes/archive/2026-12-09-assess-business-readiness/acceptance-record.md`.
 If an executable validator is proposed later, create a separate implementation
 change; it is outside this documentation qualification.
 

@@ -28,7 +28,7 @@ worktree source; linked CI remains pinned to `a445b557` and historical there.
   blocks the broader claim for the specified missing/stale/skipped/advisory
   evidence. These are documentation-contract verdicts only.
 - Evidence boundary: the separately recorded fresh-source rootless image/MCP
-  protocol run is linked in [producer-side evidence](../archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md).
+  protocol run is linked in [producer-side evidence](../2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md).
   It passed initialize/tools/list/read-only advisor output at `5f17ecc`, with
   `codex=not-run`; it establishes no citation, abstention, revocation, adopter,
   or production result.

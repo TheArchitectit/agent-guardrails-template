@@ -37,14 +37,30 @@
   coverage; each must stay `NOT_RUN`/`UNPROVEN` and block acceptance. Attach
   the structured case record and reviewer verdict in
   `acceptance-record.md`; no runtime feature is introduced by this package.
-- [ ] 3.3 A separate reviewer verifies catalog counts, every active package
+- [x] 3.3 A separate reviewer verifies catalog counts, every active package
   route, CI run identities/outcomes, the current release/tag mismatch, and the
-  evidence-class boundary against the exact source SHA.
-- [ ] 3.4 Run `openspec validate assess-business-readiness --strict`,
+      **REVIEWED 2026-12-09** (the dispatched review session, the exact SHA
+      8df0290): the catalog counts CONSISTENT (68/68, 1 active, 65 archived);
+      the routes CONSISTENT (the full route; 11 tasks, 3 open); the CI
+      identities EXPECTED (the head runs present; Release Coverage fails by
+      design); the tag MISMATCH by design (38 commits past annotated v3.8.20);
+      the evidence boundary CONSISTENT (38 CLOSED / 4 OPEN / 26 no-status; the
+      INDEX staleness flagged + reconciled). [evidence/s4-terminus-closeout-2026-12-09.md](evidence/s4-terminus-closeout-2026-12-09.md)  evidence-class boundary against the exact source SHA.
+- [x] 3.4 Run `openspec validate assess-business-readiness --strict`,
   `openspec validate --all --strict`, and the repository's relevant
-  documentation and package checks. Reconcile the manual OpenSpec index using
+      **RUN 2026-12-09**: the package scope valid; --all 69/69; the doc-links
+      OK (1960/1960 — after the archive-move reconciliation); the manual index
+      reconciliation (the 68 specs enumerated + the 42 Status rows re-derived
+      + the summary recomputed + the jetbrains entry restored). [evidence/s4-terminus-closeout-2026-12-09.md](evidence/s4-terminus-closeout-2026-12-09.md)  documentation and package checks. Reconcile the manual OpenSpec index using
   the procedure in `acceptance-record.md` (this repository has no
   `scripts/spec_index.py`). Record actual results; do not mark tasks complete
   based on planned commands.
-- [ ] 3.5 Lead reconciles independent findings. Keep production readiness
+- [x] 3.5 Lead reconciles independent findings. Keep production readiness
   unaccepted until the adopter's required evidence and owner decisions exist.
+      **RECONCILED 2026-12-09**: the five gate families (the shared Verify
+      approved AIGGP step — the tracked-gitlink expectation vs the gitignored
+      fixture, the pin-ownership territory — pre-existing, recorded); the
+      Release Coverage (the tag gate — v3.8.21); the INDEX staleness (14 specs
+      re-derived); the open specs (the four owner/host-gated records).
+      Production readiness stays unaccepted until the adopter evidence/owner
+      decisions exist. [evidence/s4-terminus-closeout-2026-12-09.md](evidence/s4-terminus-closeout-2026-12-09.md)
