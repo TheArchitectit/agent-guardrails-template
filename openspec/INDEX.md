@@ -41,7 +41,7 @@
 | [`jetbrains-plugin-compatibility/spec.md`](specs/jetbrains-plugin-compatibility/spec.md) | jetbrains-plugin-compatibility Specification | **OPEN** | Status: OPEN (NOT_RUN 1)  [Plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-jetbrains-plugin-compatibility) |
 | [`kubernetes-profile-evidence/spec.md`](specs/kubernetes-profile-evidence/spec.md) | kubernetes-profile-evidence Specification | **OPEN** | Status: OPEN (NOT_RUN 1)  [Plan](../docs/sprints/plans/active-deployment-operations.md#dep01-render-kubernetes-profile) |
 | [`legacy-ci-go-toolchain-selection/spec.md`](specs/legacy-ci-go-toolchain-selection/spec.md) | legacy-ci-go-toolchain-selection Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-platform-ci.md#legacy-ci-go-toolchain-selection) |
-| [`local-docker-compose-pilot/spec.md`](specs/local-docker-compose-pilot/spec.md) | local-docker-compose-pilot Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-runtime-integrations.md#local-docker-compose-pilot) |
+| [`local-docker-compose-pilot/spec.md`](specs/local-docker-compose-pilot/spec.md) | local-docker-compose-pilot Specification | **OPEN** | Windows launcher acceptance host-gated (scoped publication 2026-12-09 via tpl43); the spec's acceptance status names the gate  [Plan](../docs/sprints/plans/canonical-plan-runtime-integrations.md#local-docker-compose-pilot) |
 | [`local-draft-ci-evidence/spec.md`](specs/local-draft-ci-evidence/spec.md) | local-draft-ci-evidence Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-platform-ci.md#local-draft-ci-evidence) |
 | [`mcp-docker-context/spec.md`](specs/mcp-docker-context/spec.md) | mcp-docker-context Specification | **UNKNOWN** | No status or closure table  [Plan](../docs/sprints/plans/canonical-plan-runtime-integrations.md#mcp-docker-context) |
 | [`mcp-image-codex-client-acceptance/spec.md`](specs/mcp-image-codex-client-acceptance/spec.md) | mcp-image-codex-client-acceptance Specification | **CLOSED** | Status: CLOSED (EXERCISED 3); receipt-based  [Plan](../docs/sprints/plans/active-platform-compatibility.md#qualify-ci-environment-and-mcp-client) |
@@ -105,7 +105,7 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**22 active proposals**
+**21 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
@@ -137,7 +137,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**43 archived changes**
+**44 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -184,6 +184,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-12-07-digest-followups](changes/archive/2026-12-07-digest-followups/proposal.md)
 - [2026-12-09-audit-javascript-dev-dependencies](changes/archive/2026-12-09-audit-javascript-dev-dependencies/proposal.md)
 - [2026-12-09-qualify-ci-environment-and-mcp-client](changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/proposal.md)
+- [2026-12-09-tpl43-windows-cold-start-acceptance](changes/archive/2026-12-09-tpl43-windows-cold-start-acceptance/proposal.md)
 
 ## Audit records
 

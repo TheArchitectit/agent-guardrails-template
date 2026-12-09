@@ -1,5 +1,8 @@
 # local-docker-compose-pilot Specification
 
+Status: OPEN (the Windows launcher acceptance is host-gated — scoped
+publication 2026-12-09 via the tpl43 delta; see the acceptance status below)
+
 ## Purpose
 
 Defines the root Compose build contract and a safe, isolated Windows laptop workflow for piloting the local MCP stack with disposable credentials and data.
@@ -88,7 +91,8 @@ The Windows pilot SHALL be runnable from a single PowerShell script without requ
 - **THEN** it downloads the archive for revision `2d71e714ae06a6a7b639cf16bd388b6736143104`, verifies SHA-256 `cd7756d0e6baa84af622faa20a1f20cc0d180e8b1eb4df97a0dc1b75accc879f` before extraction, and installs the Compose file and MCP build context under `%LOCALAPPDATA%\GuardrailsLaptopPilot`
 
 ### Requirement: Windows launcher is repeatable without replacing pilot data
-The launcher SHALL create its synthetic env file with create-new semantics, validate and reuse its own matching env file on restart, and preserve all pilot volumes. It SHALL reject unexpected ambient Compose overrides and containers with conflicting ownership labels.
+<!-- id: tpl-43-windows-cold-start -->
+The launcher SHALL create its synthetic env file with create-new semantics, validate and reuse its own matching env file on restart, and preserve all pilot volumes. It SHALL reject unexpected ambient Compose overrides and containers with conflicting ownership labels. Cold-start and restart acceptance SHALL run only on a separate authorized Windows host or VM using the launcher's fixed project name, with no credential values recorded.
 
 #### Scenario: Launcher reruns with its own pilot state
 - **GIVEN** the versioned source and valid synthetic env file created by this launcher already exist
@@ -99,6 +103,21 @@ The launcher SHALL create its synthetic env file with create-new semantics, vali
 - **GIVEN** the dedicated env file is malformed or a fixed-name container belongs to a different Compose project
 - **WHEN** the launcher checks local pilot state
 - **THEN** it stops without replacing credentials or taking over the container
+
+#### Scenario: cold isolated first-run creates pilot state
+- **GIVEN** the separate authorized host has the standard Docker Desktop process stopped, its configured local `desktop-linux` engine unavailable, and no launcher's fixed-name project containers, env file, or named volumes
+- **WHEN** the user invokes the parameterless pinned launcher
+- **THEN** it starts Docker Desktop, confirms the local Linux engine, creates synthetic credentials with create-new semantics without printing them, starts only the fixed-name isolated project, and records readiness and source revision without storing credential values
+
+#### Scenario: isolated restart reuses credentials and data
+- **GIVEN** the isolated cold first-run completed and its launcher-owned env file and named volumes exist
+- **WHEN** the documented volume-preserving Compose teardown runs and the user invokes the same pinned launcher again without arguments
+- **THEN** the launcher reuses the validated credentials, preserves named volumes, and records a redacted continuity result
+
+#### Scenario: isolation or secret handling cannot be verified
+- **GIVEN** the separate host is not authorized, fixed-name state already exists, or secret-safe comparison cannot be performed
+- **WHEN** acceptance is prepared or executed
+- **THEN** the acceptance run stops before modifying any existing pilot state and remains unverified
 
 ### Requirement: Windows launcher preserves credentials across source updates
 When source is repinned, the launcher SHALL validate the immediately prior revision's env file and create the new revision's env file with the same credentials using create-new semantics. It SHALL leave the prior env file unchanged.
@@ -117,12 +136,23 @@ If project volumes exist without a valid current or immediately prior launcher e
 - **THEN** it stops without generating new credentials or changing the volumes
 
 ### Requirement: Windows launcher targets only the local Docker Desktop Linux engine
-The launcher SHALL use an explicit `desktop-linux` context whose endpoint is Docker Desktop's local Windows Linux-engine named pipe, verify that the engine reports Linux, and start the installed Docker Desktop app when it is stopped. It SHALL not change Docker context or container mode.
+<!-- id: tpl-43-windows-engine-startup -->
+The launcher SHALL use an explicit `desktop-linux` context whose endpoint is Docker Desktop's local Windows Linux-engine named pipe, verify that the engine reports Linux, and start the installed Docker Desktop app when it is stopped. It SHALL NOT change Docker context or container mode. TPL-43 acceptance SHALL verify this behavior only on a separate authorized Windows host or VM.
 
 #### Scenario: Docker Desktop is stopped
 - **GIVEN** the `desktop-linux` context resolves to Docker Desktop's local Linux named pipe but the engine is not ready
 - **WHEN** the launcher starts the pilot
 - **THEN** it starts the standard Docker Desktop application and waits up to five minutes for the local Linux engine before Compose actions
+
+#### Scenario: stopped Desktop process and unavailable local engine on acceptance host
+- **GIVEN** a separate authorized Windows host or VM has the configured local `desktop-linux` context but Docker Desktop is stopped and the engine is unavailable
+- **WHEN** the parameterless pinned launcher runs
+- **THEN** it starts the standard Docker Desktop application, waits no more than five minutes, confirms the named-pipe endpoint resolves to a responsive Linux engine, and proceeds only against the launcher's fixed project name
+
+#### Scenario: the selected engine is not the authorized local engine
+- **GIVEN** the context endpoint or engine identity differs from the separate authorized host's local Docker Desktop Linux engine
+- **WHEN** the launcher checks its target
+- **THEN** it stops before running any Compose operation and the acceptance remains unverified
 
 ### Requirement: Launcher checks effective local policy before startup
 Before container startup the launcher SHALL render and inspect Compose configuration without revealing credentials, then verify source revision, local profile and attestation, credential wiring, and IPv4 loopback-only port publications. After startup it SHALL check the active port bindings and application readiness.
@@ -136,3 +166,17 @@ Before container startup the launcher SHALL render and inspect Compose configura
 - **GIVEN** Compose health-aware startup succeeds
 - **WHEN** the launcher checks the active bindings and readiness endpoint
 - **THEN** both services ports map to IPv4 loopback and `http://127.0.0.1:8081/health/ready` returns HTTP 200
+
+## Acceptance status (scoped publication — 2026-12-09)
+
+The four Windows launcher requirements (repeatable-without-replacing,
+credentials-across-updates, no-credential-replacement, local-engine-only,
+effective-policy-check) published via the tpl43 delta at its scoped archive.
+The separate-host cold-start acceptance they require is **NOT_RUN —
+host-gated**: no Windows host appears in the live fleet map (the
+fleet-production-readiness audit's probe: UCS03, AI01-AI05, dell-u2,
+nixos-plasma-down all Linux). The TPL-39 startup/restart evidence alone must
+not close the acceptance (the tpl43 workflow follow-up). The named remainder:
+a provisioned + authorized separate Windows host/VM (Docker Desktop, stopped
+cold start, unavailable `desktop-linux` engine, clean fixed-name project
+state); tasks 1.1-2.3 run as recorded in the tpl43 package evidence.
