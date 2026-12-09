@@ -10,13 +10,19 @@ Ensure semantic content redaction and blocking produce auditable hashed evidence
 
 ### Requirement: auditable redaction
 
-When policy action is redact, the runtime SHALL remove the offending span, record a cryptographic digest of the removed span and the rule triggered in the evidence envelope, and never store raw sensitive content in the ledger unless explicitly policy-authorized for a restricted vault.
+When policy action is redact, the runtime SHALL remove the offending span before returning content, record a cryptographic digest of the removed span, category, and triggered rule in the evidence envelope, and never store raw sensitive content in the ledger unless explicitly policy-authorized for a restricted vault. If the configured runtime cannot perform span removal or produce the required evidence, policy loading or the decision SHALL fail closed and SHALL NOT report redaction as exercised.
 
 #### Scenario: credential redacted from tool output
 
 - **GIVEN** tool output containing a credential pattern or classified secret
-- **WHEN** redaction runs
-- **THEN** the agent receives the redacted output with disclosure, and the envelope contains the span digest and category without leaking the secret into the ledger.
+- **WHEN** a supported redaction rule runs
+- **THEN** the agent receives the output with the declared span removed and disclosure, and the envelope contains its digest, category, and rule without the secret in the ledger
+
+#### Scenario: redaction action unsupported
+
+- **GIVEN** a policy selects redaction but the configured runtime lacks span-removal support
+- **WHEN** the policy loads or the decision is evaluated
+- **THEN** evaluation fails closed and does not claim redaction was exercised
 
 ### Requirement: per-category conformance corpora
 
@@ -30,13 +36,13 @@ Each shipped category SHALL have a versioned positive and negative corpus and a 
 
 ### Requirement: version-bump invalidation
 
-Incrementing a classifier or model version in the bundle SHALL invalidate prior conformance claims for affected categories until conformance is re-run against the new version.
+Incrementing a classifier or model version SHALL invalidate prior claims for affected categories until conformance runs against the new version. Release promotion SHALL require a current passing report bound to the classifier/model, bundle policy, corpus versions, and candidate. Missing, stale, or failing reports SHALL block verified promotion.
 
 #### Scenario: model upgraded without corpus run
 
 - **GIVEN** a bundle updates a classifier version
 - **WHEN** the bundle is evaluated for release without a matching conformance report for the new version
-- **THEN** the gate flags the category claims as stale and blocks verified promotion.
+- **THEN** the gate flags category claims as stale and blocks verified promotion
 
 ## Requirement Closure
 
