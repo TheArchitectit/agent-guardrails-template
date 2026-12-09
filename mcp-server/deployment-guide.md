@@ -395,3 +395,93 @@ curl -s http://localhost:8081/health/ready
 ## Continued
 
 Configuration, Compose, deployment testing and troubleshooting are in [deployment-guide-configuration.md](./deployment-guide-configuration.md).
+
+## Production guide reconciliation (2026-12-09)
+
+The guide's manual commands (dated 2026-08-15) are traced to their current
+implementations and supported profiles below; the superseded paths are
+named. The procedure sections (protected secret injection, preflight,
+staging, migration, readiness, recovery) carry the current flow. No secret
+VALUES appear in any example — generation commands only.
+
+### Command → implementation trace
+
+| Guide command (2026-08-15) | Current implementation | Supported profile | Superseded / superseding |
+|---|---|---|---|
+| `sed -i BIND_ADDR .env` (Quick Deploy step 1) | the bind posture: `MCP_BIND_HOST`/`WEB_BIND_HOST` + `DEPLOYMENT_PROFILE` + `DEPLOYMENT_BIND_ATTESTATION` (the container-wide bind is allowed only on the attested isolated local bridge) | local (attested) / tailnet / public | the BIND_ADDR sed is superseded by the bind-attestation env set |
+| `openssl rand` secret generation (5 values) | the R17-06 secret set: MCP_API_KEY, IDE_API_KEY, JWT_SECRET, DB_PASSWORD, REDIS_PASSWORD, WEBHOOK_ENCRYPTION_KEY, TEAM_ENCRYPTION_KEY, FALLBACK_API_KEY (+ EVIDENCE_PRIVATE_KEY for the signed evidence, + CREDENTIAL_VERIFIER_KEY for the credential registry) — the secret files carry POSIX mode 0600 | all | the 5-value generation is superseded by the R17-06 set |
+| `podman build` + `podman pod create` + manual postgres/redis/server runs (Quick Deploy step 2) | the compose path (`mcp-server/deploy/` + `docker-compose.yml`) or the Kubernetes render path (below); the podman-compose path (`mcp-server/deploy/podman-compose.yml`) | compose / k8s render | the manual podman pod path is superseded (kept for the rootless-host precedent) |
+| Kubernetes render (`python scripts/render_k8s_profile.py …`) | current — `scripts/render_k8s_profile.py` (render + preflight; never contacts a cluster, no apply) | process-local-single-instance | current (the profile + the preflight gate) |
+| Detailed Steps: environment setup + `.env` | the `.env` + the compose env (deploy dir) or the k8s render values | compose / k8s | superseded by the compose env / render values |
+
+### The current production procedure
+
+**1. Protected secret injection (R17-06).** The secrets come from the
+generation commands (never checked-in values); the secret FILES carry POSIX
+mode 0600 (the secret-source policy refuses group/world-accessible sources);
+the credential registry (when used) carries the verifier key (>= 128 bits) +
+the record set (role, scopes, resources, expires_at within 90 days).
+
+```bash
+# Generation (no values in this guide):
+DB_PASSWORD=$(openssl rand -base64 24)
+REDIS_PASSWORD=$(openssl rand -base64 24)
+MCP_API_KEY=$(openssl rand -hex 24)      # the policy wants a mixed character set
+IDE_API_KEY=$(openssl rand -hex 24)
+JWT_SECRET=$(openssl rand -hex 32)
+WEBHOOK_ENCRYPTION_KEY=$(openssl rand -hex 32)
+TEAM_ENCRYPTION_KEY=$(openssl rand -hex 32)
+FALLBACK_API_KEY=$(openssl rand -hex 24)
+# Secret files: mode 0600, owner = the runtime user.
+```
+
+**2. Preflight (render).** The Kubernetes path renders + preflights before
+any apply:
+
+```bash
+python3 scripts/render_k8s_profile.py \
+  --template mcp-server/deploy/k8s-deployment.yaml \
+  --profile mcp-server/deploy/profiles/process-local-single-instance.yaml \
+  --version <release> --git-commit <sha> \
+  --output artifacts/k8s/process-local-single-instance.yaml
+# preflight PASS = the rendered objects qualify (the profile, the session
+# mode, the replicas/HPA, the rollout). The renderer never applies.
+```
+
+**3. Staging.** The isolated staging run (the disposable host): the compose
+stack or the k3d cluster (the render → namespace → apply → the operator
+inputs: the four secrets, the bind attestation, the probe bind host). The
+stage carries no live credentials (the synthetic set).
+
+**4. Migration.** The ordered migrations run before the server starts (the
+migration job owns the schema; the server's schema gate refuses a
+below-version database at startup):
+
+```bash
+# The ordered apply (001..019) over the target database, then the ledger.
+# The server's schema gate reads the ledger (SELECT version FROM
+# schema_migrations) and refuses to start below the required version.
+```
+
+**5. Readiness.** The readiness contract: the server's `/health/ready` (the
+lifecycle + the checks) + the probe contract (the k8s liveness exec
+`/server --health-check`; the readiness httpGet /health/ready — the web bind
+must be reachable by the probe). The instance is READY when the checks pass.
+
+**6. Recovery.** The recovery path (rehearsed 2026-12-09, the ops04
+record): the ordered migrations → readiness → drain (SIGTERM → graceful) →
+backup (pg_dump) → wipe → restore → integrity (the ledger + the table
+counts) → the operator-controlled recovery (the restart against the restored
+database → READY).
+
+### The staging execution record (2026-12-09, ai04)
+
+The documented sequence executed in the isolated staging environment (the
+command-level results): the render + preflight PASS (dep01 record); the
+ordered migrations 001-019 (3s, ledger 19/19 — ops04 record); the readiness
+(t+1s) + the drain (SIGTERM → graceful — ops04 record); the backup → wipe →
+restore → integrity (19/19 + 22 tables) + the recovery-ready (t+1s — ops04
+record); the k3d cluster apply → 1/1 Running + the endpoint registered
+(dep01 record); the registry revocation bound (<=12s — ops03 record). No
+private credentials or endpoints in the records (the synthetic set; the
+references are the archived packages' evidence files).

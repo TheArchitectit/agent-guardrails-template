@@ -105,7 +105,7 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**4 active proposals**
+**3 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
@@ -137,7 +137,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**61 archived changes**
+**62 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -202,6 +202,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-12-09-ops03-verify-multi-instance-revocation](changes/archive/2026-12-09-ops03-verify-multi-instance-revocation/proposal.md)
 - [2026-12-09-ops04-rehearse-operational-recovery](changes/archive/2026-12-09-ops04-rehearse-operational-recovery/proposal.md)
 - [2026-12-09-dep01-render-kubernetes-profile](changes/archive/2026-12-09-dep01-render-kubernetes-profile/proposal.md)
+- [2026-12-09-dep02-reconcile-production-guide](changes/archive/2026-12-09-dep02-reconcile-production-guide/proposal.md)
 
 ## Audit records
 
