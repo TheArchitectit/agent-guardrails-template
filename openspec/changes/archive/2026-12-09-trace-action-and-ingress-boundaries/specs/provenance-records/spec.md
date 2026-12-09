@@ -2,7 +2,7 @@
 
 > **Delta status (2026-12-04): PUBLICATION DEFERRED — not consumed.** This delta
 > modifies requirements in the existing canonical spec
-> [`openspec/specs/provenance-records/spec.md`](../../../../specs/provenance-records/spec.md).
+> [`openspec/specs/provenance-records/spec.md`](../../../../../specs/provenance-records/spec.md).
 > The canonical requirement text it modifies is closure-evidenced (EXERCISED rows), so
 > applying this draft now would replace verified text with unverified text and invalidate
 > the closure table.

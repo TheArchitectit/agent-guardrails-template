@@ -44,7 +44,7 @@ Before pin ownership or values change, affected scripts and tests SHALL be valid
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/reconcile-devgate-pin-ownership/specs/devgate-pin-ownership/spec.md`](../../changes/reconcile-devgate-pin-ownership/specs/devgate-pin-ownership/spec.md);
+[`changes/archive/2026-12-09-reconcile-devgate-pin-ownership/specs/devgate-pin-ownership/spec.md`](../../changes/archive/2026-12-09-reconcile-devgate-pin-ownership/specs/devgate-pin-ownership/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

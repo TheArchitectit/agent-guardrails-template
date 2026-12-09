@@ -18,7 +18,7 @@ A supported Kubernetes rollout SHALL produce a version-bound manifest whose appl
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/dep01-render-kubernetes-profile/specs/kubernetes-profile-evidence/spec.md`](../../changes/dep01-render-kubernetes-profile/specs/kubernetes-profile-evidence/spec.md);
+[`changes/archive/2026-12-09-dep01-render-kubernetes-profile/specs/kubernetes-profile-evidence/spec.md`](../../changes/archive/2026-12-09-dep01-render-kubernetes-profile/specs/kubernetes-profile-evidence/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

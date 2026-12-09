@@ -3,9 +3,9 @@
 At draft #13 revision `109c95213a1a64518707dcfd27d3b81a2433021d`, the
 pinned DevGate charset gate reported seven violations in three files:
 
-- `openspec/changes/tpl45-policy-pack-activation-evidence/gaps.md`
-- `openspec/changes/tpl46-multi-agent-enforcement-evidence/proposal.md`
-- `openspec/changes/tpl47-compliance-live-probe-evidence/gaps.md`
+- `openspec/changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/gaps.md`
+- `openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/proposal.md`
+- `openspec/changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/gaps.md`
 
 The candidate replaces each section-sign citation with `Sec.` and retains
 the original sections and range endpoints. The independent diff review

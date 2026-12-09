@@ -79,7 +79,7 @@ For the pull request's checks page and the Actions run list at the PR's event:
 ## Where the receipt lands
 
 - Append the receipt to
-  `openspec/changes/qualify-ci-environment-and-mcp-client/runner-and-context-evidence.md`
+  `openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/runner-and-context-evidence.md`
   under the existing "Configured runner and fork PR evidence" section, with
   the PR URL, run/job URLs, capture date, and the checklist results.
 - Mark task **1.3b** complete in `tasks.md` citing that receipt. Only then can

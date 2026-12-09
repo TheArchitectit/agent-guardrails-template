@@ -42,7 +42,7 @@ GUARDRAILS_SMOKE_CODEX_AUTH=1 scripts/run_mcp_image_codex_harness.sh \
   --receipt "$receipt_dir/codex-receipt.txt" --run-codex
 ```
 
-See the [qualification evidence](../../openspec/changes/qualify-ci-environment-and-mcp-client/evidence.md).
+See the [qualification evidence](../../openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence.md).
 
 ### When the worker cannot complete a build
 

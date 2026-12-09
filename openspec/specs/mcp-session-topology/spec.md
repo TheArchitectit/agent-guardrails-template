@@ -26,7 +26,7 @@ Deployment preflight SHALL verify that configured replicas and routing match the
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/tpl53-qualify-mcp-session-topology/specs/mcp-session-topology/spec.md`](../../changes/tpl53-qualify-mcp-session-topology/specs/mcp-session-topology/spec.md);
+[`changes/archive/2026-12-09-tpl53-qualify-mcp-session-topology/specs/mcp-session-topology/spec.md`](../../changes/archive/2026-12-09-tpl53-qualify-mcp-session-topology/specs/mcp-session-topology/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

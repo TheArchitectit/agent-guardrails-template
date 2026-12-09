@@ -29,8 +29,8 @@ build-context filtering to a temporary loopback HTTP receiver. The test read
 the transmitted tar, checked that all ten excluded paths were absent, and
 found all five required inputs plus the Dockerfile. The receiver deliberately
 closes the connection after receiving the archive. Image builds and MCP runtime
-acceptance have separate receipts. [Test](../../../tests/test_mcp_docker_context_transport.py)
-· [Fixture](../../../tests/mcp_docker_context_fixture.py) · [MCP worker receipts](evidence.md)
+acceptance have separate receipts. [Test](../../../../tests/test_mcp_docker_context_transport.py)
+· [Fixture](../../../../tests/mcp_docker_context_fixture.py) · [MCP worker receipts](evidence.md)
 
 ```sh
 MCP_DOCKER_CONTEXT_REQUIRE_CLI=1 python3 -m unittest discover -s tests -p test_mcp_docker_context_transport.py -v

@@ -35,7 +35,7 @@ A measured compliance report SHALL derive each covered control only from a named
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/tpl47-compliance-live-probe-evidence/specs/compliance-probe-report-evidence/spec.md`](../../changes/tpl47-compliance-live-probe-evidence/specs/compliance-probe-report-evidence/spec.md);
+[`changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/specs/compliance-probe-report-evidence/spec.md`](../../changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/specs/compliance-probe-report-evidence/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

@@ -18,7 +18,7 @@ A rollout SHALL have an approved inventory of consumers, topology, supported pro
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/ops01-approve-rollout-inventory/specs/rollout-inventory-and-ownership/spec.md`](../../changes/ops01-approve-rollout-inventory/specs/rollout-inventory-and-ownership/spec.md);
+[`changes/archive/2026-12-09-ops01-approve-rollout-inventory/specs/rollout-inventory-and-ownership/spec.md`](../../changes/archive/2026-12-09-ops01-approve-rollout-inventory/specs/rollout-inventory-and-ownership/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

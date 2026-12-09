@@ -94,11 +94,11 @@ The current [gap register](2026-11-25-template-gap-register.md) links the existi
 
 | Delivered surface with missing canonical coverage | Checked implementation | OpenSpec disposition |
 |---|---|---|
-| Pi Four Laws hooks, permissions, command approval and output warnings | `pi-extension/index.ts`, `handlers.ts`, `permissions/`, `output-validator/` | [TPL-44](../changes/tpl44-pi-consumer-runtime-evidence/proposal.md) |
-| MCP policy-pack digest, dependency and signed activation | `mcp-server/internal/guardrails/policy_pack.go`, `policy_signature.go` | [TPL-45](../changes/tpl45-policy-pack-activation-evidence/proposal.md) |
-| MCP multi-agent registry, conflicts and safety chains | `mcp-server/internal/guardrails/multi_agent_registry.go`, `multi_agent_conflict.go`, `safety_chain*` | [TPL-46](../changes/tpl46-multi-agent-enforcement-evidence/proposal.md) |
-| MCP compliance probes and reported evidence | `mcp-server/internal/guardrails/compliance.go`, `compliance_probe.go`, `compliance_report.go` | [TPL-47](../changes/tpl47-compliance-live-probe-evidence/proposal.md) |
-| Windows launcher automatic cold start of Docker Desktop | `scripts/start-laptop-pilot.ps1`, `Ensure-LocalDocker` | [TPL-43](../changes/tpl43-windows-cold-start-acceptance/proposal.md) |
+| Pi Four Laws hooks, permissions, command approval and output warnings | `pi-extension/index.ts`, `handlers.ts`, `permissions/`, `output-validator/` | [TPL-44](../changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/proposal.md) |
+| MCP policy-pack digest, dependency and signed activation | `mcp-server/internal/guardrails/policy_pack.go`, `policy_signature.go` | [TPL-45](../changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/proposal.md) |
+| MCP multi-agent registry, conflicts and safety chains | `mcp-server/internal/guardrails/multi_agent_registry.go`, `multi_agent_conflict.go`, `safety_chain*` | [TPL-46](../changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/proposal.md) |
+| MCP compliance probes and reported evidence | `mcp-server/internal/guardrails/compliance.go`, `compliance_probe.go`, `compliance_report.go` | [TPL-47](../changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/proposal.md) |
+| Windows launcher automatic cold start of Docker Desktop | `scripts/start-laptop-pilot.ps1`, `Ensure-LocalDocker` | [TPL-43](../changes/archive/2026-12-09-tpl43-windows-cold-start-acceptance/proposal.md) |
 
 ## Upstream handoffs
 
@@ -124,11 +124,11 @@ The table records each tracked change at the audited revision. Task totals come 
 | [2026-11-25-register-root-python-test-suite](../changes/archive/2026-11-25-register-root-python-test-suite/tasks.md) | Archived | 3/3 | 1 | [Receipt](../changes/archive/2026-11-25-register-root-python-test-suite/evidence.md) |
 | [2026-11-25-regression-tpl32-committed-diff-coverage](../changes/archive/2026-11-25-regression-tpl32-committed-diff-coverage/tasks.md) | Archived | 4/4 | 1 | [Receipt](../changes/archive/2026-11-25-regression-tpl32-committed-diff-coverage/evidence.md) |
 | [2026-11-25-repair-laptop-docker-compose](../changes/archive/2026-11-25-repair-laptop-docker-compose/tasks.md) | Archived | 13/13 | 1 | [Receipt](../changes/archive/2026-11-25-repair-laptop-docker-compose/evidence.md) |
-| [audit-javascript-dev-dependencies](../changes/audit-javascript-dev-dependencies/tasks.md) | Active | 0/3 | 1 | — |
-| [bind-assembly-to-runtime-evidence](../changes/bind-assembly-to-runtime-evidence/tasks.md) | Active | 0/4 | 1 | — |
-| [bind-decision-evidence-context](../changes/bind-decision-evidence-context/tasks.md) | Active | 0/3 | 1 | — |
-| [dep01-render-kubernetes-profile](../changes/dep01-render-kubernetes-profile/tasks.md) | Active | 0/3 | 1 | — |
-| [dep02-reconcile-production-guide](../changes/dep02-reconcile-production-guide/tasks.md) | Active | 0/3 | 1 | — |
+| [audit-javascript-dev-dependencies](../changes/archive/2026-12-09-audit-javascript-dev-dependencies/tasks.md) | Active | 0/3 | 1 | — |
+| [bind-assembly-to-runtime-evidence](../changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/tasks.md) | Active | 0/4 | 1 | — |
+| [bind-decision-evidence-context](../changes/archive/2026-12-09-bind-decision-evidence-context/tasks.md) | Active | 0/3 | 1 | — |
+| [dep01-render-kubernetes-profile](../changes/archive/2026-12-09-dep01-render-kubernetes-profile/tasks.md) | Active | 0/3 | 1 | — |
+| [dep02-reconcile-production-guide](../changes/archive/2026-12-09-dep02-reconcile-production-guide/tasks.md) | Active | 0/3 | 1 | — |
 | [fix-gitlab-requirements-inputs](../changes/archive/2026-11-25-fix-gitlab-requirements-inputs/tasks.md) | Active | 0/3 | 1 | — |
 | [fix-regression-guard-step-output](../changes/archive/2026-11-25-fix-regression-guard-step-output/tasks.md) | Active | 4/5 | 1 | [Receipt](../changes/archive/2026-11-25-fix-regression-guard-step-output/evidence.md) |
 | [fix-windsurf-single-skill-target](../changes/archive/2026-11-25-fix-windsurf-single-skill-target/tasks.md) | Active | 0/3 | 1 | — |
@@ -136,23 +136,23 @@ The table records each tracked change at the audited revision. Task totals come 
 | [ide01-initialize-vscode-client](../changes/archive/2026-11-25-ide01-initialize-vscode-client/tasks.md) | Active | 0/4 | 1 | — |
 | [ide02-align-ide-rest-endpoint](../changes/archive/2026-11-25-ide02-align-ide-rest-endpoint/tasks.md) | Active | 0/4 | 1 | — |
 | [ide03-align-selection-payload](../changes/archive/2026-11-26-ide03-align-selection-payload/tasks.md) | Active | 0/4 | 1 | — |
-| [implement-semantic-redaction-evidence](../changes/implement-semantic-redaction-evidence/tasks.md) | Active | 0/3 | 2 | — |
+| [implement-semantic-redaction-evidence](../changes/archive/2026-12-09-implement-semantic-redaction-evidence/tasks.md) | Active | 0/3 | 2 | — |
 | [inv01-canonical-openspec-inventory](../changes/archive/2026-11-25-inv01-canonical-openspec-inventory/tasks.md) | Active | 0/6 | 1 | — |
 | [isolate-gitleaks-runner-install](../changes/archive/2026-11-25-isolate-gitleaks-runner-install/tasks.md) | Active | 3/4 | 1 | [Receipt](../changes/archive/2026-11-25-isolate-gitleaks-runner-install/evidence.md) |
 | [legacy01-stale-numbered-design-claims](../changes/archive/2026-11-26-legacy01-stale-numbered-design-claims/tasks.md) | Archived | 7/7 | 1 | [Receipt](../changes/archive/2026-11-26-legacy01-stale-numbered-design-claims/evidence.md) |
-| [ops01-approve-rollout-inventory](../changes/ops01-approve-rollout-inventory/tasks.md) | Active | 0/3 | 1 | — |
-| [ops02-verify-external-consumer](../changes/ops02-verify-external-consumer/tasks.md) | Active | 0/3 | 1 | — |
-| [ops03-verify-multi-instance-revocation](../changes/ops03-verify-multi-instance-revocation/tasks.md) | Active | 0/3 | 1 | — |
-| [ops04-rehearse-operational-recovery](../changes/ops04-rehearse-operational-recovery/tasks.md) | Active | 0/3 | 1 | — |
+| [ops01-approve-rollout-inventory](../changes/archive/2026-12-09-ops01-approve-rollout-inventory/tasks.md) | Active | 0/3 | 1 | — |
+| [ops02-verify-external-consumer](../changes/archive/2026-12-09-ops02-verify-external-consumer/tasks.md) | Active | 0/3 | 1 | — |
+| [ops03-verify-multi-instance-revocation](../changes/archive/2026-12-09-ops03-verify-multi-instance-revocation/tasks.md) | Active | 0/3 | 1 | — |
+| [ops04-rehearse-operational-recovery](../changes/archive/2026-12-09-ops04-rehearse-operational-recovery/tasks.md) | Active | 0/3 | 1 | — |
 | [package-team-cli-python-backend](../changes/archive/2026-11-26-package-team-cli-python-backend/tasks.md) | Active | 0/3 | 1 | — |
 | [pkg01-declare-pi-mcp-sdk-dev-dependency](https://github.com/TheArchitectit/agent-guardrails-template/blob/30b63f63c0462809269a0c9aa9fd64515210cc20/openspec/changes/pkg01-declare-pi-mcp-sdk-dev-dependency/tasks.md) | Active | 0/4 | 1 | — |
 | [pkg02-align-pi-package-name](../changes/archive/2026-11-26-pkg02-align-pi-package-name/tasks.md) | Archived | 4/4 | 1 | [Receipt](../changes/archive/2026-11-26-pkg02-align-pi-package-name/evidence.md) |
 | [preserve-hidden-agent-install-paths](../changes/archive/2026-11-25-preserve-hidden-agent-install-paths/tasks.md) | Active | 0/3 | 1 | — |
-| [reconcile-devgate-pin-ownership](../changes/reconcile-devgate-pin-ownership/tasks.md) | Active | 0/4 | 1 | — |
+| [reconcile-devgate-pin-ownership](../changes/archive/2026-12-09-reconcile-devgate-pin-ownership/tasks.md) | Active | 0/4 | 1 | — |
 | [reconcile-platform-current-state](../changes/archive/2026-11-25-reconcile-platform-current-state/tasks.md) | Archived | 4/4 | 1 | [Receipt](../changes/archive/2026-11-25-reconcile-platform-current-state/evidence.md) |
-| [release-gate-conformance-reports](../changes/release-gate-conformance-reports/tasks.md) | Active | 0/3 | 2 | — |
+| [release-gate-conformance-reports](../changes/archive/2026-12-09-release-gate-conformance-reports/tasks.md) | Active | 0/3 | 2 | — |
 | [release-tpl35-publish-approved-main](../changes/archive/2026-12-02-release-tpl35-publish-approved-main/tasks.md) | Active | 0/4 | 1 | — |
-| [trace-action-and-ingress-boundaries](../changes/trace-action-and-ingress-boundaries/tasks.md) | Active | 0/4 | 2 | — |
+| [trace-action-and-ingress-boundaries](../changes/archive/2026-12-09-trace-action-and-ingress-boundaries/tasks.md) | Active | 0/4 | 2 | — |
 | [use-timezone-aware-python-utc](../changes/archive/2026-11-25-use-timezone-aware-python-utc/tasks.md) | Active | 0/3 | 1 | — |
-| [verify-sandbox-runtime-conformance](../changes/verify-sandbox-runtime-conformance/tasks.md) | Active | 0/6 | 1 | — |
-| [verify-semantic-conformance-evidence](../changes/verify-semantic-conformance-evidence/tasks.md) | Active | 0/3 | 1 | — |
+| [verify-sandbox-runtime-conformance](../changes/archive/2026-12-09-verify-sandbox-runtime-conformance/tasks.md) | Active | 0/6 | 1 | — |
+| [verify-semantic-conformance-evidence](../changes/archive/2026-12-09-verify-semantic-conformance-evidence/tasks.md) | Active | 0/3 | 1 | — |

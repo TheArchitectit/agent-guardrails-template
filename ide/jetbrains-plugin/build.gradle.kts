@@ -18,6 +18,7 @@ dependencies {
     intellijPlatform {
         create("IC", "2023.3.2")
         instrumentationTools()
+        pluginVerifier()
     }
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.10.1")
@@ -25,6 +26,14 @@ dependencies {
 
 kotlin {
     jvmToolchain(21)
+}
+
+intellijPlatform {
+    pluginVerification {
+        ides {
+            recommended()
+        }
+    }
 }
 
 tasks {

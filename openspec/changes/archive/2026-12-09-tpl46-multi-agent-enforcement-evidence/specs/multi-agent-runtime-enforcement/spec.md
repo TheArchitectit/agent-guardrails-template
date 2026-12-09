@@ -1,7 +1,7 @@
 # Spec Delta
 
 > **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
-> [`openspec/specs/multi-agent-runtime-enforcement/spec.md`](../../../../specs/multi-agent-runtime-enforcement/spec.md)
+> [`openspec/specs/multi-agent-runtime-enforcement/spec.md`](../../../../../specs/multi-agent-runtime-enforcement/spec.md)
 > by the change-closure pass. Do not re-apply this delta at archive ceremony.
 
 ## ADDED Requirements

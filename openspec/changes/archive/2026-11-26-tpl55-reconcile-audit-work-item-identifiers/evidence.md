@@ -5,8 +5,8 @@ The reviewed main was 7585c2cf4b2bfa85e20829b36188bd534c2d3326. The independent 
 | Active ID | Proposal |
 |---|---|
 | TPL-52 | [Optional surface authorization](../2026-12-04-tpl52-enforce-optional-surface-authorization/proposal.md) |
-| TPL-53 | [MCP session topology](../../tpl53-qualify-mcp-session-topology/proposal.md) |
-| TPL-54 | [Organization-scoped documents](../../tpl54-qualify-organization-scoped-documents/proposal.md) |
+| TPL-53 | [MCP session topology](../2026-12-09-tpl53-qualify-mcp-session-topology/proposal.md) |
+| TPL-54 | [Organization-scoped documents](../2026-12-09-tpl54-qualify-organization-scoped-documents/proposal.md) |
 
 All 15 Git blobs in the three proposals matched their original IDs after the directory moves. The integration audit and task queue agreed with the register, and the three architecture changes remained active. No runtime acceptance tasks were marked complete.
 

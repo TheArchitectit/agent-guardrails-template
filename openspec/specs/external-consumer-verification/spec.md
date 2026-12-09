@@ -18,7 +18,7 @@ Where an external consumer participates, rollout evidence SHALL show that the na
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/ops02-verify-external-consumer/specs/external-consumer-verification/spec.md`](../../changes/ops02-verify-external-consumer/specs/external-consumer-verification/spec.md);
+[`changes/archive/2026-12-09-ops02-verify-external-consumer/specs/external-consumer-verification/spec.md`](../../changes/archive/2026-12-09-ops02-verify-external-consumer/specs/external-consumer-verification/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
