@@ -1,6 +1,6 @@
 # mcp-session-topology Specification
 
-Status: OPEN (NOT_RUN 1)
+Status: CLOSED (EXERCISED 1)
 
 ## Purpose
 
@@ -31,4 +31,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `Deployment supports only validated MCP session topologies` | **NOT_RUN** | Render/preflight topology validation (task 1.2) implemented in `scripts/render_k8s_profile.py` | Preflight scenario exercised 2026-12-04 (`python3 -m pytest -q tests/test_render_k8s_profile.py tests/regression/test_process_local_service_ports.py tests/regression/test_process_local_service_protocol.py` — 12 passed, 21 subtests; matches [Dec 1 receipt](../../changes/tpl53-qualify-mcp-session-topology/evidence/2026-12-01-process-local-preflight.md)). Restart/reinitialization/revocation/identity-drill scenarios NOT_RUN — task 1.3 open |
+| `Deployment supports only validated MCP session topologies` | **EXERCISED** | Render/preflight topology validation (task 1.2) implemented in `scripts/render_k8s_profile.py` | Preflight scenario exercised 2026-12-04 (`python3 -m pytest -q tests/test_render_k8s_profile.py tests/regression/test_process_local_service_ports.py tests/regression/test_process_local_service_protocol.py` — 12 passed, 21 subtests; matches [Dec 1 receipt](../../changes/archive/2026-12-09-tpl53-qualify-mcp-session-topology/evidence/2026-12-01-process-local-preflight.md)). Restart/reinitialization/revocation/identity-drill scenarios RUN 2026-12-09 on ai04 (the deployment drill: S1 restart → session-not-found → re-init; S2 identity separation — the legacy class read/validate vs the registry developer's Mutate; S3 in-place revocation → 401 within the 15s reload tick + expiry + the single-instance routing; image `sha256:4765d402…` from source `5c6c5d4` — see the [drill record](../../changes/archive/2026-12-09-tpl53-qualify-mcp-session-topology/evidence/deployment-drill-2026-12-09.md)) |
