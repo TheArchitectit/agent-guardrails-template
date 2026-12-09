@@ -86,6 +86,11 @@ type Observation struct {
 	// Detail is a bounded, non-secret explanation. It is recorded in the
 	// evidence bundle and must never contain a credential or raw user content.
 	Detail string
+	// BuildDigest is the runtime-observed MCP build identity (the image
+	// digest or build-commit digest the component reports). TPL-36: the
+	// assembly-to-runtime binding compares it against the selected assembly's
+	// BuildDigest; empty means the component reported none.
+	BuildDigest string
 	// PolicyDigest is the policy identity the component is running under, when
 	// the component consumes policy (R08-4.2.2).
 	PolicyDigest string
@@ -182,6 +187,12 @@ type Bundle struct {
 	// is absent when the caller declared none, which is a different fact from
 	// "the inputs matched" and must not read as one.
 	PolicyInputs []PolicyInput `json:"policy_inputs,omitempty"`
+	// TPL-36 — the assembly-to-runtime binding: the selected assembly's MCP
+	// build identity + the binding outcome (matched / mismatch / missing) +
+	// the reason when the binding is not established.
+	BuildDigest        string `json:"build_digest,omitempty"`
+	BuildBinding       string `json:"build_binding"`
+	BuildBindingReason string `json:"build_binding_reason,omitempty"`
 	// Provenance reports whether the declared inputs were verified against the
 	// manifest's policy digest. `not_declared` is honest rather than green.
 	Provenance ProvenanceStatus `json:"provenance"`
@@ -295,6 +306,7 @@ func Evaluate(req EvaluateRequest) (*Bundle, error) {
 
 	// 1. Measure component state from the live process.
 	b.Components = make([]ComponentState, 0, len(req.Manifest.Components))
+	observedBuilds := make([]string, 0, len(req.Manifest.Components))
 	for _, c := range req.Manifest.Components {
 		cs := ComponentState{
 			ID:        c.ID,
@@ -306,6 +318,9 @@ func Evaluate(req EvaluateRequest) (*Bundle, error) {
 		}
 		if req.Observer != nil {
 			obs := req.Observer.Observe(c)
+			if obs.BuildDigest != "" {
+				observedBuilds = append(observedBuilds, obs.BuildDigest)
+			}
 			if obs.ComponentID != "" && obs.ComponentID != c.ID {
 				// A mismatched observation is a wiring defect. Treating it as
 				// evidence for this component would attribute one control's
@@ -401,6 +416,13 @@ func Evaluate(req EvaluateRequest) (*Bundle, error) {
 	b.RecommendationProblems = recProblems
 
 	b.EndedAt = clock().UTC()
+	// TPL-36 — the assembly-to-runtime binding: the runtime-observed MCP build
+	// identity vs the selected assembly's. The binding is its own recorded
+	// axis (the bundle carries the outcome); Spec 08's verdict derivation is
+	// unaffected — a mismatch or a missing identity rejects the BINDING, not
+	// the evaluation's other stages.
+	b.BuildDigest = req.Manifest.BuildDigest
+	b.BuildBinding, b.BuildBindingReason = bindAssemblyToRuntime(req.Manifest.BuildDigest, observedBuilds)
 	b.Requirements = evaluateRequirements(req.Manifest, b)
 	b.Verdict, b.Unmet = deriveVerdict(req.Manifest, b)
 	b.EvaluationID = b.computeID()
@@ -752,4 +774,29 @@ func CompareReplay(stored, fresh *Bundle) ReplayComparison {
 		sort.Strings(cmp.Reasons)
 	}
 	return cmp
+}
+
+// bindAssemblyToRuntime reports the assembly-to-runtime binding (TPL-36):
+// the runtime-observed MCP build identity against the selected assembly's.
+// "matched" when every observed component reports the assembly's build
+// digest; "mismatch" when any observed identity differs; "missing" when
+// either side carries no build identity. The binding rejects on mismatch or
+// missing identity — the outcome is the recorded axis the bundle carries.
+func bindAssemblyToRuntime(assemblyBuild string, observedBuilds []string) (string, string) {
+	if assemblyBuild == "" {
+		return "missing", "the selected assembly declares no MCP build digest"
+	}
+	if len(observedBuilds) == 0 {
+		return "missing", "no runtime component reported an MCP build digest"
+	}
+	mismatches := make([]string, 0)
+	for _, observed := range observedBuilds {
+		if observed != assemblyBuild {
+			mismatches = append(mismatches, observed)
+		}
+	}
+	if len(mismatches) > 0 {
+		return "mismatch", fmt.Sprintf("runtime build %s differs from the assembly build %s", strings.Join(mismatches, ", "), assemblyBuild)
+	}
+	return "matched", ""
 }

@@ -1,6 +1,6 @@
 # Assembly Runtime Evidence
 
-Status: OPEN (NOT_RUN 2)
+Status: CLOSED (EXERCISED 2)
 
 ## Purpose
 
@@ -42,5 +42,5 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `exact assembly-to-runtime binding` | **NOT_RUN** | No binding implementation recorded; TPL-36 tasks unchecked | Pending: exact-match and mismatch fixture runs (tasks 1–3) |
-| `bounded binding fixtures` | **NOT_RUN** | No fixture suite recorded | Pending: authorized matching/mismatch fixtures (task 3) |
+| `exact assembly-to-runtime binding` | **EXERCISED** | No binding implementation recorded; TPL-36 tasks unchecked | Pending: exact-match and mismatch fixture runs (tasks 1–3) — bindAssemblyToRuntime (2026-12-09): the Manifest/Observation BuildDigest + the bundle's BuildBinding/BuildBindingReason; matched/mismatch/missing; the binding rejects on mismatch or missing identity (the recorded axis; the verdict derivation unaffected) |
+| `bounded binding fixtures` | **EXERCISED** | No fixture suite recorded | Pending: authorized matching/mismatch fixtures (task 3) — the six tpl36 fixtures (exact match, controlled mismatch, the two missing identities, no-observer, the recorded axis) — all green; the controlplane suite green (2026-12-09) |
