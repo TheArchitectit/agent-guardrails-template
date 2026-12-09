@@ -1,0 +1,254 @@
+{
+ "framework": "eu_ai_act",
+ "generated_at": "2026-12-09T18:06:04.67738387Z",
+ "methodology": "measured-runtime-probes-v1",
+ "overall_score": 37.5,
+ "requirements": [
+  {
+   "requirement_id": "art_10",
+   "title": "Data Governance",
+   "declared_status": "partial",
+   "measured_status": "partial",
+   "observed_features": [
+    {
+     "feature": "content_filter_privacy",
+     "status": "partial",
+     "detail": "content filter present with no semantic backend; classification fails closed rather than evaluating content"
+    }
+   ],
+   "gaps": [
+    "partially exercised controls: content_filter_privacy"
+   ],
+   "declaration_agrees": true,
+   "covered": false
+  },
+  {
+   "requirement_id": "art_11",
+   "title": "Technical Documentation",
+   "declared_status": "gap",
+   "measured_status": "unknown",
+   "observed_features": [
+    {
+     "feature": "technical_documentation",
+     "status": "unknown",
+     "detail": "no probe registered for this feature"
+    }
+   ],
+   "gaps": [
+    "unmeasured controls: technical_documentation"
+   ],
+   "declaration_agrees": true,
+   "covered": false
+  },
+  {
+   "requirement_id": "art_12",
+   "title": "Logging for Traceability",
+   "declared_status": "full",
+   "measured_status": "active",
+   "observed_features": [
+    {
+     "feature": "audit_trail",
+     "status": "active",
+     "detail": "audit events persist to a configured store"
+    },
+    {
+     "feature": "tool_call_logging",
+     "status": "active",
+     "detail": "audit events persist to a configured store"
+    },
+    {
+     "feature": "guardrail_decisions",
+     "status": "active",
+     "detail": "audit events persist to a configured store"
+    }
+   ],
+   "declaration_agrees": true,
+   "covered": true
+  },
+  {
+   "requirement_id": "art_13",
+   "title": "Transparency",
+   "declared_status": "partial",
+   "measured_status": "active",
+   "observed_features": [
+    {
+     "feature": "behavior_logging",
+     "status": "active",
+     "detail": "audit events persist to a configured store"
+    },
+    {
+     "feature": "provenance_tracking",
+     "status": "active",
+     "detail": "provenance tracker attached to the scan path"
+    }
+   ],
+   "declaration_agrees": true,
+   "covered": true
+  },
+  {
+   "requirement_id": "art_14",
+   "title": "Human Oversight",
+   "declared_status": "full",
+   "measured_status": "active",
+   "observed_features": [
+    {
+     "feature": "halt_conditions",
+     "status": "active",
+     "detail": "bound in chains: code_generation, research_output, review_only"
+    },
+    {
+     "feature": "human_review_trigger",
+     "status": "active",
+     "detail": "bound in chains: code_generation, research_output, review_only"
+    }
+   ],
+   "declaration_agrees": true,
+   "covered": true
+  },
+  {
+   "requirement_id": "art_15",
+   "title": "Accuracy, Robustness and Cybersecurity",
+   "declared_status": "partial",
+   "measured_status": "partial",
+   "observed_features": [
+    {
+     "feature": "injection_defense",
+     "status": "partial",
+     "detail": "detector flagged a canonical injection via pattern matching; no semantic backend attached (layers=L1_pattern)"
+    },
+    {
+     "feature": "sandbox_isolation",
+     "status": "partial",
+     "detail": "sandbox enabled but cannot execute at the required level L1 (required by tool policy bash); measured: unshare is not installed"
+    }
+   ],
+   "gaps": [
+    "partially exercised controls: injection_defense, sandbox_isolation"
+   ],
+   "declaration_agrees": true,
+   "covered": false
+  },
+  {
+   "requirement_id": "art_50",
+   "title": "AI-Generated Content",
+   "declared_status": "gap",
+   "measured_status": "unknown",
+   "observed_features": [
+    {
+     "feature": "content_filter_watermark",
+     "status": "unknown",
+     "detail": "no probe registered for this feature"
+    }
+   ],
+   "gaps": [
+    "unmeasured controls: content_filter_watermark"
+   ],
+   "declaration_agrees": true,
+   "covered": false
+  },
+  {
+   "requirement_id": "art_9",
+   "title": "Risk Management System",
+   "declared_status": "partial",
+   "measured_status": "partial",
+   "observed_features": [
+    {
+     "feature": "halt_conditions",
+     "status": "active",
+     "detail": "bound in chains: code_generation, research_output, review_only"
+    },
+    {
+     "feature": "four_laws",
+     "status": "active",
+     "detail": "bound in chains: code_generation, research_output, review_only"
+    },
+    {
+     "feature": "sandbox",
+     "status": "partial",
+     "detail": "sandbox enabled but cannot execute at the required level L1 (required by tool policy bash); measured: unshare is not installed"
+    }
+   ],
+   "gaps": [
+    "partially exercised controls: sandbox"
+   ],
+   "declaration_agrees": true,
+   "covered": false
+  }
+ ],
+ "critical_gaps": [
+  "art_10: partially exercised controls: content_filter_privacy",
+  "art_11: unmeasured controls: technical_documentation",
+  "art_15: partially exercised controls: injection_defense, sandbox_isolation",
+  "art_50: unmeasured controls: content_filter_watermark",
+  "art_9: partially exercised controls: sandbox"
+ ],
+ "compliance_gaps": [
+  {
+   "framework": "eu_ai_act",
+   "requirement_id": "art_10",
+   "title": "Data Governance",
+   "declared_status": "partial",
+   "measured_status": "partial",
+   "gap_descriptions": [
+    "partially exercised controls: content_filter_privacy"
+   ],
+   "detected_at": "2026-12-09T18:06:04.67738387Z"
+  },
+  {
+   "framework": "eu_ai_act",
+   "requirement_id": "art_11",
+   "title": "Technical Documentation",
+   "declared_status": "gap",
+   "measured_status": "unknown",
+   "gap_descriptions": [
+    "unmeasured controls: technical_documentation"
+   ],
+   "detected_at": "2026-12-09T18:06:04.67738387Z"
+  },
+  {
+   "framework": "eu_ai_act",
+   "requirement_id": "art_15",
+   "title": "Accuracy, Robustness and Cybersecurity",
+   "declared_status": "partial",
+   "measured_status": "partial",
+   "gap_descriptions": [
+    "partially exercised controls: injection_defense, sandbox_isolation"
+   ],
+   "detected_at": "2026-12-09T18:06:04.67738387Z"
+  },
+  {
+   "framework": "eu_ai_act",
+   "requirement_id": "art_50",
+   "title": "AI-Generated Content",
+   "declared_status": "gap",
+   "measured_status": "unknown",
+   "gap_descriptions": [
+    "unmeasured controls: content_filter_watermark"
+   ],
+   "detected_at": "2026-12-09T18:06:04.67738387Z"
+  },
+  {
+   "framework": "eu_ai_act",
+   "requirement_id": "art_9",
+   "title": "Risk Management System",
+   "declared_status": "partial",
+   "measured_status": "partial",
+   "gap_descriptions": [
+    "partially exercised controls: sandbox"
+   ],
+   "detected_at": "2026-12-09T18:06:04.67738387Z"
+  }
+ ],
+ "recommendations": [
+  "Extend privacy filters to training data validation",
+  "Generate a versioned technical-documentation artifact from the live control-plane manifest so Annex IV evidence is reproducible rather than hand-maintained",
+  "Add human-readable explanations for guardrail blocks",
+  "Implement automated red-teaming for injection",
+  "Implement digital watermarking for all AI-generated outputs",
+  "Implement formal risk assessment documentation"
+ ],
+ "unmeasured_requirements": [
+  "art_11",
+  "art_50"
+ ]
+}

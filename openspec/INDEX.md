@@ -105,7 +105,7 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**13 active proposals**
+**12 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
@@ -137,7 +137,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**52 archived changes**
+**53 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -193,6 +193,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-12-09-tpl44-pi-consumer-runtime-evidence](changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/proposal.md)
 - [2026-12-09-tpl45-policy-pack-activation-evidence](changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/proposal.md)
 - [2026-12-09-tpl46-multi-agent-enforcement-evidence](changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/proposal.md)
+- [2026-12-09-tpl47-compliance-live-probe-evidence](changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/proposal.md)
 
 ## Audit records
 
