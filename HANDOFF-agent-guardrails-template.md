@@ -4,7 +4,7 @@
 > **Current source reviewed:** fresh `main@5f17ecc445fc96e0113c34b98e107e2e8aecfb56` (tree `3a276510d578a1e305c934ef0fa97b5cd992fb4e`); prior CI details below are historical and source-specific.
 > **Start here:** [generated OpenSpec index](openspec/INDEX.md),
 > [business-readiness gap analysis](docs/enterprise/business-readiness-gap-analysis.md),
-> and its [qualification plan](docs/sprints/plans/business-readiness-qualification.md). See the [2026-12-05 first-sprint replay](openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md) for the actual bounded result and remaining Codex-host work.
+> and its [qualification plan](docs/sprints/plans/business-readiness-qualification.md). See the [2026-12-05 first-sprint replay](openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md) for the actual bounded result and remaining Codex-host work.
 > **Cheaper-agent pickup:** start with the bounded [synthetic credential revocation boundary task](docs/handoffs/mcp-revocation-boundary-2026-12-05.md). It is engineering evidence only; it cannot close the Codex retrieval outcomes.
 
 ## Current state
@@ -19,7 +19,7 @@
   [Release Coverage](https://github.com/TheArchitectit/agent-guardrails-template/actions/runs/47535817115)
   failed because `main` (`a445b55`) is newer than the `v3.8.19` tag
   (`afc1d48`). This is a tag/source mismatch, not a test-suite assertion
-  failure. The earlier [December 2 receipts](openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md)
+  failure. The earlier [December 2 receipts](openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md)
   cover `afc1d48` and are historical for the newer source.
 - Business/production readiness is not established. A bounded engineering
   evaluation or isolated staging qualification may proceed under its owner's
@@ -44,7 +44,7 @@ Use the existing workstream plans for execution:
 - [Runtime evidence](docs/sprints/plans/active-runtime-evidence.md)
 - [Platform/client compatibility](docs/sprints/plans/active-platform-compatibility.md)
 - [Release and toolchain](docs/sprints/plans/active-release-and-toolchain.md)
-- [CI environment and MCP-client qualification](openspec/changes/qualify-ci-environment-and-mcp-client/tasks.md)
+- [CI environment and MCP-client qualification](openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/tasks.md)
 
 The CI/MCP package is the producer-side evidence source. The separate
 `guardrails-ci-qualification` project is the witness-side dependency; its
@@ -107,7 +107,7 @@ does not prove a later revision.
   disposable Go 1.26.11 image. The repository wrapper remains blocked before
   execution by host Go 1.23.4 and govulncheck 1.8.0 instead of its pinned
   requirements. Detailed receipt and gate limits:
-  [local lab evidence](openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md).
+  [local lab evidence](openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md).
   The harness recorded `codex=not-run`; its uniquely
   named containers/network and temporary credentials were removed on exit.
 - **Host boundary:** this is server/image/MCP protocol evidence. It is not a

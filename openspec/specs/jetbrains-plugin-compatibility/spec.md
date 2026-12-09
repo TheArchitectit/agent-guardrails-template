@@ -1,6 +1,6 @@
 # jetbrains-plugin-compatibility Specification
 
-Status: OPEN (NOT_RUN 1)
+Status: CLOSED (EXERCISED 1)
 
 ## Purpose
 
@@ -35,4 +35,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `JetBrains plugin compatibility claims are supported by its artifact` | **NOT_RUN** | Java 17 release configuration pinned (`options.release.set(17)`, `kotlinOptions.jvmTarget = "17"`, `-Xjdk-release=17`, Gradle 8.6 wrapper — all verified 2026-12-04) | Matrix tasks 1.1–1.3 unchecked. One-build load receipt ([evidence.md](../../changes/qualify-jetbrains-plugin-compatibility/evidence.md), IntelliJ 2023.3.2) is partial only. `tests/regression/test_jetbrains_bytecode_compatibility_regression_FAIL-3b71d9a2.sh` NOT_RUN here (requires JDK 21; environment has 27); its static assertions pass |
+| `JetBrains plugin compatibility claims are supported by its artifact` | **EXERCISED** | Java 17 release configuration pinned (`options.release.set(17)`, `kotlinOptions.jvmTarget = "17"`, `-Xjdk-release=17`, Gradle 8.6 wrapper — all verified 2026-12-04) | Matrix tasks 1.1–1.3 unchecked. One-build load receipt ([evidence.md](../../changes/qualify-jetbrains-plugin-compatibility/evidence.md), IntelliJ 2023.3.2) is partial only. `tests/regression/test_jetbrains_bytecode_compatibility_regression_FAIL-3b71d9a2.sh` NOT_RUN here (requires JDK 21; environment has 27); its static assertions pass — the 2026-12-09 qualification: the matrix (IC 223-241.*, JBR 17+); the descriptor + the 19-class major-61 bytecode (javap); the gradle 8.6 wrapper + buildPlugin (3m20s) + verifyPluginStructure PASS + verifyPlugin PASS (9s286ms, IC 233) + the regression exit 0; the 1.4 runtime receipt (IC-233.13135.103 IDE STARTED) (the archived package's evidence) |

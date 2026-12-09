@@ -60,14 +60,14 @@ Neither command creates GitHub comments or artifacts, or attests a remote runner
 The Team Validation parity job invokes these same entry points on its selected
 runner; manual dispatch has no event range, so its event gate is explicitly
 skipped. See the [workflow guide](workflows.md) for job and runner details.
-The [task 1.4b parity record](../../openspec/changes/qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md)
+The [task 1.4b parity record](../../openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md)
 contains exact-SHA local, GitHub-hosted, and UCS03 results, including scanner
 and documentation advisory findings. It records direct `regression_check.py`
 output, which is outside both canonical local wrappers.
 The current suite verifies Docker build-context transport; it does not build
 the production MCP image or prove a Codex connection. The associated work and
-evidence are tracked in the [OpenSpec change](../../openspec/changes/qualify-ci-environment-and-mcp-client/proposal.md).
-The [real-image qualification](../../openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) records the separate rootless local build, hosted build, and UCS03 submission to the AI05 worker.
+evidence are tracked in the [OpenSpec change](../../openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/proposal.md).
+The [real-image qualification](../../openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) records the separate rootless local build, hosted build, and UCS03 submission to the AI05 worker.
 
 To exercise an already-running, disposable MCP server through a real Codex
 client, forward its test endpoint to loopback and run
@@ -84,7 +84,7 @@ is a rootless Podman image-and-protocol harness. It builds the
 production Dockerfile, starts uniquely named disposable dependencies, and
 checks MCP initialization, enumeration and a read-only call. The default does
 not invoke a model. A candidate run on AI05 is recorded in the
-[OpenSpec evidence](../../openspec/changes/qualify-ci-environment-and-mcp-client/evidence.md).
+[OpenSpec evidence](../../openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence.md).
 The public per-build workflow delegates this acceptance to the isolated worker;
 the local harness remains a separate operator-run path. Use it only on an
 isolated authorized test host, never in an untrusted pull request with private

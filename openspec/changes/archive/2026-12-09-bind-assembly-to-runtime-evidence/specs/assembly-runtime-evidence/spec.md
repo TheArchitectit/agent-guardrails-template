@@ -1,7 +1,7 @@
 # Assembly Runtime Evidence
 
 > **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
-> [`openspec/specs/assembly-runtime-evidence/spec.md`](../../../../specs/assembly-runtime-evidence/spec.md)
+> [`openspec/specs/assembly-runtime-evidence/spec.md`](../../../../../specs/assembly-runtime-evidence/spec.md)
 > by the change-closure pass. Do not re-apply this delta at archive ceremony.
 
 ## Purpose

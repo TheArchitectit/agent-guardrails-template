@@ -27,11 +27,11 @@ name the responsible auth seam for a separate fix.
 - [Repository routing](../../index-map.md), [CLAUDE.md](../../CLAUDE.md),
   [agent guardrails](../getting-started/agent-guardrails.md), and mandatory
   [pre-work regression checklist](../../.guardrails/pre-work-check.md).
-- [Current lab boundary](../../openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md)
+- [Current lab boundary](../../openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md)
   and [Codex/MCP acceptance spec](../../openspec/specs/mcp-image-codex-client-acceptance/spec.md).
 - Read [the current revocation test](../../mcp-server/internal/mcp/streamable_http_revocation_test.go),
   [the real MCP auth middleware](../../mcp-server/internal/mcp/server.go), and
-  [the prior local lab boundary](../../openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md).
+  [the prior local lab boundary](../../openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-05-local-lab.md).
   The MCP test currently owns the `requireBearerWithRegistry` + real
   StreamableHTTP endpoint and shared `auth.Registry` reload path. Do not replace
   it with `Registry.Resolve` assertions or a copied authorizer.
@@ -74,7 +74,7 @@ go test -race ./internal/auth ./internal/mcp
 Capture full command statuses and retain a redacted test output excerpt showing
 the positive request, reload, negative response, no-second-effect assertion,
 and measured propagation time. Add a short dated receipt under
-`openspec/changes/qualify-ci-environment-and-mcp-client/` pinned to the tested
+`openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/` pinned to the tested
 source SHA/tree; do not edit the existing December 5 lab receipt. Follow the repository's
 [`docs/ci/local-validation.md`](../ci/local-validation.md) for toolchain
 requirements. Do not run the rootless image or model-backed Codex harness for

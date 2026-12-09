@@ -4,7 +4,7 @@ The comparison uses the 29 `security-matrix-*` jobs in Team Validation. Run
 `python3 scripts/run_local_security_matrix.py` from a trusted checkout to
 execute the workflow's own shell steps locally. The same command can run on
 a GitHub-hosted runner. On UCS03, each job runs directly from the native
-workflow. [Local command and prerequisites](../../../docs/ci/local-validation.md#named-security-checks)
+workflow. [Local command and prerequisites](../../../../docs/ci/local-validation.md#named-security-checks)
 
 For each row, collect every package-qualified Go test and subtest with its
 outcome. Validate that every started test finished, that each package had

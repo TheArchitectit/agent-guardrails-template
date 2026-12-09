@@ -18,7 +18,7 @@ For a rollout with multiple service instances, credential revocation SHALL becom
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/ops03-verify-multi-instance-revocation/specs/multi-instance-revocation-evidence/spec.md`](../../changes/ops03-verify-multi-instance-revocation/specs/multi-instance-revocation-evidence/spec.md);
+[`changes/archive/2026-12-09-ops03-verify-multi-instance-revocation/specs/multi-instance-revocation-evidence/spec.md`](../../changes/archive/2026-12-09-ops03-verify-multi-instance-revocation/specs/multi-instance-revocation-evidence/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

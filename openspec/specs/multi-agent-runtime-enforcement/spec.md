@@ -39,7 +39,7 @@ A multi-agent conflict-resolution claim SHALL be tied to the actual registry/req
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/tpl46-multi-agent-enforcement-evidence/specs/multi-agent-runtime-enforcement/spec.md`](../../changes/tpl46-multi-agent-enforcement-evidence/specs/multi-agent-runtime-enforcement/spec.md);
+[`changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/specs/multi-agent-runtime-enforcement/spec.md`](../../changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/specs/multi-agent-runtime-enforcement/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

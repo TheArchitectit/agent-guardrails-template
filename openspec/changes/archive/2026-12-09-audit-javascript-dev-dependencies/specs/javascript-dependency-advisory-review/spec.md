@@ -1,7 +1,7 @@
 # Spec Delta
 
 > **Delta status (2026-12-04): PUBLISHED — consumed by publication.** Applied to
-> [`openspec/specs/javascript-dependency-advisory-review/spec.md`](../../../../specs/javascript-dependency-advisory-review/spec.md)
+> [`openspec/specs/javascript-dependency-advisory-review/spec.md`](../../../../../specs/javascript-dependency-advisory-review/spec.md)
 > by the change-closure pass. Do not re-apply this delta at archive ceremony.
 
 ## Purpose

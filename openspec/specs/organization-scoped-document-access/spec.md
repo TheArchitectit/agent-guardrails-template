@@ -26,9 +26,9 @@ Shared document surfaces SHALL enforce trusted organization isolation and curren
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/tpl54-qualify-organization-scoped-documents/specs/organization-scoped-document-access/spec.md`](../../changes/tpl54-qualify-organization-scoped-documents/specs/organization-scoped-document-access/spec.md);
+[`changes/archive/2026-12-09-tpl54-qualify-organization-scoped-documents/specs/organization-scoped-document-access/spec.md`](../../changes/archive/2026-12-09-tpl54-qualify-organization-scoped-documents/specs/organization-scoped-document-access/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `Shared document access follows trusted organization and source authority` | **NOT_RUN** | Document surfaces inventoried ([evidence.md](../../changes/tpl54-qualify-organization-scoped-documents/evidence.md)); approved permission authority and access profile still unselected | Pending: task 1.1–1.3 (permission-source selection, boundary enforcement, paired-identity tests) |
+| `Shared document access follows trusted organization and source authority` | **NOT_RUN** | Document surfaces inventoried ([evidence.md](../../changes/archive/2026-12-09-tpl54-qualify-organization-scoped-documents/evidence.md)); approved permission authority and access profile still unselected | Pending: task 1.1–1.3 (permission-source selection, boundary enforcement, paired-identity tests) |

@@ -39,7 +39,7 @@ Pi output-validation evidence SHALL distinguish content removal from warning or 
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/tpl44-pi-consumer-runtime-evidence/specs/pi-consumer-runtime-evidence/spec.md`](../../changes/tpl44-pi-consumer-runtime-evidence/specs/pi-consumer-runtime-evidence/spec.md);
+[`changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/specs/pi-consumer-runtime-evidence/spec.md`](../../changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/specs/pi-consumer-runtime-evidence/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

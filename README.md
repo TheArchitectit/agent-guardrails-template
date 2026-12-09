@@ -70,9 +70,9 @@ evidence, and the lab’s signed per-build worker check, see [CI workflows
 and local validation](docs/ci/workflows.md) and [per-build worker](docs/ci/guardrails-per-build-worker.md).
 The [OpenSpec index](openspec/INDEX.md) lists the canonical specifications,
 active proposals, archived changes, and audit records, including the proposed
-[CI environment and MCP client qualification](openspec/changes/qualify-ci-environment-and-mcp-client/proposal.md).
-The [MCP image qualification](openspec/changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) records the three builds, the AI05 image audit, and the outstanding live consumer fork check.
-The [task 1.4b parity record](openspec/changes/qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md) records the completed reconciliation for source SHA `238107210fa7ddfc9770a27fa3e843674284e12d`, with separate GitHub-hosted, UCS03, and AI05 evidence. That historical parity evidence does not claim the checks ran on the source revision identified by [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md).
+[CI environment and MCP client qualification](openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/proposal.md).
+The [MCP image qualification](openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) records the three builds, the AI05 image audit, and the outstanding live consumer fork check.
+The [task 1.4b parity record](openspec/changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md) records the completed reconciliation for source SHA `238107210fa7ddfc9770a27fa3e843674284e12d`, with separate GitHub-hosted, UCS03, and AI05 evidence. That historical parity evidence does not claim the checks ran on the source revision identified by [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md).
 The [OpenSpec sprint plans](docs/sprints/plans/README.md) map specifications and
 proposals to agent roles, coding-platform qualification, model guidance, and
 estimated effort.

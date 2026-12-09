@@ -18,7 +18,7 @@ The production deployment procedure SHALL state the current supported profile, r
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/dep02-reconcile-production-guide/specs/production-deployment-procedure/spec.md`](../../changes/dep02-reconcile-production-guide/specs/production-deployment-procedure/spec.md);
+[`changes/archive/2026-12-09-dep02-reconcile-production-guide/specs/production-deployment-procedure/spec.md`](../../changes/archive/2026-12-09-dep02-reconcile-production-guide/specs/production-deployment-procedure/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

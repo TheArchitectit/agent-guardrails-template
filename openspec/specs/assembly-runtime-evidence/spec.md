@@ -37,7 +37,7 @@ Assembly-to-runtime binding SHALL be verified with an authorized matching fixtur
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/bind-assembly-to-runtime-evidence/specs/assembly-runtime-evidence/spec.md`](../../changes/bind-assembly-to-runtime-evidence/specs/assembly-runtime-evidence/spec.md);
+[`changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/specs/assembly-runtime-evidence/spec.md`](../../changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/specs/assembly-runtime-evidence/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

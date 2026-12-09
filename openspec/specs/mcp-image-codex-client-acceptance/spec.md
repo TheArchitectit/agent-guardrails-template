@@ -86,7 +86,7 @@ The build workflow SHALL associate deterministic real-image MCP protocol accepta
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/qualify-ci-environment-and-mcp-client/specs/mcp-image-codex-client-acceptance/spec.md`](../../changes/qualify-ci-environment-and-mcp-client/specs/mcp-image-codex-client-acceptance/spec.md);
+[`changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/specs/mcp-image-codex-client-acceptance/spec.md`](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/specs/mcp-image-codex-client-acceptance/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass. Rows are
 receipt-based: retained owner receipts were inspected and found consistent with
 the claims, but the environments (AI05/UCS03/GitHub-hosted) were not re-run in
@@ -94,6 +94,6 @@ this pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `Production MCP image is built and inspected as an image` | **EXERCISED** | `mcp-server/deploy/Dockerfile`; `scripts/run_mcp_image_codex_harness.sh` | Task 2.1 receipt in [evidence.md](../../changes/qualify-ci-environment-and-mcp-client/evidence.md) (image digest + builder/runtime versions) |
-| `Actual Codex client validates MCP protocol behavior against the built image` | **EXERCISED** | MCP transport startup + `scripts/codex_mcp_runtime_smoke.sh` | Task 2.2 receipt in [evidence.md](../../changes/qualify-ci-environment-and-mcp-client/evidence.md) (Codex version, protocol, tool call, redacted summary) |
-| `Candidate builds run deterministic MCP acceptance without model usage` | **EXERCISED** | Pinned reusable acceptance workflow; `ci/` lab wiring | Tasks 2.3–2.5 receipts in [evidence-2026-12-02-owner-push.md](../../changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) (exact-source local/hosted/UCS03 results, layer+log cleanup receipts, signed SHA/digest-bound results) |
+| `Production MCP image is built and inspected as an image` | **EXERCISED** | `mcp-server/deploy/Dockerfile`; `scripts/run_mcp_image_codex_harness.sh` | Task 2.1 receipt in [evidence.md](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence.md) (image digest + builder/runtime versions) |
+| `Actual Codex client validates MCP protocol behavior against the built image` | **EXERCISED** | MCP transport startup + `scripts/codex_mcp_runtime_smoke.sh` | Task 2.2 receipt in [evidence.md](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence.md) (Codex version, protocol, tool call, redacted summary) |
+| `Candidate builds run deterministic MCP acceptance without model usage` | **EXERCISED** | Pinned reusable acceptance workflow; `ci/` lab wiring | Tasks 2.3–2.5 receipts in [evidence-2026-12-02-owner-push.md](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md) (exact-source local/hosted/UCS03 results, layer+log cleanup receipts, signed SHA/digest-bound results) |

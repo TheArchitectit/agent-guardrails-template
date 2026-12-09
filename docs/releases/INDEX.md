@@ -48,7 +48,7 @@ tool surface see
 Before citing an audit as release evidence, complete this review:
 
 - [ ] Run the repeatable procedure in [`scripts/audit-javascript-dev-dependencies.mjs`](../../scripts/audit-javascript-dev-dependencies.mjs) and retain its date, package-tree lock identity, and tool versions.
-- [ ] Review both full and `--omit=dev` results in the [dated report](../../openspec/changes/audit-javascript-dev-dependencies/evidence/2026-11-25/audit.md).
+- [ ] Review both full and `--omit=dev` results in the [dated report](../../openspec/changes/archive/2026-12-09-audit-javascript-dev-dependencies/evidence/2026-11-25/audit.md).
 - [ ] Record a dated maintainer disposition and owner for each package row before citing the audit.
 
 The report's adjacent JSON files are the raw npm outputs. A zero `--omit=dev` result does not establish reachability, exploitability, or a release policy decision. No severity threshold or automatic release block is implied.

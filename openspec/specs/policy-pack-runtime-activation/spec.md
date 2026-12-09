@@ -30,7 +30,7 @@ A policy-pack acceptance claim SHALL distinguish manager candidate atomicity fro
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/tpl45-policy-pack-activation-evidence/specs/policy-pack-runtime-activation/spec.md`](../../changes/tpl45-policy-pack-activation-evidence/specs/policy-pack-runtime-activation/spec.md);
+[`changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/specs/policy-pack-runtime-activation/spec.md`](../../changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/specs/policy-pack-runtime-activation/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |

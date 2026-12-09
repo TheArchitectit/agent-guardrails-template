@@ -2,7 +2,7 @@
 
 > **Delta status (2026-12-04): PUBLICATION DEFERRED — not consumed.** This delta
 > modifies requirements in the existing canonical spec
-> [`openspec/specs/local-docker-compose-pilot/spec.md`](../../../../specs/local-docker-compose-pilot/spec.md).
+> [`openspec/specs/local-docker-compose-pilot/spec.md`](../../../../../specs/local-docker-compose-pilot/spec.md).
 > Its acceptance runs are exactly the work the change still owes, so applying it now
 > would publish unaccepted requirement text over the canonical spec.
 > The delta stays the authoritative draft; publication belongs to the archive ceremony

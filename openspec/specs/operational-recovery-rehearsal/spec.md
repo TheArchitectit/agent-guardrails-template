@@ -18,7 +18,7 @@ A rollout SHALL have an operator-reviewed rehearsal of migrations, readiness, ba
 ## Requirement Closure
 
 Published 2026-12-04 from
-[`changes/ops04-rehearse-operational-recovery/specs/operational-recovery-rehearsal/spec.md`](../../changes/ops04-rehearse-operational-recovery/specs/operational-recovery-rehearsal/spec.md);
+[`changes/archive/2026-12-09-ops04-rehearse-operational-recovery/specs/operational-recovery-rehearsal/spec.md`](../../changes/archive/2026-12-09-ops04-rehearse-operational-recovery/specs/operational-recovery-rehearsal/spec.md);
 rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
