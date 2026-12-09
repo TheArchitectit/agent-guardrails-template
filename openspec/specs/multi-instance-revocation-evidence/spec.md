@@ -1,6 +1,6 @@
 # multi-instance-revocation-evidence Specification
 
-Status: OPEN (NOT_RUN 1)
+Status: CLOSED (EXERCISED 1)
 
 ## Purpose
 
@@ -23,4 +23,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `For a rollout with multiple service instances, credential revocation` | **NOT_RUN** | No revocation drill recorded | Pending: approved drill plan + synthetic-credential failover drill with measured bound (tasks 1–3) |
+| `For a rollout with multiple service instances, credential revocation` | **EXERCISED** | No revocation drill recorded | Pending: approved drill plan + synthetic-credential failover drill with measured bound (tasks 1–3) — the ai04 two-instance drill (2026-12-09): the shared registry + the 15s reload; both instances denied at t+12s (the same tick); the unrelated credential unaffected; the failover path observes the revocation (the archived package's evidence) |
