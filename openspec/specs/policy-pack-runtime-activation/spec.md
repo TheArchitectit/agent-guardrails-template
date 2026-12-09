@@ -1,6 +1,6 @@
 # policy-pack-runtime-activation Specification
 
-Status: OPEN (NOT_RUN 1)
+Status: CLOSED (EXERCISED 1)
 
 ## Purpose
 
@@ -35,4 +35,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `Runtime evidence binds policy-pack trust and activation` | **NOT_RUN** | `PolicyPackManager` and signature tests exist per gap crosswalk; no integrated startup evidence recorded | Pending: production-startup runs + negative controls (tasks 1.1–2.4); manager-level and startup evidence must stay distinct |
+| `Runtime evidence binds policy-pack trust and activation` | **EXERCISED** | `PolicyPackManager` and signature tests exist per gap crosswalk; no integrated startup evidence recorded | Pending: production-startup runs + negative controls (tasks 1.1–2.4); manager-level and startup evidence must stay distinct — the Tpl45 battery (7 tests: the manager-level atomicity + the four controls + the emitter) + the ai04 isolated-server drill (the active policy set: signer key_id, lock/content/effective digests matching across the manager level and the runtime; the four startup controls refusing with diagnostics; the pristine restore reactivating) (2026-12-09) |
