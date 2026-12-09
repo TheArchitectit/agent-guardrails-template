@@ -28,11 +28,11 @@
 
 ## Active qualification route
 
-The [business-readiness OpenSpec change](openspec/changes/assess-business-readiness/proposal.md)
+The [business-readiness OpenSpec change](openspec/changes/archive/2026-12-09-assess-business-readiness/proposal.md)
 defines revision-bound claims, unresolved-owner handoffs, and a fail-closed
 readiness disposition. Its five prepared document-contract cases were manually
 replayed by an independent portfolio reviewer on 2026-12-05 and all five
-passed their bounded expected disposition; see the [case record](openspec/changes/assess-business-readiness/acceptance-record.md).
+passed their bounded expected disposition; see the [case record](openspec/changes/archive/2026-12-09-assess-business-readiness/acceptance-record.md).
 The replay is tied to the `a445b557` record baseline and is not runtime or
 adopter acceptance. The broader source/catalog review remains open, and the
 current integrated Codex outcomes remain `NOT_RUN`. Do not treat this planning

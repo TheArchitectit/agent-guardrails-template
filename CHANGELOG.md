@@ -8,6 +8,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.21] - 2026-12-09
+
+### Added
+
+- The 2026-12-09 closure wave: 24 change packages archived with their
+  behavioral evidence — the adopted access profile (the resource-token gate +
+  the exact-action authority + the dispatch wiring), the platform-readiness
+  closeout (the owner-queued dispositions), the RUN/TPL runtime battery
+  (the sandbox conformance + the hermetic verifier, the semantic conformance
+  fixtures, the action/ingress trace, the decision-evidence context binding,
+  the assembly-to-runtime binding), the multi-agent enforcement + policy-pack
+  activation + compliance live-probe evidence, the Pi consumer runtime
+  fixture, the ops drills (the multi-instance revocation bound <=12s + the
+  operational recovery rehearsal), the deployment pair (the k8s profile
+  render + the disposable k3d cluster run + the production guide
+  reconciliation), the JetBrains verification (verifyPlugin PASS), the
+  pin-ownership + session-topology + digest follow-ups, and the audit-js
+  dispositions.
+
+### Changed
+
+- The doc-links reconciliation (the archive-move link sweep — 1992/1992
+  internal links resolve).
+- The jetbrains plugin build (the pluginVerifier() dependency + the
+  pluginVerification.ides block the verification exercise exposed).
+- The business-readiness terminus: the S4 closeout record (the gates + the
+  independent review + the reconciliation; the accepted class stays with the
+  owner until the adopter evidence/owner decisions exist).
+
 ## [3.8.20] - 2026-12-06
 
 ### Added
