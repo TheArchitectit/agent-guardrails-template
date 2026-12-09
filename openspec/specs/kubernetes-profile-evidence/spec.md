@@ -1,6 +1,6 @@
 # kubernetes-profile-evidence Specification
 
-Status: OPEN (NOT_RUN 1)
+Status: CLOSED (EXERCISED 1)
 
 ## Purpose
 
@@ -23,4 +23,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `A supported Kubernetes rollout` | **NOT_RUN** | `scripts/render_k8s_profile.py` (render + preflight) exists | `tests/test_render_k8s_profile.py` (9 tests) passes in `python3 -m pytest tests/ -q` (79 passed 2026-12-04) but covers profile/render validation only. Tasks 1–3 (evidence run, disposable-cluster apply, documented commands) unchecked |
+| `A supported Kubernetes rollout` | **EXERCISED** | `scripts/render_k8s_profile.py` (render + preflight) exists | `tests/test_render_k8s_profile.py` (9 tests) passes in `python3 -m pytest tests/ -q` (79 passed 2026-12-04) but covers profile/render validation only. Tasks 1–3 (evidence run, disposable-cluster apply, documented commands) unchecked — the ai04 k3d run (2026-12-09): render + preflight PASS (0 placeholders); the 9-test unit validation; the apply gauntlet (the image import, the pull policy, the four operator secrets, the R17-06 trio, the CORS/SSLMODE/TLS/bind findings, the in-cluster datastores, the attestation) -> 1/1 Running, endpoint 8080+8081 (the archived package's evidence) |
