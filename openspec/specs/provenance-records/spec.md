@@ -10,19 +10,25 @@ Attach structured provenance to external content at ingestion, keep the chain ap
 
 ### Requirement: provenance at ingestion
 
-Every external content input crossing a mediation boundary SHALL carry a provenance record, or SHALL be classed unverifiable. Content claims SHALL NOT modify their own class.
+Every external content input crossing a claimed mediation boundary SHALL receive provenance derived from authenticated channel facts before acceptance, or SHALL be classed unverifiable with the instrumentation gap logged. Content claims SHALL NOT modify their own class. Conformance evidence SHALL enumerate the ingress surfaces exercised; a caller-invoked scan tool SHALL NOT establish automatic coverage of other paths.
 
 #### Scenario: self-vouching email
 
 - **GIVEN** an email whose body claims it is from the owner
-- **WHEN** provenance is assigned
-- **THEN** the class SHALL derive from the channel facts, and the body claim SHALL be ignored for classification.
+- **WHEN** provenance is assigned from channel facts
+- **THEN** the body claim SHALL be ignored for classification
 
 #### Scenario: missing provenance
 
 - **GIVEN** content arriving through an uninstrumented path
-- **WHEN** it reaches a boundary
-- **THEN** it SHALL be classed unverifiable and the gap SHALL be logged.
+- **WHEN** it reaches a claimed boundary
+- **THEN** it SHALL be classed unverifiable and the gap SHALL be logged before the content is accepted
+
+#### Scenario: explicit analysis tool only
+
+- **GIVEN** a caller-invoked scan tool that tags supplied content
+- **WHEN** boundary coverage is reported
+- **THEN** evidence SHALL identify that tool and SHALL NOT imply automatic instrumentation of other ingress paths
 
 ### Requirement: append-only chains
 
