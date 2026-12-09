@@ -196,6 +196,12 @@ type Verdict struct {
 	// ProducerID is the identity established by the producer stage; empty when
 	// that stage did not pass.
 	ProducerID string
+	// Completeness (RUN-04): the record's context completeness, reported
+	// alongside the verification — a verified signature does NOT make the
+	// context fields complete. A legacy envelope missing the binding fields
+	// reports "incomplete-legacy" and lists them (never treated as verified).
+	Completeness  string   `json:"completeness"`
+	MissingFields []string `json:"missing_fields,omitempty"`
 }
 
 // Policy is the receiving side's authorization decision for evidence
@@ -208,7 +214,15 @@ type Policy func(env *Envelope, producerID string) error
 // transportAuthenticated is supplied by the caller, because transport
 // authentication belongs to the connection (mTLS), not to the artifact. Passing
 // false fails the first stage; passing true does NOT skip any later stage.
-func (v *Verifier) Verify(env *Envelope, signatureB64 string, payload []byte, transportAuthenticated bool, policy Policy) Verdict {
+func (v *Verifier) Verify(env *Envelope, signatureB64 string, payload []byte, transportAuthenticated bool, policy Policy) (verdict Verdict) {
+	// RUN-04 — the completeness report rides every verdict: the context
+	// fields are inspected once, and absent fields are reported as missing
+	// (a legacy envelope's missing fields are never treated as verified).
+	complete, missing := completenessOf(env)
+	defer func() {
+		verdict.Completeness = complete
+		verdict.MissingFields = missing
+	}()
 	// Stage 1 — transport authentication.
 	if !transportAuthenticated {
 		return Verdict{Stage: StageTransport, ReasonCode: ReasonTransportUnauthenticated,
@@ -463,4 +477,38 @@ func (t *TrustStore) ApplyRevocationSnapshot(snap *RevocationSnapshot, now time.
 		byKeyID[id] = rec
 	}
 	return &TrustStore{byKeyID: byKeyID}, nil
+}
+
+// completenessOf reports the record's context completeness (RUN-04): the
+// binding fields — category, classifier identity + version, signature state,
+// policy digest — are inspected; absent fields are listed as missing. A
+// legacy envelope (pre-binding) reports "incomplete-legacy" with the missing
+// fields named; the verification stages are unaffected (a verified signature
+// over a legacy record is still a verified signature — the completeness
+// report is the separate axis that keeps missing fields from being described
+// as verified).
+func completenessOf(env *Envelope) (string, []string) {
+	if env == nil {
+		return "incomplete-legacy", []string{"envelope"}
+	}
+	var missing []string
+	if env.Category == "" {
+		missing = append(missing, "category")
+	}
+	if env.ClassifiedBy == "" {
+		missing = append(missing, "classifier_id")
+	}
+	if env.ClassifiedByVer == "" {
+		missing = append(missing, "classifier_version")
+	}
+	if env.SignatureState == "" {
+		missing = append(missing, "signature_state")
+	}
+	if env.PolicyDigest == "" {
+		missing = append(missing, "policy_digest")
+	}
+	if len(missing) == 0 {
+		return "complete", nil
+	}
+	return "incomplete-legacy", missing
 }
