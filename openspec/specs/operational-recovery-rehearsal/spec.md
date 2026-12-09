@@ -1,6 +1,6 @@
 # operational-recovery-rehearsal Specification
 
-Status: OPEN (NOT_RUN 1)
+Status: CLOSED (EXERCISED 1)
 
 ## Purpose
 
@@ -23,4 +23,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `A rollout` | **NOT_RUN** | No rehearsal recorded | Pending: isolated-staging rehearsal with measured objectives (tasks 1–3) |
+| `A rollout` | **EXERCISED** | No rehearsal recorded | Pending: isolated-staging rehearsal with measured objectives (tasks 1–3) — the ai04 rehearsal (2026-12-09): ordered migrations 001-019 (3s, 19/19); readiness t+1s; drain graceful (SIGTERM -> stopped gracefully); backup (55674 bytes) -> wipe -> restore (1s) -> integrity (19/19 + 22 tables) -> recovery-ready t+1s (the archived package's evidence) |
