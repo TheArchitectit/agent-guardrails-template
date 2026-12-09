@@ -201,6 +201,11 @@ type Manifest struct {
 	// is recorded in every evaluation so a replay can detect that the policy
 	// changed underneath it (R08-4.3.5).
 	PolicyDigest string `json:"policy_digest"`
+	// BuildDigest identifies the selected assembly's MCP build (the image
+	// digest or the build-commit digest). TPL-36: the assembly-to-runtime
+	// binding compares it against the runtime-observed build identity; omitempty
+	// keeps reader compatibility for historical manifests.
+	BuildDigest         string   `json:"build_digest,omitempty"`
 	// SupportedInterfaces lists the composition interfaces this build can
 	// load. A component naming any other interface is refused.
 	SupportedInterfaces []string `json:"supported_interfaces"`

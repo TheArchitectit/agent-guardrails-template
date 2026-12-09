@@ -105,7 +105,7 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**9 active proposals**
+**8 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
@@ -137,7 +137,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**56 archived changes**
+**57 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -197,6 +197,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-12-09-trace-action-and-ingress-boundaries](changes/archive/2026-12-09-trace-action-and-ingress-boundaries/proposal.md)
 - [2026-12-09-bind-decision-evidence-context](changes/archive/2026-12-09-bind-decision-evidence-context/proposal.md)
 - [2026-12-09-verify-semantic-conformance-evidence](changes/archive/2026-12-09-verify-semantic-conformance-evidence/proposal.md)
+- [2026-12-09-bind-assembly-to-runtime-evidence](changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/proposal.md)
 
 ## Audit records
 
