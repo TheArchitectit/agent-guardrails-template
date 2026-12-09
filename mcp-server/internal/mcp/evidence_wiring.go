@@ -33,19 +33,29 @@ import (
 // evidence (gr-xp-04 freshness).
 const EvidenceTTL = 10 * time.Minute
 
-// evidencePolicyDigest names the policy/profile identity the verdict was
-// reached under. It is a digest of the declared policy identity rather than of
-// the input text, because the artifact must say WHICH policy produced the
-// answer — that is the half a reviewer needs and the half a payload digest
-// cannot supply.
+// evidencePolicyDigest names the policy identity the verdict was reached
+// under (RUN-04: the ACTIVE binding — the policy-pack effective digest when a
+// pack set is active, else the engine's injection-policy identity). It is a
+// digest of the active policy rather than of the input text, because the
+// artifact must say WHICH policy produced the answer — the half a reviewer
+// needs and the half a payload digest cannot supply.
 //
 // The value is stable per build+policy set: the R17-10 config digest fields and
 // the seeded default pattern set identify it. A change to either changes this
 // string, so a peer can detect that an artifact was produced under a different
 // policy than the one it is evaluating against.
-func evidencePolicyDigest(engine *guardrails.Engine) string {
+func (s *MCPServer) evidencePolicyDigest() string {
+	// RUN-04: the ACTIVE binding — the policy-pack effective digest when a
+	// pack set is active, otherwise the engine's injection-policy identity.
+	if s.policyPacks != nil {
+		if set := s.policyPacks.Active(); set != nil {
+			if d := set.EffectiveDigest(); d != "" {
+				return d
+			}
+		}
+	}
 	identity := "guardrail-mcp/policy/injection"
-	if engine != nil {
+	if s.guardrailsEngine != nil {
 		identity += "/l1-seeded"
 	}
 	return evidence.PayloadDigest([]byte(identity))
@@ -74,7 +84,7 @@ type signedEvidence struct {
 // The caller supplies the verified facts; this function never invents an
 // outcome. A scan that did not run must not reach here at all — the handlers
 // fail closed before this point.
-func (s *MCPServer) buildEvidence(entryPath, subject string, outcome evidence.Outcome, reasonCode, reason string) (*signedEvidence, error) {
+func (s *MCPServer) buildEvidence(entryPath, subject string, outcome evidence.Outcome, reasonCode, reason, category string) (*signedEvidence, error) {
 	if s.evidenceSigner == nil {
 		return nil, nil
 	}
@@ -89,6 +99,7 @@ func (s *MCPServer) buildEvidence(entryPath, subject string, outcome evidence.Ou
 	nonce := hex.EncodeToString(nonceBytes)
 
 	evaluationID := uuid.New().String()
+	policyDigest := s.evidencePolicyDigest()
 	env := &evidence.Envelope{
 		ContractVersion: evidence.ContractVersion,
 		Direction:       evidence.DirectionOutbound,
@@ -96,7 +107,7 @@ func (s *MCPServer) buildEvidence(entryPath, subject string, outcome evidence.Ou
 		KeyID:           s.evidenceSigner.KeyID(),
 		Audience:        s.evidenceAudience,
 		SubjectDigest:   evidence.PayloadDigest([]byte(subject)),
-		PolicyDigest:    evidencePolicyDigest(s.guardrailsEngine),
+		PolicyDigest:    policyDigest,
 		ComponentID:     "guardrail-mcp:" + entryPath,
 		ComponentVer:    s.version,
 		RequestID:       evaluationID,
@@ -108,10 +119,15 @@ func (s *MCPServer) buildEvidence(entryPath, subject string, outcome evidence.Ou
 		// The payload is the verdict block itself, so the digest binds the
 		// signature to the answer the caller received, not to a summary of it.
 		PayloadDigest:  evidence.PayloadDigest([]byte(outcomePayload(outcome, reasonCode))),
-		ManifestDigest: evidence.PayloadDigest([]byte(evidencePolicyDigest(s.guardrailsEngine))),
+		ManifestDigest: evidence.PayloadDigest([]byte(policyDigest)),
 		Outcome:        outcome,
 		ReasonCode:     reasonCode,
 		Reason:         reason,
+		// RUN-04 binding: the decision context + the explicit signature state.
+		Category:        category,
+		ClassifiedBy:    "guardrail-mcp/injection-classifier",
+		ClassifiedByVer: s.version,
+		SignatureState:  "signed",
 	}
 
 	signature, err := s.evidenceSigner.Sign(env)
@@ -193,9 +209,15 @@ func withEvidence(result any, block any) (map[string]any, error) {
 // unsignedEvidence is the explicit statement that an artifact carries no
 // provenance. It is emitted rather than omitted so a consumer tests a field
 // instead of inferring signing from the presence of a signature.
-func unsignedEvidence() map[string]any {
+func unsignedEvidence(category string, outcome evidence.Outcome, reasonCode string) map[string]any {
 	return map[string]any{
 		"signed": false,
+		// RUN-04: the unsigned record carries its verdict context + the
+		// explicit signature state — scoped to the fields it actually proves.
+		"signature_state": "unsigned",
+		"category":        category,
+		"outcome":         string(outcome),
+		"reason_code":     reasonCode,
 		"reason": "no instance signing key configured (EVIDENCE_PRIVATE_KEY); this verdict has no provenance",
 		"hint":   verificationHint,
 	}

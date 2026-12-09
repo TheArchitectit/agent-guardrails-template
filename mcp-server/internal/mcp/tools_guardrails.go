@@ -260,7 +260,7 @@ func (s *MCPServer) handleDetectInjection(ctx context.Context, args map[string]a
 		// stable machine-readable token.
 		reasonCode = reasonCodeOf(result)
 	}
-	attached, err := s.buildEvidence("guardrail_detect_injection", text, outcome, reasonCode, result.Reason)
+	attached, err := s.buildEvidence("guardrail_detect_injection", text, outcome, reasonCode, result.Reason, strings.Join(result.Categories, ","))
 	if err != nil {
 		// A configured signer that cannot sign is a hard failure: returning the
 		// unsigned verdict here would present an artifact as having provenance
@@ -268,7 +268,7 @@ func (s *MCPServer) handleDetectInjection(ctx context.Context, args map[string]a
 		return errorResult(`{"safe":false,"error":"evidence signing failed"}`), nil
 	}
 
-	block := any(unsignedEvidence())
+	block := any(unsignedEvidence(strings.Join(result.Categories, ","), outcome, reasonCode))
 	if attached != nil {
 		block = attached
 	}
@@ -397,11 +397,11 @@ func (s *MCPServer) handleScanTextBatch(ctx context.Context, args map[string]any
 	}(), "\x00")
 
 	attached, err := s.buildEvidence("guardrail_scan_text_batch", subject, outcome, reasonCode,
-		"batch of "+itoa(len(items))+" items, "+itoa(len(unsafeIDs))+" unsafe")
+		"batch of "+itoa(len(items))+" items, "+itoa(len(unsafeIDs))+" unsafe", "text_batch")
 	if err != nil {
 		return errorResult(`{"results":[],"error":"evidence signing failed"}`), nil
 	}
-	block := any(unsignedEvidence())
+	block := any(unsignedEvidence("text_batch", outcome, reasonCode))
 	if attached != nil {
 		block = attached
 	}

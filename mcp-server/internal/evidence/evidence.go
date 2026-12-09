@@ -100,6 +100,15 @@ type Envelope struct {
 	Outcome         Outcome   `json:"outcome"`
 	ReasonCode      string    `json:"reason_code"`
 	Reason          string    `json:"reason,omitempty"`
+	// RUN-04 binding: the decision context the envelope is bound to —
+	// the detection category, the classifier identity + version, and the
+	// explicit signature state. omitempty keeps reader compatibility for
+	// historical envelopes (they parse; the completeness report distinguishes
+	// absent fields from verified ones).
+	Category          string `json:"category,omitempty"`
+	ClassifiedBy      string `json:"classifier_id,omitempty"`
+	ClassifiedByVer   string `json:"classifier_version,omitempty"`
+	SignatureState    string `json:"signature_state,omitempty"`
 }
 
 // ValidateShape rejects an envelope that cannot be verified at all: a missing
