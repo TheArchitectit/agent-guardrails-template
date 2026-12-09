@@ -196,6 +196,8 @@ python3 scripts/check_tool_count.py --repo .
 python3 scripts/test_check_tool_count.py
 python3 scripts/check_policy_pack_lock.py --repo .
 python3 scripts/test_check_policy_pack_lock.py
+python3 scripts/check_scan_exclusions.py --repo .
+python3 scripts/test_check_scan_exclusions.py
 
 echo "== Every Python inventory suite =="
 while IFS=$'\t' read -r path floor command; do

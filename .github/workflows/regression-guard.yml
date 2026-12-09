@@ -166,6 +166,13 @@ jobs:
           python scripts/check_policy_pack_lock.py --repo .
           python scripts/test_check_policy_pack_lock.py
 
+      - name: Scan exclusions manifest (NEXT-561)
+        run: |
+          # Every .gitleaks.toml path exclusion must have an entry naming its
+          # owning scan and reason, and no stale entries. Fails on zero parsed.
+          python scripts/check_scan_exclusions.py --repo .
+          python scripts/test_check_scan_exclusions.py
+
       - name: Run Regression Check
         id: regression_check
         env:
