@@ -6,6 +6,7 @@
 // Loads .guardrails/prevention-rules/pattern-rules.json and scans *.ts / *.js under
 // extensions/ and src/ for lines matching any enabled critical/error rule.
 //
+// Convention: docs/standards/ALLOW-MARK-CONVENTION.md
 // Inline allow: a line containing `// guardrails-allow <RULE_ID>: <reason>` is
 // skipped (reason text required). Use this to document a deliberate, audited
 // exception (e.g. a localhost dev server) without disabling the rule project-wide.

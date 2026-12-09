@@ -36,3 +36,5 @@ script.
 Both load the same `pattern-rules.json`. The Python scanner checks **diff
 content** against patterns (CI / pre-commit); this Node scanner checks **working
 tree files** (local `npm run lint`). They are complementary.
+
+The allow-mark syntax, justification and audit rules are defined in [docs/standards/ALLOW-MARK-CONVENTION.md](../docs/standards/ALLOW-MARK-CONVENTION.md).
