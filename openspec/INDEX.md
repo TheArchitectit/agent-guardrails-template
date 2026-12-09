@@ -105,7 +105,7 @@ for the count reconciliation and the historically distinct AIGGP specs.
 
 ## Active changes
 
-**25 active proposals**
+**24 active proposals**
 
 These directories contain proposals still outside the archive. Directory placement is not a completion claim; review each change’s tasks and evidence.
 
@@ -137,7 +137,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**40 archived changes**
+**41 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -181,6 +181,7 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-12-04-ide03-jetbrains-runtime-followup](changes/archive/2026-12-04-ide03-jetbrains-runtime-followup/proposal.md)
 - [2026-12-04-reconcile-team-cli-output-contract](changes/archive/2026-12-04-reconcile-team-cli-output-contract/proposal.md)
 - [2026-12-04-tpl52-enforce-optional-surface-authorization](changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/proposal.md)
+- [2026-12-07-digest-followups](changes/archive/2026-12-07-digest-followups/proposal.md)
 
 ## Audit records
 
