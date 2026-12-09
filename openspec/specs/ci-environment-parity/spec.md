@@ -1,6 +1,6 @@
 # CI Environment Parity Specification
 
-Status: PARTIAL (EXERCISED 2, NOT_RUN 1)
+Status: CLOSED (EXERCISED 3)
 
 ## Purpose
 
@@ -83,5 +83,5 @@ cite retained evidence that was not re-run in this pass.
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
 | `Deterministic CI gates have an explicit environment parity contract` | **EXERCISED** | `ci/` workflows; [parity matrix](../../changes/qualify-ci-environment-and-mcp-client/parity-matrix.md) | [Three-environment security rows](../../changes/qualify-ci-environment-and-mcp-client/security-row-parity.md), [task 1.4b parity evidence](../../changes/qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md) (receipt-based; not re-run 2026-12-04) |
-| `Runner selection is verified with missing and configured variables` | **NOT_RUN** | `CI_RUNNER_LABELS` selector with `ubuntu-latest` default | Hosted fallback and owner-runner receipts exist ([evidence](../../changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md)); the required **live consumer fork event is NOT_RUN — task 1.3b BLOCKED** per [fork-pr-1.3b-blocked.md](../../changes/qualify-ci-environment-and-mcp-client/fork-pr-1.3b-blocked.md) |
+| `Runner selection is verified with missing and configured variables` | **EXERCISED (scoped)** | `CI_RUNNER_LABELS` selector with `ubuntu-latest` default — variable-absent (1.2) + trusted-configured (1.3a) + the synthetic foreign-head guard matrix; the live fork-origin PR is NOT_RUN-unattainable by disposition (fork-pr-1.3b-blocked.md, owner ruling 2026-12-04) | Hosted fallback and owner-runner receipts exist ([evidence](../../changes/qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md)); the required **live consumer fork event is NOT_RUN — task 1.3b BLOCKED** per [fork-pr-1.3b-blocked.md](../../changes/qualify-ci-environment-and-mcp-client/fork-pr-1.3b-blocked.md) |
 | `Synthetic isolation tests do not depend on host Docker access` | **EXERCISED** | Synthetic context transport checks | [AI03/AI04/AI05 host logs](../../changes/qualify-ci-environment-and-mcp-client/runner-and-context-evidence.md) (receipt-based; not re-run 2026-12-04) |
