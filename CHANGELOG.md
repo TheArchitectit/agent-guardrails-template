@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [3.8.22] - 2026-12-10
 
 ### Added
 
@@ -21,6 +21,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   traceability ratchet reads 0/11 (the entries are gap-proven, not
   source-proven — advisory, recorded in the package).
 
+### Fixed
+
+- **The reusable-workflow pins bumped e9f49cf → a445b55** (the three callers:
+  guardrails-build-call.yml, team-validation.yml, team-validation-fleet.yml).
+  The per-build acceptance at d838eef landed on `ucs03-guardrails-spare4` and
+  the e9f49cf-era placement regex (`spare[12]`) rejected it — a445b55 carries
+  the spare-pool-growth fix (`spare[0-9]`) + the bounded mutation-kill
+  harness. The Team Validation mutation-kill red at d838eef (a build failure
+  in the 07:29 runner-disk-full window) rides the same bounded harness.
 
 ## [3.8.21] - 2026-12-09
 
