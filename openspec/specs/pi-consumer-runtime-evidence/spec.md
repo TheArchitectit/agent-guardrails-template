@@ -38,11 +38,7 @@ Pi output-validation evidence SHALL distinguish content removal from warning or 
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/specs/pi-consumer-runtime-evidence/spec.md`](../../changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/specs/pi-consumer-runtime-evidence/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `Pi consumer decisions are evidenced at the event boundary` | **EXERCISED** | Pi handler registration exists; no consumer fixture run recorded | Pending: isolated host-lifecycle fixture through production dispatch (tasks 1.1–1.2, 2.1–2.2) — the tpl44 fixture (2026-12-09): the production registration + dispatch through the synthetic host; E1/E2/B1-B4/B3b + the direct classifier; every denial's effect counter zero (the archived package's evidence/consumer-runtime-2026-12-09.md) |
-| `Pi output validation reports its actual redaction effect` | **EXERCISED** | Output-validation lifecycle exists; no redaction-effect evidence | Pending: synthetic secret fixture through real output lifecycle (task 1.3) — O1 (2026-12-09): the synthetic secret detected + logged; the content comparison unchanged -> warning-only at the Pi consumer layer (the enforcement lives at the Go content-filter layer — a named remainder) |
+| --- | --- | --- | --- |
+| `tpl-44-pi-mediation` (Pi consumer decisions are evidenced at the event boundary) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md` | — |
+| `tpl-44-pi-output` (Pi output validation reports its actual redaction effect) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md` | — |

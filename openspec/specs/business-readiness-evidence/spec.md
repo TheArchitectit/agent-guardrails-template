@@ -63,3 +63,11 @@ owner has accepted that bounded scope. A required open, failed, stale, skipped,
   or lacks owner acceptance
 - **THEN** the record names the blocker and does not report the selected use as
   accepted
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `doc-business-readiness-01` (A business readiness claim is revision and scope bound) | **EXERCISED** | `openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md` | `tests/test_commit_attribution_workflow.py`, `tests/test_mcp_docker_context.py`, `tests/test_run_local_security_credential_issuance.py` |
+| `doc-business-readiness-02` (Unknown owner decisions remain open) | **EXERCISED** | `openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md` | `tests/test_mcp_docker_context.py` |
+| `gate-enterprise-readiness-01` (Missing required evidence blocks readiness acceptance) | **EXERCISED** | `openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md` | `tests/test_gitleaks_temp_isolation.py`, `tests/test_mcp_docker_context.py` |

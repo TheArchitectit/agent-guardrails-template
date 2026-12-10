@@ -38,11 +38,7 @@ A multi-agent conflict-resolution claim SHALL be tied to the actual registry/req
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/specs/multi-agent-runtime-enforcement/spec.md`](../../changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/specs/multi-agent-runtime-enforcement/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `Multi-agent safety-chain selection is evidenced at the MCP boundary` | **EXERCISED** | Registry/chain code exists per gap crosswalk; no integrated run recorded | Pending: production-startup request-path run (tasks 1.1–1.5) and independent trace (2.1–2.2) — the tpl46 drill (2026-12-09): the isolated server + the digest-recorded chain config; the ordered validators; all four conflict strategies; the unavailable-validator decision-incomplete; the strict-loader refusal (agent_registry/cross_agent_policies -> refuses startup); the constraint check (the archived package's evidence) |
-| `Conflict resolution evidence identifies the applied strategy` | **EXERCISED** | No strategy-level evidence recorded | Pending: supported-strategy runs + refused-surface records (tasks 1.3–1.4) — the tpl46 drill (2026-12-09): the isolated server + the digest-recorded chain config; the ordered validators; all four conflict strategies; the unavailable-validator decision-incomplete; the strict-loader refusal (agent_registry/cross_agent_policies -> refuses startup); the constraint check (the archived package's evidence) |
+| --- | --- | --- | --- |
+| `tpl-46-chain-enforcement` (Multi-agent safety-chain selection is evidenced at the MCP b) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md` | — |
+| `tpl-46-conflict-resolution` (Conflict resolution evidence identifies the applied strategy) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md` | — |

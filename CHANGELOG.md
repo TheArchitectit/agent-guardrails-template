@@ -6,7 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.8.27] - 2026-12-10
+
+### Changed
+
+- **The claim-vs-tree honesty pass, pin -> 51344d21** — the closure states
+  are honest (EXERCISED only where tests are bound; WIRED where only the
+  implementation exists), the report says BOUND not proven, and the
+  auditor + binder land with the DevGate pin.
+
 ## [3.8.26] - 2026-12-10
+
 
 ### Changed
 

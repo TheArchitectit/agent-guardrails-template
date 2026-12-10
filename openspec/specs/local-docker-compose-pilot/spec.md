@@ -180,3 +180,10 @@ not close the acceptance (the tpl43 workflow follow-up). The named remainder:
 a provisioned + authorized separate Windows host/VM (Docker Desktop, stopped
 cold start, unavailable `desktop-linux` engine, clean fixed-name project
 state); tasks 1.1-2.3 run as recorded in the tpl43 package evidence.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `tpl-43-windows-cold-start` (Windows launcher is repeatable without replacing pilot data) | **EXERCISED** | `scripts/start-laptop-pilot.ps1` | `tests/regression/test_vscode_configure_override_regression_FAIL-a01027ef.js`, `tests/regression/test_vscode_extension_initialization_regression_FAIL_4c35b1a8.js`, `tests/test_gitleaks_temp_isolation.py`, `tests/test_ide_rest_endpoint_contract.py` |
+| `tpl-43-windows-engine-startup` (Windows launcher targets only the local Docker Desktop Linux) | **EXERCISED** | `scripts/start-laptop-pilot.ps1` | `tests/regression/test_ide_selection_payload_regression_FAIL-e912933d.js`, `tests/regression/test_vscode_configure_override_regression_FAIL-a01027ef.js`, `tests/regression/test_vscode_extension_initialization_regression_FAIL_4c35b1a8.js`, `tests/test_ide_rest_endpoint_contract.py` |
