@@ -6,7 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.8.25] - 2026-12-10
+
+### Changed
+
+- **The DevGate pin bump -> fc1bf5e6 (the uniform gate report)** — every
+  gate reports the same way and every PASS binds its subject + standard
+  sha256 (gate-report-01..03). The 24 census gates adopt it.
+
 ## [3.8.24] - 2026-12-10
+
 
 ### Fixed
 
