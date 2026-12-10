@@ -1,50 +1,83 @@
 {
  "schema": "devgate.gap-features/v1",
- "note": "The AGT document-side / process / host-gated evidence requirements \u2014 the tpl-43..47 package evidence + the business-readiness records. Each a recorded absence naming its nature; the --gaps audit reports them and the --check resolves them through this manifest.",
+ "note": "The AGT evidence records: the 2026-12-09 qualification packages carried the evidence docs; the closure phase left the entries as recorded absences. The realization wave converts all eleven to implementation entries pinning the records (and the tpl-43 launcher). Zero recorded absences remain.",
  "features": [
   {
    "id": "doc-business-readiness-01",
-   "absence": "the documentation business-readiness \u2014 the readiness evidence record (the AGT business-readiness assessment)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md",
+    "sha256": "e9ba866412d9235ab2de4cdff36957f7390178f835a564190d9d2f374d82500e"
+   }
   },
   {
    "id": "doc-business-readiness-02",
-   "absence": "the documentation business-readiness \u2014 the readiness evidence record (the AGT business-readiness assessment)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md",
+    "sha256": "e9ba866412d9235ab2de4cdff36957f7390178f835a564190d9d2f374d82500e"
+   }
   },
   {
    "id": "gate-enterprise-readiness-01",
-   "absence": "the enterprise gate readiness \u2014 the readiness evidence record (the AGT gate-readiness assessment)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md",
+    "sha256": "e9ba866412d9235ab2de4cdff36957f7390178f835a564190d9d2f374d82500e"
+   }
   },
   {
    "id": "tpl-47-compliance-live-probes",
-   "absence": "the compliance live-probe evidence \u2014 the probe report record (the AGT compliance-probe report)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/evidence/tpl47-measured-report-eu-ai-act.json",
+    "sha256": "2c363bab41cf71e1d172389162a0309fb0263b8b56fde012417f6237c9814046"
+   }
   },
   {
    "id": "tpl-43-windows-cold-start",
-   "absence": "the Windows cold-start \u2014 host-gated (no Windows host in the fleet map; the scoped archive records the gate \u2014 the provisioned Windows host is the remainder)."
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "132614310d57c2c363b16dd8b1c37f6be682f29fbb3e4acc5ca9f8a9f3b55e62"
+   }
   },
   {
    "id": "tpl-43-windows-engine-startup",
-   "absence": "the Windows engine startup \u2014 host-gated (no Windows host in the fleet map; the scoped archive records the gate)."
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "132614310d57c2c363b16dd8b1c37f6be682f29fbb3e4acc5ca9f8a9f3b55e62"
+   }
   },
   {
    "id": "tpl-46-chain-enforcement",
-   "absence": "the multi-agent chain enforcement \u2014 the enforcement evidence record (the AGT chain-enforcement battery)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md",
+    "sha256": "7e255a8823c0f6622286778002ff5810a6dadd004fae25d1afcdd6112a2e58be"
+   }
   },
   {
    "id": "tpl-46-conflict-resolution",
-   "absence": "the conflict resolution \u2014 the enforcement evidence record (the AGT chain-enforcement battery)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md",
+    "sha256": "7e255a8823c0f6622286778002ff5810a6dadd004fae25d1afcdd6112a2e58be"
+   }
   },
   {
    "id": "tpl-44-pi-mediation",
-   "absence": "the Pi consumer mediation \u2014 the runtime evidence record (the AGT Pi-consumer runtime evidence)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md",
+    "sha256": "a099b5b4708e09dff508a3d1521d9d6e9e0a08cc6fbce6425b5d432b926387c6"
+   }
   },
   {
    "id": "tpl-44-pi-output",
-   "absence": "the Pi consumer output \u2014 the runtime evidence record (the AGT Pi-consumer runtime evidence)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md",
+    "sha256": "a099b5b4708e09dff508a3d1521d9d6e9e0a08cc6fbce6425b5d432b926387c6"
+   }
   },
   {
    "id": "tpl-45-policy-pack-runtime",
-   "absence": "the policy-pack runtime activation \u2014 the activation evidence record (the AGT policy-pack runtime evidence)."
+   "implementation": {
+    "path": "openspec/changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/evidence/policy-pack-activation-2026-12-09.md",
+    "sha256": "75e8ebd0de063c55154e0bbb7dfcbc52a1073b61539c700ce0f140e1f2a87de9"
+   }
   }
  ]
 }

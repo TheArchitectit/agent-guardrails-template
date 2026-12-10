@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-10T05:19:12Z",
+ "generated": "2026-12-10T07:17:11Z",
  "requirements": {
   "agent-install-path-preservation": {},
   "assembly-runtime-evidence": {},
