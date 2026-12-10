@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.8.23] - 2026-12-10
+
+### Changed
+
+- **The DevGate pin bump -> ee7844aa (the tightened openspec proof gate)** —
+  the 2026-12-10 vacuous-green review closed five proof-gate vectors (the
+  empty scan exited green; a recorded absence counted as a proof; a circular
+  proof; a sha-less implementation entry; no behavioral suite) and published
+  rule-proof-01..04 as the openspec-proof-gate capability. This repo's gap
+  manifest is verified compatible: every entry binds its bytes, no circular
+  paths, no recorded absences.
+
 ## [3.8.22] - 2026-12-10
 
 ### Added
