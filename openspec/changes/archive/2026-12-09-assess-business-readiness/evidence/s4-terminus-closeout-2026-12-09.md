@@ -40,7 +40,7 @@ The separate reviewer (the dispatched review session) replayed 3.3 against
 
 | Item | Finding | Verdict |
 |---|---|---|
-| Catalog counts | 68 specs = 68 INDEX rows; 1 active package; 65 archive dirs = 65 INDEX count | **CONSISTENT** (minor: the INDEX summary line vs its bold Status column ±1 internal drift — reconciled below) |
+| Catalog counts | 68 specs = 68 INDEX rows; 1 active package; 65 archive dirs = 65 INDEX count | **CONSISTENT** (minor: the INDEX summary line vs its bold Status column +/-1 internal drift — reconciled below) |
 | Active routes | assess-business-readiness: the full route (proposal/tasks/design/specs/acceptance-record) + 11 tasks (8 checked; 3.3/3.4/3.5 open); the jetbrains archive: 5/5 checked with the dated annotations | **CONSISTENT** |
 | CI identities | head `8df0290`: 10 runs present (Release Coverage `48417082229` failure + five other gate families failing + per-build acceptance success); the runs at `69049ee`/`3be3b4c` likewise | **CONSISTENT/EXPECTED** |
 | Release/tag | v3.8.20 **annotated** @ afc7b61; HEAD 8df0290 — **38 commits behind** — Release Coverage fails by design at every post-release head | **MISMATCH by design** (the gate is behaving) |

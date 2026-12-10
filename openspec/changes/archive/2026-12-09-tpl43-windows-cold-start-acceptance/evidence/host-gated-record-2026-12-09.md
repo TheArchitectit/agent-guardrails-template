@@ -31,7 +31,7 @@ acceptance runs."** The package asks for the separate-host acceptance:
 
 ## The host gate (the audit's finding 6)
 
-The fleet-production-readiness audit (2026-12-08, §2(b)/§5.6) probed the live
+The fleet-production-readiness audit (2026-12-08, Sec. 2(b)/Sec. 5.6) probed the live
 fleet map: **CI-HOST-A, LAB-HOST-1–LAB-HOST-5, workstation-a, nixos-plasma-down are all Linux** —
 no Windows host appears in the map. tpl43 is the only host-gated package in
 the AGT fleet: "provision/authorize a Windows host or VM; until then every
