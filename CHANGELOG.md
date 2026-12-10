@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **The AGT evidence records realized (11 items)** — the proof-realization
+  program's AGT wave (`realize-agt-evidence-records`, archived 2026-12-10):
+  the eleven recorded-absence gap entries convert to implementation entries
+  pinning the evidence records the 2026-12-09 qualification packages already
+  carried (the S4 terminus closeout, the Pi consumer runtime, the policy-pack
+  activation, the multi-agent enforcement, the EU AI Act measured report) and
+  the tpl-43 launcher (`scripts/start-laptop-pilot.ps1`). **AGT 11/11 with
+  zero recorded absences**; `openspec validate --all --strict` 69/69. The
+  traceability ratchet reads 0/11 (the entries are gap-proven, not
+  source-proven — advisory, recorded in the package).
+
+
 ## [3.8.21] - 2026-12-09
 
 ### Added
