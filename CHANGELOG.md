@@ -30,6 +30,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   the spare-pool-growth fix (`spare[0-9]`) + the bounded mutation-kill
   harness. The Team Validation mutation-kill red at d838eef (a build failure
   in the 07:29 runner-disk-full window) rides the same bounded harness.
+- **The canonical pin record rotated with the callers** — two records enforce
+  the approved pin: the R19-13 runner-trust gate (scripts/check_runner_isolation.py
+  `REUSABLE_CALL_PIN`) and the ai05 worker policy
+  (/etc/guardrails-build-worker/policy.json `reusable_workflow_sha`/`ref`).
+  The policy rotation is the HTTP 401 the per-build acceptance hit once
+  placement passed: the worker's OIDC verification compares the token's
+  `job_workflow_sha` claim against the policy's recorded SHA — the a445b55
+  callers were rejected until the policy moved with them (backup:
+  policy.json.bak-e9f49cf).
 
 ## [3.8.21] - 2026-12-09
 
