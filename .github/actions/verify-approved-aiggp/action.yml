@@ -7,7 +7,7 @@ runs:
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         repository: TheArchitectit/AIGGP-Agentic-Framework
-        ref: 8ca00334c2652414f1e84db975d79eb93ac759fc
+        ref: 51344d216753ceb45f8cc8a054ee179b92ecd98e
         path: .devgate
         fetch-depth: 1
         persist-credentials: false
@@ -16,7 +16,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        expected=8ca00334c2652414f1e84db975d79eb93ac759fc
+        expected=51344d216753ceb45f8cc8a054ee179b92ecd98e
         actual="$(git -C .devgate rev-parse --verify HEAD)"
         if [[ "$actual" != "$expected" ]]; then
           echo "::error::AIGGP checkout mismatch: expected $expected, got $actual"
