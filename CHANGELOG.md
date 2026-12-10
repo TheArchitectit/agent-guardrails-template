@@ -6,7 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.8.26] - 2026-12-10
+
+### Changed
+
+- **The DevGate pin bump -> 8ca00334** — every gate is a script reporting
+  through the uniform report (gate-script-01 + gate-report-01..03).
+
 ## [3.8.25] - 2026-12-10
+
 
 ### Changed
 
