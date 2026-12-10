@@ -21,7 +21,7 @@ jobs:
     # Manual-only actual-image/protocol coverage. Push and PR runs deliberately
     # skip this job; the canonical per-build caller owns those event paths.
     if: github.event_name == 'workflow_dispatch'
-    uses: TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml@e9f49cf59e088d15e48c9e55fc2b84bb147a2418
+    uses: TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml@a445b55715f5ca5d90ea8b3100bf832c048fe000
     permissions:
       contents: read
       id-token: write
