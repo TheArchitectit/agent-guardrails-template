@@ -6,78 +6,82 @@
    "id": "doc-business-readiness-01",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md",
-    "sha256": "e9ba866412d9235ab2de4cdff36957f7390178f835a564190d9d2f374d82500e"
+    "sha256": "7c39dec9cd99418f2a327f9edefd151f20a772f9639b5c0af9d73e68065a6675"
    }
   },
   {
    "id": "doc-business-readiness-02",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md",
-    "sha256": "e9ba866412d9235ab2de4cdff36957f7390178f835a564190d9d2f374d82500e"
+    "sha256": "7c39dec9cd99418f2a327f9edefd151f20a772f9639b5c0af9d73e68065a6675"
    }
   },
   {
    "id": "gate-enterprise-readiness-01",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-assess-business-readiness/evidence/s4-terminus-closeout-2026-12-09.md",
-    "sha256": "e9ba866412d9235ab2de4cdff36957f7390178f835a564190d9d2f374d82500e"
+    "sha256": "7c39dec9cd99418f2a327f9edefd151f20a772f9639b5c0af9d73e68065a6675"
    }
   },
   {
    "id": "tpl-47-compliance-live-probes",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/evidence/tpl47-measured-report-eu-ai-act.json",
-    "sha256": "2c363bab41cf71e1d172389162a0309fb0263b8b56fde012417f6237c9814046"
+    "sha256": "2c129a5dafeee5a7257b5325fdfd2a9068c125df5e9ba89069b47328d202d542"
    }
   },
   {
    "id": "tpl-43-windows-cold-start",
    "implementation": {
     "path": "scripts/start-laptop-pilot.ps1",
-    "sha256": "132614310d57c2c363b16dd8b1c37f6be682f29fbb3e4acc5ca9f8a9f3b55e62"
+    "sha256": "887884a82dd09b06ec0340f9e26b922075b2182374fb0379b2e32fffae9f7386"
    }
   },
   {
    "id": "tpl-43-windows-engine-startup",
    "implementation": {
     "path": "scripts/start-laptop-pilot.ps1",
-    "sha256": "132614310d57c2c363b16dd8b1c37f6be682f29fbb3e4acc5ca9f8a9f3b55e62"
+    "sha256": "887884a82dd09b06ec0340f9e26b922075b2182374fb0379b2e32fffae9f7386"
    }
   },
   {
    "id": "tpl-46-chain-enforcement",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md",
-    "sha256": "7e255a8823c0f6622286778002ff5810a6dadd004fae25d1afcdd6112a2e58be"
+    "sha256": "db7e034fb6d8a269a83a019a1a488482cf3e4e04b43a3229f498a6df3512b9e6"
    }
   },
   {
    "id": "tpl-46-conflict-resolution",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md",
-    "sha256": "7e255a8823c0f6622286778002ff5810a6dadd004fae25d1afcdd6112a2e58be"
+    "sha256": "db7e034fb6d8a269a83a019a1a488482cf3e4e04b43a3229f498a6df3512b9e6"
    }
   },
   {
    "id": "tpl-44-pi-mediation",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md",
-    "sha256": "a099b5b4708e09dff508a3d1521d9d6e9e0a08cc6fbce6425b5d432b926387c6"
+    "sha256": "1bd329c8f77817ddc93e7cc8003332fac24866c2d01f272753727aa3040d3785"
    }
   },
   {
    "id": "tpl-44-pi-output",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md",
-    "sha256": "a099b5b4708e09dff508a3d1521d9d6e9e0a08cc6fbce6425b5d432b926387c6"
+    "sha256": "1bd329c8f77817ddc93e7cc8003332fac24866c2d01f272753727aa3040d3785"
    }
   },
   {
    "id": "tpl-45-policy-pack-runtime",
    "implementation": {
     "path": "openspec/changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/evidence/policy-pack-activation-2026-12-09.md",
-    "sha256": "75e8ebd0de063c55154e0bbb7dfcbc52a1073b61539c700ce0f140e1f2a87de9"
+    "sha256": "f7f39a849644a22334803d4071d8c879cea0b6a328dcc1d2567776ba9aeb8148"
    }
   }
- ]
+ ],
+ "acceptance": {
+  "path": ".guardrails/gap-acceptance.claim.json",
+  "sha256": "sha256:4c7ec2a00244ea6b8a9b151b4ad69a8ca758e6e1751d95055e2aec473f1811bc"
+ }
 }

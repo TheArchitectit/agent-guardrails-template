@@ -1,4 +1,5 @@
 {
+ "requirements": ["tpl-47-compliance-live-probes"],
  "framework": "eu_ai_act",
  "generated_at": "2026-12-09T18:06:04.67738387Z",
  "methodology": "measured-runtime-probes-v1",
