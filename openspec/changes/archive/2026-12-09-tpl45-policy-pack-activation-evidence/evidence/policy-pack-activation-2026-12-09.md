@@ -1,5 +1,7 @@
 # TPL-45 — policy pack activation evidence (2026-12-09)
 
+**Requirement ids:** `tpl-45-policy-pack-runtime`
+
 **Executed:** 2026-12-09 (the lead, direct) · **Host:** ai04 (the drill) +
 the workstation (the manager-level fixtures) · **Suite:** the Tpl45 battery
 (`mcp-server/internal/guardrails/tpl45_activation_test.go` — 7 tests, all

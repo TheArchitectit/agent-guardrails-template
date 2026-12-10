@@ -1,5 +1,7 @@
 # TPL-44 — Pi consumer runtime evidence (2026-12-09)
 
+**Requirement ids:** `tpl-44-pi-mediation`, `tpl-44-pi-output`
+
 **Executed:** 2026-12-09 (the lead, direct) · **Fixture:**
 `pi-extension/tests/tpl44-consumer-runtime.test.ts` (10 tests) — **the full
 pi-extension suite: 210 passed, 0 failed**.

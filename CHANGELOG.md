@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.8.24] - 2026-12-10
+
+### Fixed
+
+- **The agent-run truth bindings (rule-proof-05..06), pin -> c80cffb6** —
+  the gap entries' citations are content-bound (each artifact now names its
+  requirement ids — the document-side marker) and the manifest carries the
+  audit role's sealed acceptance claim (state VERIFIED with an independent
+  verification record, bound to the entries digest; the claim ladder
+  rejects self-certification). The 11 entries: the S4 terminus closeout, the
+  tpl43 launcher (a PS1 comment), the tpl44/45/46 evidence records, and the
+  tpl47 measured report (a requirements field) each name their ids; all
+  entries re-pinned; the acceptance sealed (11 verified).
+
 ## [3.8.23] - 2026-12-10
 
 ### Changed

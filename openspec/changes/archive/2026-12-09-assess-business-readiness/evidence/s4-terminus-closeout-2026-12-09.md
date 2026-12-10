@@ -1,5 +1,7 @@
 # assess-business-readiness — the S4 terminus closeout (2026-12-09)
 
+**Requirement ids:** `doc-business-readiness-01`, `doc-business-readiness-02`, `gate-enterprise-readiness-01`
+
 **Executed:** 2026-12-09 (the lead, direct; the independent reviewer per 3.3)
 · **Exact SHA:** `8df029044e22` (the review head; the final head carries the
 package's own closure).

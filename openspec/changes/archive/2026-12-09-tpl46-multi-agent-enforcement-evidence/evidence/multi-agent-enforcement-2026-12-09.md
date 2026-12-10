@@ -1,5 +1,7 @@
 # TPL-46 — multi-agent enforcement evidence (2026-12-09)
 
+**Requirement ids:** `tpl-46-chain-enforcement`, `tpl-46-conflict-resolution`
+
 **Executed:** 2026-12-09 (the lead, direct) · **Host:** ai04 · **Image:**
 `guardrail-mcp:tpl53-drill` (distroless nonroot) from source `f40de94`.
 
