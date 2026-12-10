@@ -1,0 +1,130 @@
+{
+ "schema": "devgate.openspec-proof/v1",
+ "generated": "2026-12-10T05:19:12Z",
+ "requirements": {
+  "agent-install-path-preservation": {},
+  "assembly-runtime-evidence": {},
+  "audit-proposal-text-integrity": {},
+  "business-readiness-evidence": {
+   "doc-business-readiness-01": {
+    "spec": "openspec/specs/business-readiness-evidence/spec.md",
+    "sources": []
+   },
+   "doc-business-readiness-02": {
+    "spec": "openspec/specs/business-readiness-evidence/spec.md",
+    "sources": []
+   },
+   "gate-enterprise-readiness-01": {
+    "spec": "openspec/specs/business-readiness-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "categories-and-actions": {},
+  "ci-environment-parity": {},
+  "classification-and-mediation": {},
+  "commit-attribution-records": {},
+  "compliance-probe-report-evidence": {
+   "tpl-47-compliance-live-probes": {
+    "spec": "openspec/specs/compliance-probe-report-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "conformance-and-evidence": {},
+  "devgate-pin-ownership": {},
+  "evidence-and-conformance": {},
+  "external-consumer-verification": {},
+  "gitlab-python-job-dependencies": {},
+  "gitleaks-runner-installation": {},
+  "go-advisory-automation": {},
+  "go-advisory-evidence": {},
+  "ide-client-initialization": {},
+  "ide-rest-endpoint": {},
+  "ide-selection-contract": {},
+  "ide03-jetbrains-runtime": {},
+  "indirect-injection-provenance-records": {},
+  "isolation-levels": {},
+  "javascript-dependency-advisory-review": {},
+  "jetbrains-plugin-compatibility": {},
+  "kubernetes-profile-evidence": {},
+  "legacy-ci-go-toolchain-selection": {},
+  "local-docker-compose-pilot": {
+   "tpl-43-windows-cold-start": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "tpl-43-windows-engine-startup": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   }
+  },
+  "local-draft-ci-evidence": {},
+  "mcp-docker-context": {},
+  "mcp-image-codex-client-acceptance": {},
+  "mcp-session-topology": {},
+  "multi-agent-runtime-enforcement": {
+   "tpl-46-chain-enforcement": {
+    "spec": "openspec/specs/multi-agent-runtime-enforcement/spec.md",
+    "sources": []
+   },
+   "tpl-46-conflict-resolution": {
+    "spec": "openspec/specs/multi-agent-runtime-enforcement/spec.md",
+    "sources": []
+   }
+  },
+  "multi-instance-revocation-evidence": {},
+  "numbered-design-status-evidence": {},
+  "openspec-archive-provenance": {},
+  "openspec-catalog-identity": {},
+  "openspec-strict-validation": {},
+  "operational-recovery-rehearsal": {},
+  "optional-mcp-surface-authorization": {},
+  "organization-scoped-document-access": {},
+  "pi-consumer-runtime-evidence": {
+   "tpl-44-pi-mediation": {
+    "spec": "openspec/specs/pi-consumer-runtime-evidence/spec.md",
+    "sources": []
+   },
+   "tpl-44-pi-output": {
+    "spec": "openspec/specs/pi-consumer-runtime-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "pi-mcp-sdk-development": {},
+  "pi-package-identity": {},
+  "platform-skill-file-destinations": {},
+  "platform-state-evidence": {},
+  "policy-and-conformance": {},
+  "policy-pack-runtime-activation": {
+   "tpl-45-policy-pack-runtime": {
+    "spec": "openspec/specs/policy-pack-runtime-activation/spec.md",
+    "sources": []
+   }
+  },
+  "postgres-connection-credential-encoding": {},
+  "production-deployment-procedure": {},
+  "prompt-injection-classification-and-mediation": {},
+  "prompt-injection-evidence-and-conformance": {},
+  "provenance-policy-and-conformance": {},
+  "provenance-records": {},
+  "python-test-suite-inventory": {},
+  "python-utc-timestamps": {},
+  "regression-guard-committed-diff": {},
+  "regression-guard-step-output": {},
+  "release-metadata-delivery": {},
+  "rollout-inventory-and-ownership": {},
+  "sandbox-conformance-and-evidence": {},
+  "sandbox-isolation-levels": {},
+  "semantic-filtering-categories-and-actions": {},
+  "semantic-filtering-evidence-and-conformance": {},
+  "team-cli-backend-distribution": {},
+  "team-cli-output-contract": {},
+  "test-fixture-permissions": {},
+  "validation-regex-cache": {},
+  "vscode-extension-linting": {}
+ },
+ "summary": {
+  "total": 11,
+  "proven": 0,
+  "unproven": 11
+ }
+}

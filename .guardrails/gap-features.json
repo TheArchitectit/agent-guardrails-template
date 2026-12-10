@@ -1,0 +1,50 @@
+{
+ "schema": "devgate.gap-features/v1",
+ "note": "The AGT document-side / process / host-gated evidence requirements \u2014 the tpl-43..47 package evidence + the business-readiness records. Each a recorded absence naming its nature; the --gaps audit reports them and the --check resolves them through this manifest.",
+ "features": [
+  {
+   "id": "doc-business-readiness-01",
+   "absence": "the documentation business-readiness \u2014 the readiness evidence record (the AGT business-readiness assessment)."
+  },
+  {
+   "id": "doc-business-readiness-02",
+   "absence": "the documentation business-readiness \u2014 the readiness evidence record (the AGT business-readiness assessment)."
+  },
+  {
+   "id": "gate-enterprise-readiness-01",
+   "absence": "the enterprise gate readiness \u2014 the readiness evidence record (the AGT gate-readiness assessment)."
+  },
+  {
+   "id": "tpl-47-compliance-live-probes",
+   "absence": "the compliance live-probe evidence \u2014 the probe report record (the AGT compliance-probe report)."
+  },
+  {
+   "id": "tpl-43-windows-cold-start",
+   "absence": "the Windows cold-start \u2014 host-gated (no Windows host in the fleet map; the scoped archive records the gate \u2014 the provisioned Windows host is the remainder)."
+  },
+  {
+   "id": "tpl-43-windows-engine-startup",
+   "absence": "the Windows engine startup \u2014 host-gated (no Windows host in the fleet map; the scoped archive records the gate)."
+  },
+  {
+   "id": "tpl-46-chain-enforcement",
+   "absence": "the multi-agent chain enforcement \u2014 the enforcement evidence record (the AGT chain-enforcement battery)."
+  },
+  {
+   "id": "tpl-46-conflict-resolution",
+   "absence": "the conflict resolution \u2014 the enforcement evidence record (the AGT chain-enforcement battery)."
+  },
+  {
+   "id": "tpl-44-pi-mediation",
+   "absence": "the Pi consumer mediation \u2014 the runtime evidence record (the AGT Pi-consumer runtime evidence)."
+  },
+  {
+   "id": "tpl-44-pi-output",
+   "absence": "the Pi consumer output \u2014 the runtime evidence record (the AGT Pi-consumer runtime evidence)."
+  },
+  {
+   "id": "tpl-45-policy-pack-runtime",
+   "absence": "the policy-pack runtime activation \u2014 the activation evidence record (the AGT policy-pack runtime evidence)."
+  }
+ ]
+}
