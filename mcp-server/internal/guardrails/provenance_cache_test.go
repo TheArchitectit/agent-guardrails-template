@@ -1,3 +1,4 @@
+// spec: INDIRECT-INJECTION-PROVENANCE-RECORDS-02
 package guardrails
 
 import (
