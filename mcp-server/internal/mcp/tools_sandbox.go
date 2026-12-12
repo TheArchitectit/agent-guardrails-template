@@ -1,3 +1,4 @@
+// spec: ISOLATION-LEVELS-02, SANDBOX-CONFORMANCE-AND-EVIDENCE-02, SANDBOX-ISOLATION-LEVELS-02
 package mcp
 
 // Spec 03 (guardrails-gaps-2026/03-runtime-sandbox-isolation) — the two tools

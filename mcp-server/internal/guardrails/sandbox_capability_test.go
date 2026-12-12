@@ -1,3 +1,4 @@
+// spec: ISOLATION-LEVELS-02, SANDBOX-CONFORMANCE-AND-EVIDENCE-02, SANDBOX-ISOLATION-LEVELS-02
 package guardrails
 
 // Spec 03 Sec. 2.2/3.3, Spec 06 probes — the sandbox readiness probe reported

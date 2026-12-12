@@ -1,3 +1,4 @@
+// spec: CONFORMANCE-AND-EVIDENCE-02, ISOLATION-LEVELS-03, SANDBOX-CONFORMANCE-AND-EVIDENCE-02
 // RUN-01 — the sandbox runtime conformance tests: the capability check
 // (permitted + denied per boundary), the recorded context, the signed
 // workload record (offline verification, altered/omitted fields, the

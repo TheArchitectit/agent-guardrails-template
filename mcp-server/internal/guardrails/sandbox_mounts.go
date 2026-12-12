@@ -1,3 +1,4 @@
+// spec: SANDBOX-CONFORMANCE-AND-EVIDENCE-01, SANDBOX-ISOLATION-LEVELS-03
 package guardrails
 
 // Spec 03 Sec. 3.4 / Sec. 5.1 — the L2 mount plan, as ONE decision.

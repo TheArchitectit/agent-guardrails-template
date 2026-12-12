@@ -72,7 +72,7 @@
     {
       "id": "sandbox-isolation",
       "version": "1.0.6",
-      "digest": "sha256:ebde42af1e3bb3990944e9d361ed24cf611cccafad4038b8dec45e768c9caf56",
+      "digest": "sha256:d5f408c66a43b0cb678243b30b17faa856090ab7aff80a6c4b45fc4bcce66769",
       "source_paths": [
         "mcp-server/internal/guardrails/sandbox.go",
         "mcp-server/internal/guardrails/sandbox_config.go",
