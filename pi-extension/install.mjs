@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// spec: PI-PACKAGE-IDENTITY-01
 
 /**
  * pi-guardrails installer

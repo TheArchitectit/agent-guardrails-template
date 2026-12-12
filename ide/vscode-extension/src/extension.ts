@@ -1,3 +1,4 @@
+// spec: IDE-CLIENT-INITIALIZATION-01, IDE-REST-ENDPOINT-01
 import * as vscode from 'vscode';
 import { GuardrailClient } from './utils/client';
 import { GuardrailDiagnostics } from './providers/diagnostics';

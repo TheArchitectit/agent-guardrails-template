@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# spec: MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-03
+# spec: MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-03, MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-01
 # Authorized host-side acceptance harness. Never run this from an untrusted PR.
 set -euo pipefail
 umask 077

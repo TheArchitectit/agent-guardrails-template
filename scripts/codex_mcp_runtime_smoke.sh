@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# spec: MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-02
+# spec: MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-02, MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-03
 # Exercise a running Guardrails MCP endpoint through the real Codex CLI.
 # The endpoint must be a loopback-only SSH forward to a disposable test stack.
 set -euo pipefail
