@@ -1,0 +1,49 @@
+# evidence-claim allowlist - declared exemptions for scripts/evidence_claim_check.py
+# (--allow). Entries are gitignore-style path globs; each group carries its reason.
+# Lines starting with # are comments. A bare TODO/FIXME/XXX/HACK/STUB marker
+# outside these paths is a finding on purpose: an unowned marker in program
+# source is a claim nobody backs.
+#
+# Reviewed 2026-12-12 against the gate's measured findings (33 at the time,
+# every one of them a false positive of the marker regex over non-code text).
+# The exemptions remove the four classes below and nothing else.
+
+# Vendored dependency trees - third-party code, not program source.
+*node_modules*
+
+# Compiled bytecode - embeds source literals as data; generated, never authored.
+*__pycache__*
+*.pyc
+
+# The DevGate consumer checkout. `.devgate/` is fetched at a pinned ref by
+# .github/actions/verify-approved-aiggp and is REQUIRED to stay untracked
+# (the action asserts that); it is tool code, not this repository's content.
+.devgate/*
+
+# Editor/runtime state - a sqlite database is data, not authored source.
+.crush/*
+.crush/*/*
+
+# Compiled binaries - no suffix, so the gate's SKIP_SUFFIX cannot see them.
+mcp-server/bin/*
+
+# Detector/rule DATA: the marker words are the product here (a regular
+# expression that FINDS markers, and a suggestion string that shows the
+# annotation syntax). Exempting the data does not hide a claim in code.
+templates/silent-success-rules.default.json
+.guardrails/prevention-rules/*.json
+
+# The gate's own marker syntax and its documented examples.
+scripts/evidence_claim_check.py
+scripts/spec_gap_scan.py
+
+# Tests that assert on marker STRINGS (a table of marker-token cases) and one
+# handler that catches the not-implemented error type - neither is an
+# unimplemented body, which is what the gate looks for.
+mcp-server/internal/models/rule_test.go
+tests/test_setup_agents.py
+
+# Documentation that describes the marker format itself (a rule-authoring table)
+# and an archived plan that quotes an old TODO verbatim as history.
+docs/rules/writing-rules.md
+docs/archive/plans/MCP_SERVER_PLAN.md

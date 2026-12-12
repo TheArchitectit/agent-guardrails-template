@@ -65,6 +65,8 @@ jobs:
         with:
           name: teams-export
           path: teams-export.json
+          # fw-storage-01: bounded retention (checked by scripts/artifact_hygiene.py).
+          retention-days: 30
 
   test-python:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -228,6 +230,8 @@ jobs:
         with:
           name: team-cli
           path: cmd/team-cli/team
+          # fw-storage-01: bounded retention (checked by scripts/artifact_hygiene.py).
+          retention-days: 30
 
   # ---------------------------------------------------------------------------
   # Spec 19 Phase 0 security matrix (SPRINT-A4). One job per row gives a stable,
