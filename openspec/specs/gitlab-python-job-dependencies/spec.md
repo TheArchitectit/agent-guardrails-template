@@ -25,3 +25,10 @@ GitLab Python test jobs SHALL declare test and coverage dependencies through the
 
 - **WHEN** the GitLab Python test job installs dependencies and runs its test command
 - **THEN** the test and coverage tools are available without relying on undeclared runner state
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `GITLAB-PYTHON-JOB-DEPENDENCIES-01` (GitLab Python jobs use declared dependency inputs) | **EXERCISED** | `ci/gitlab-ci.yml`, `requirements.txt` | `tests/test_ci_and_advisory_contracts.py` |
+| `GITLAB-PYTHON-JOB-DEPENDENCIES-02` (GitLab test dependencies are explicit) | **EXERCISED** | `ci/gitlab-ci.yml`, `requirements.txt` | `tests/test_ci_and_advisory_contracts.py` |

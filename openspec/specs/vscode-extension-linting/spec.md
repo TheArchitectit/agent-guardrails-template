@@ -28,3 +28,9 @@ The VS Code extension SHALL provide a package-scoped ESLint configuration recogn
 - **GIVEN** a temporary TypeScript source file parses but declares an unused binding
 - **WHEN** the package lint command analyzes `src`
 - **THEN** ESLint reports the unused-binding rule and exits unsuccessfully
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `VSCODE-EXTENSION-LINTING-01` (Lint the VS Code TypeScript source in the package lifecycle) | **EXERCISED** | `ide/vscode-extension/.eslintrc.json`, `ide/vscode-extension/package.json` | `tests/test_vscode_extension_linting.py` |

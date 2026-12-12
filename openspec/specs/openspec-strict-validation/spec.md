@@ -13,3 +13,9 @@ The repository strict-validation procedure SHALL include every current OpenSpec 
 #### Scenario: Strict validation covers all specs
 - **WHEN** the repository strict-validation procedure runs
 - **THEN** every current specification is checked and each scenario-format failure is reported separately from implementation status.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `OPENSPEC-STRICT-VALIDATION-01` (Strict validation covers every specification) | **EXERCISED** | `openspec/specs` | `tests/test_openspec_process_controls.py` |

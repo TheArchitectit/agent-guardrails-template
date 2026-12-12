@@ -13,3 +13,9 @@ Each archived OpenSpec package manifest SHALL enumerate its actual specification
 #### Scenario: Archive manifest matches package outputs
 - **WHEN** an archived package is listed in the manifest
 - **THEN** its enumerated output paths match the package files and every historical reference resolves or is marked unavailable.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `OPENSPEC-ARCHIVE-PROVENANCE-01` (Archive manifest matches package outputs) | **EXERCISED** | `openspec/INDEX.md` | `tests/test_openspec_process_controls.py` |
