@@ -52,3 +52,11 @@ Every mediation action SHALL produce a user-visible disclosure stating what was 
 - **GIVEN** suspected injection at a read-only boundary under sanitize policy
 - **WHEN** mediation fires
 - **THEN** the agent output SHALL disclose the sanitization and link the envelope.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `CLASSIFICATION-AND-MEDIATION-01` (instruction-channel separation) | **EXERCISED** | `mcp-server/internal/guardrails/injection_detection.go`, `mcp-server/internal/guardrails/provenance_scan.go` | `mcp-server/internal/guardrails/injection_detection_pipeline_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
+| `CLASSIFICATION-AND-MEDIATION-02` (fail-closed destructive boundaries) | **EXERCISED** | `mcp-server/internal/guardrails/injection_detection.go`, `mcp-server/internal/guardrails/injection_config.go` | `mcp-server/internal/guardrails/injection_l3_wiring_test.go`, `mcp-server/internal/guardrails/injection_l1_failclosed_test.go` |
+| `CLASSIFICATION-AND-MEDIATION-03` (disclosure on mediation) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_scan.go`, `mcp-server/internal/mcp/evidence_wiring.go` | `mcp-server/internal/guardrails/content_filter_redact_test.go`, `mcp-server/internal/mcp/evidence_test.go` |

@@ -44,7 +44,7 @@ Sanitize-and-continue mediation SHALL disclose to the caller and record in evide
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `instruction-channel separation` | **EXERCISED** | `mcp-server/internal/guardrails/injection_detection.go` (`SourceUser`, `SourceToolOutput`, `SourceFileContent`, `SourceAPIResponse`), `mcp-server/internal/mcp/tools_guardrails.go` (`handleDetectInjection`, `handleScanTextBatch`) | `mcp-server/internal/mcp/tools_injection_test.go`, `mcp-server/internal/guardrails/injection_detection_pipeline_test.go` |
-| `fail-closed destructive boundaries` | **EXERCISED** | `mcp-server/internal/guardrails/injection_detection.go`, `mcp-server/internal/guardrails/injection_config.go`, `mcp-server/internal/mcp/tools_guardrails.go` | `mcp-server/internal/guardrails/injection_l1_failclosed_test.go`, `mcp-server/internal/guardrails/injection_l3_wiring_test.go`, `mcp-server/internal/guardrails/injection_startup_test.go` |
-| `disclosure on mediation` | **EXERCISED** | `mcp-server/internal/guardrails/provenance_scan.go` (`ScanExternalContent`), `mcp-server/internal/mcp/evidence_wiring.go` (`withEvidence`, `buildEvidence`) | `mcp-server/internal/mcp/tools_indirect_injection_test.go`, `mcp-server/internal/mcp/evidence_test.go` |
+| --- | --- | --- | --- |
+| `PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-01` (instruction-channel separation) | **EXERCISED** | `mcp-server/internal/guardrails/injection_detection.go`, `mcp-server/internal/mcp/tools_guardrails.go` | `mcp-server/internal/mcp/tools_injection_test.go`, `mcp-server/internal/guardrails/injection_detection_pipeline_test.go` |
+| `PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-02` (fail-closed destructive boundaries) | **EXERCISED** | `mcp-server/internal/guardrails/injection_detection.go`, `mcp-server/internal/guardrails/injection_config.go` | `mcp-server/internal/guardrails/injection_l1_failclosed_test.go`, `mcp-server/internal/guardrails/injection_l3_wiring_test.go`, `mcp-server/internal/guardrails/injection_startup_test.go` |
+| `PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-03` (disclosure on mediation) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_scan.go`, `mcp-server/internal/mcp/evidence_wiring.go` | `mcp-server/internal/mcp/tools_indirect_injection_test.go`, `mcp-server/internal/mcp/evidence_test.go` |

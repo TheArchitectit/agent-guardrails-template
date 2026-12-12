@@ -1,0 +1,1 @@
+{"command":"cd mcp-server && go test ./internal/guardrails ./internal/mcp ./internal/evidence -count=1","head":"671d612","ran_at":"2026-12-12T05:01:01Z","result":"passed","tool":"go 1.23.4"}

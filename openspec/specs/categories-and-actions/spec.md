@@ -40,3 +40,11 @@ At send, commit, and publish boundaries, sub-threshold or errored classification
 - **GIVEN** the classifier times out while evaluating an outbound message
 - **WHEN** mediation decides
 - **THEN** the send SHALL be held for escalation.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `CATEGORIES-AND-ACTIONS-01` (bundle-declared categories) | **WIRED** | `mcp-server/internal/guardrails/content_filter_config.go`, `mcp-server/internal/guardrails/content_filter_policy.go` | bundle validation refuses an undeclared action, a fail-open policy and a category outside the declared taxonomy; the per-category corpus reference and failure-mode declaration are NOT yet validated (BEHAVIOR-PENDING — the control for that half does not exist) |
+| `CATEGORIES-AND-ACTIONS-02` (named classifier per decision) | **EXERCISED** | `mcp-server/internal/evidence/verify.go`, `mcp-server/internal/mcp/evidence_wiring.go` | `mcp-server/internal/evidence/run04_completeness_test.go`, `mcp-server/internal/mcp/run04_binding_test.go` |
+| `CATEGORIES-AND-ACTIONS-03` (conservative boundary defaults) | **EXERCISED** | `mcp-server/internal/guardrails/content_filter.go` | `mcp-server/internal/guardrails/content_filter_test.go` |
