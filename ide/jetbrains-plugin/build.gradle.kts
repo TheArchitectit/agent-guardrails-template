@@ -1,4 +1,7 @@
 // spec: JETBRAINS-PLUGIN-COMPATIBILITY-01
+// The declared builds are pinned in gradle.properties (platformVersion /
+// pluginSinceBuild / pluginUntilBuild); a build outside that window is not a
+// supported claim. This file's digest is bound by the closure row.
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "1.9.22"
