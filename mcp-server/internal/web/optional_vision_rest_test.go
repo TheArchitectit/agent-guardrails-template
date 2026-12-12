@@ -1,3 +1,4 @@
+// spec: OPTIONAL-MCP-SURFACE-AUTHORIZATION-01
 package web
 
 import (

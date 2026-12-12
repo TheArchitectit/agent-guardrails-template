@@ -1,3 +1,4 @@
+// spec: MCP-DOCKER-CONTEXT-01
 # Explicitly retain builder and final-stage inputs before exclusions so later
 # deny rules still omit sensitive paths nested under web/ or prevention-rules/.
 !go.mod

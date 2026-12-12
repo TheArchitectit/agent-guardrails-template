@@ -1,3 +1,4 @@
+# spec: MCP-DOCKER-CONTEXT-01
 """Regression check for the MCP build context boundary via explicit engines."""
 
 from __future__ import annotations
