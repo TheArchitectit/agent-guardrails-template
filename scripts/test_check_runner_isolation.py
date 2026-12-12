@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: CONFORMANCE-AND-EVIDENCE-01, SANDBOX-CONFORMANCE-AND-EVIDENCE-01
 """Red-on-drift self-test for scripts/check_runner_isolation.py (Spec 19 R19-13).
 
 Every case below is a shape this gate must refuse, taken from the requirement's

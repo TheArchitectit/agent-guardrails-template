@@ -1,3 +1,4 @@
+// spec: CONFORMANCE-AND-EVIDENCE-02, ISOLATION-LEVELS-02, SANDBOX-ISOLATION-LEVELS-02
 package mcp
 
 // Spec 03 — runtime sandbox isolation must be reachable AND must not be a
