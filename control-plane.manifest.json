@@ -28,7 +28,7 @@
     {
       "id": "injection-detector",
       "version": "1.4.4",
-      "digest": "sha256:8f830b6bb8ed13940321c71e048065c5fa2d16ae93028f142524b02a1286ef0a",
+      "digest": "sha256:14c478051f9353c3a8984e0df108dcbd015a550c162cd1cddb85638e34802773",
       "source_paths": [
         "mcp-server/internal/guardrails/injection_detection.go",
         "mcp-server/internal/guardrails/injection_detection_patterns.go",
@@ -49,7 +49,7 @@
     {
       "id": "content-filter",
       "version": "1.1.1",
-      "digest": "sha256:0983f46888bb307d278ade2597f0238c8d310b1009741a0e542f339c9b1d6f85",
+      "digest": "sha256:023b3e281ccedf9a8f17e9b3ca977931191a8e6de545e89edd964f04cd453594",
       "source_paths": [
         "mcp-server/internal/guardrails/content_filter.go",
         "mcp-server/internal/guardrails/content_filter_backends.go",
@@ -72,7 +72,7 @@
     {
       "id": "sandbox-isolation",
       "version": "1.0.6",
-      "digest": "sha256:9565733e15089874964d6a17a5e728262634a33cd94e54b8cd225d7c6a9fd3aa",
+      "digest": "sha256:ebde42af1e3bb3990944e9d361ed24cf611cccafad4038b8dec45e768c9caf56",
       "source_paths": [
         "mcp-server/internal/guardrails/sandbox.go",
         "mcp-server/internal/guardrails/sandbox_config.go",
