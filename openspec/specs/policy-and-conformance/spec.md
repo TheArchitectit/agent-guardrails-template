@@ -1,6 +1,6 @@
 # policy-and-conformance Specification
 
-Status: CLOSED (EXERCISED 2)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Apply source-trust-class policy to external content so untrusted content cannot 
 ## Requirements
 
 ### Requirement: class-aware policy
+<!-- id: POLICY-AND-CONFORMANCE-01 -->
 
 The bundle SHALL be able to express policy on provenance class, including: no destructive action SHALL be justified solely by third-party or unverifiable content.
 
@@ -19,6 +20,7 @@ The bundle SHALL be able to express policy on provenance class, including: no de
 - **THEN** mediation SHALL block and escalate.
 
 ### Requirement: ancestry reconstruction
+<!-- id: POLICY-AND-CONFORMANCE-02 -->
 
 Given any mediated action, the full provenance ancestry of its justifying content SHALL be reconstructable from the ledger.
 

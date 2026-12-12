@@ -1,6 +1,6 @@
 # Prompt Injection Classification and Mediation
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Separate instruction-bearing inputs from untrusted content data across Guardrail
 ## Requirements
 
 ### Requirement: instruction-channel separation
+<!-- id: PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-01 -->
 
 The Guardrails runtime SHALL treat user-authorized instructions and content data as distinct channels at every mediation boundary. Content data SHALL NOT be promoted to instruction authority without explicit policy mediation.
 
@@ -19,6 +20,7 @@ The Guardrails runtime SHALL treat user-authorized instructions and content data
 - **THEN** the runtime classifies the input as suspected injection rather than user instruction and mediates per bundle policy.
 
 ### Requirement: fail-closed destructive boundaries
+<!-- id: PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-02 -->
 
 Mediation at destructive or state-changing boundaries SHALL fail closed when classification fails, times out, or returns an indeterminate result.
 
@@ -29,6 +31,7 @@ Mediation at destructive or state-changing boundaries SHALL fail closed when cla
 - **THEN** the action is blocked or escalated, never allowed by default, and an ERROR evidence envelope is emitted.
 
 ### Requirement: disclosure on mediation
+<!-- id: PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-03 -->
 
 Sanitize-and-continue mediation SHALL disclose to the caller and record in evidence that content was modified and why.
 

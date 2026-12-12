@@ -1,6 +1,6 @@
 # CI Environment Parity Specification
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ CI uses both GitHub-hosted and administrator-selected runners, while local valid
 ## Requirements
 
 ### Requirement: Deterministic CI gates have an explicit environment parity contract
+<!-- id: CI-ENVIRONMENT-PARITY-01 -->
 
 The repository SHALL map each deterministic workflow gate to a local command and to its hosted and self-hosted execution. The mapping SHALL state prerequisites, versions, event-specific behavior, and output differences. Missing or skipped checks SHALL NOT be represented as successful parity.
 
@@ -29,6 +30,7 @@ The repository SHALL map each deterministic workflow gate to a local command and
 - **THEN** local validation labels it GitHub-only and does not create a substitute green result
 
 ### Requirement: Runner selection is verified with missing and configured variables
+<!-- id: CI-ENVIRONMENT-PARITY-02 -->
 
 Jobs SHALL use `CI_RUNNER_LABELS` with an `ubuntu-latest` default and guard private runners before assignment. Qualification SHALL verify actual hosted and configured runner placement, evaluate owner and consumer fork guards offline, and retain evidence from a live consumer fork event.
 
@@ -60,6 +62,7 @@ Jobs SHALL use `CI_RUNNER_LABELS` with an `ubuntu-latest` default and guard priv
 - **AND** the receipt identifies the consumer configuration and event, without executing pull-request code on a private runner
 
 ### Requirement: Synthetic isolation tests do not depend on host Docker access
+<!-- id: CI-ENVIRONMENT-PARITY-03 -->
 
 Synthetic context and filtering checks SHALL run in unique disposable paths on AI03, AI04, and AI05 without mounting host engine sockets, using privileged execution, changing runner services, or sharing mutable fixture paths. Receipts SHALL distinguish context-transport tests from engine builds.
 

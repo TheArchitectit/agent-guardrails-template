@@ -7,6 +7,7 @@ Defines the regression guard's committed-CI range and local working-tree scopes.
 ## Requirements
 
 ### Requirement: CI evaluates the committed change range
+<!-- id: REGRESSION-GUARD-COMMITTED-DIFF-01 -->
 The regression guard SHALL use the event's exact revisions. For pull requests it SHALL scan the unique merge-base-to-head patch. For pushes it SHALL scan before-to-head, with before an ancestor of head. Missing or unresolvable revisions, shallow or ambiguous history, and empty file ranges SHALL fail the check.
 
 #### Scenario: committed match in a pull request
@@ -40,6 +41,7 @@ The regression guard SHALL use the event's exact revisions. For pull requests it
 - **THEN** it exits nonzero with the unavailable-range cause instead of reporting a green empty scan
 
 ### Requirement: Local mode evaluates each selected patch
+<!-- id: REGRESSION-GUARD-COMMITTED-DIFF-02 -->
 Local staged and unstaged modes SHALL inspect their corresponding patch content. The `--all` mode SHALL evaluate each patch independently before combining findings.
 
 #### Scenario: local staged and unstaged review

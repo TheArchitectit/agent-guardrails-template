@@ -1,6 +1,6 @@
 # operational-recovery-rehearsal Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines reviewable evidence for rehearsing operational recovery as part of an en
 ## Requirements
 
 ### Requirement: A rollout
+<!-- id: OPERATIONAL-RECOVERY-REHEARSAL-01 -->
 A rollout SHALL have an operator-reviewed rehearsal of migrations, readiness, backup/restore, and recovery or rollback for its selected topology, with objectives and observed outcomes recorded.
 
 #### Scenario: rollback or restore exists only as design or unit-test evidence

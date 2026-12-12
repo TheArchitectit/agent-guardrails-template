@@ -8,6 +8,7 @@ consistent time comparisons and compatible serialized UTC values.
 ## Requirements
 
 ### Requirement: UTC time comparisons use aware values
+<!-- id: PYTHON-UTC-TIMESTAMPS-01 -->
 
 Python utilities SHALL use timezone-aware UTC values when creating or comparing
 instants and time-window boundaries.
@@ -20,6 +21,7 @@ instants and time-window boundaries.
   completes without naive/aware type errors
 
 ### Requirement: serialized UTC timestamp shape stays compatible
+<!-- id: PYTHON-UTC-TIMESTAMPS-02 -->
 
 Python utilities SHALL preserve the established JSON timestamp field names
 and ISO timestamp strings ending in `Z` when emitting UTC instants.

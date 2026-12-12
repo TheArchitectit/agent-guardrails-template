@@ -7,6 +7,7 @@ Numbered design documents retain dated context while making current evidence and
 ## Requirements
 
 ### Requirement: Reconciled claims retain dates and evidence
+<!-- id: NUMBERED-DESIGN-STATUS-EVIDENCE-01 -->
 A reconciled numbered design status claim SHALL retain its historical date, cite the inspected source or named test evidence, and state any requirement or verification scope that remains unresolved.
 
 #### Scenario: Dated claim retains evidence and residuals

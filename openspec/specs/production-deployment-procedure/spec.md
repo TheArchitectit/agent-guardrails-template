@@ -1,6 +1,6 @@
 # production-deployment-procedure Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines reviewable evidence for reconciling the production deployment guide as p
 ## Requirements
 
 ### Requirement: The production deployment procedure
+<!-- id: PRODUCTION-DEPLOYMENT-PROCEDURE-01 -->
 The production deployment procedure SHALL state the current supported profile, render/preflight, protected secret sourcing, staging, migration, readiness, and rollback sequence and identify superseded paths.
 
 #### Scenario: a documented command or sequence omits a currently required deployment control

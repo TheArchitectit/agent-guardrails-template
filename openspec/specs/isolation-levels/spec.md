@@ -1,6 +1,6 @@
 # isolation-levels Specification
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Enforce named sandbox isolation levels, each with a declared capability matrix o
 ## Requirements
 
 ### Requirement: named levels with capability matrices
+<!-- id: ISOLATION-LEVELS-01 -->
 
 The platform SHALL publish exactly the named levels with their filesystem, network, process, secret, and persistence rights. A workload SHALL NOT receive rights outside its level's matrix.
 
@@ -25,6 +26,7 @@ The platform SHALL publish exactly the named levels with their filesystem, netwo
 - **THEN** the connection SHALL fail and the attempt SHALL be evidence.
 
 ### Requirement: declared level enforcement
+<!-- id: ISOLATION-LEVELS-02 -->
 
 A workload SHALL declare its required level in the bundle. The runtime SHALL enforce that level or SHALL refuse to run the workload.
 
@@ -35,6 +37,7 @@ A workload SHALL declare its required level in the bundle. The runtime SHALL enf
 - **THEN** the runtime SHALL refuse with an explicit diagnostic and SHALL NOT run it weaker.
 
 ### Requirement: fail-closed containment
+<!-- id: ISOLATION-LEVELS-03 -->
 
 Any containment mechanism fault SHALL stop the workload, produce an ERROR verdict, and emit evidence naming the fault.
 

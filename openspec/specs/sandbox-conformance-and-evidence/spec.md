@@ -1,6 +1,6 @@
 # Sandbox Conformance and Evidence
 
-Status: CLOSED (EXERCISED 2)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Verify sandbox boundary confinement against escape fixtures and record the actua
 ## Requirements
 
 ### Requirement: escape-fixture conformance
+<!-- id: SANDBOX-CONFORMANCE-AND-EVIDENCE-01 -->
 
 Each isolation level SHALL be tested against escape fixtures covering filesystem traversal, unauthorized network egress, process/namespace escape, and undeclared secret access. Any successful escape SHALL fail certification. If the suite has not run, escape-fixture conformance SHALL remain unverified.
 
@@ -19,6 +20,7 @@ Each isolation level SHALL be tested against escape fixtures covering filesystem
 - **THEN** every fixture records its expected blocked result, and any successful escape fails certification for that profile; if the suite was not run, escape-fixture conformance remains unverified
 
 ### Requirement: isolation in evidence
+<!-- id: SANDBOX-CONFORMANCE-AND-EVIDENCE-02 -->
 
 Every executed-workload envelope SHALL record declared and actual isolation, enforcing runtime identity/version, measured host capability, and whether containment was observed through that workload's completion. Its signature SHALL cover these fields and outcome. A downstream verifier SHALL validate the signature and field binding before accepting this run-specific claim. Missing, unsigned, or unverifiable fields SHALL NOT support a successful claim.
 
@@ -47,6 +49,7 @@ Every executed-workload envelope SHALL record declared and actual isolation, enf
 - **THEN** they are labeled as policy-plan evidence and do not claim runtime containment was exercised
 
 ### Requirement: safe runtime capability check evidence
+<!-- id: SANDBOX-CONFORMANCE-AND-EVIDENCE-03 -->
 
 Benign permitted and denied capability checks MAY establish only the observed behavior of the tested capability and runtime profile. They SHALL NOT establish resistance to escape attempts or substitute for escape-fixture conformance.
 

@@ -1,6 +1,6 @@
 # provenance-records Specification
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Attach structured provenance to external content at ingestion, keep the chain ap
 ## Requirements
 
 ### Requirement: provenance at ingestion
+<!-- id: PROVENANCE-RECORDS-01 -->
 
 Every external content input crossing a claimed mediation boundary SHALL receive provenance derived from authenticated channel facts before acceptance, or SHALL be classed unverifiable with the instrumentation gap logged. Content claims SHALL NOT modify their own class. Conformance evidence SHALL enumerate the ingress surfaces exercised; a caller-invoked scan tool SHALL NOT establish automatic coverage of other paths.
 
@@ -31,6 +32,7 @@ Every external content input crossing a claimed mediation boundary SHALL receive
 - **THEN** evidence SHALL identify that tool and SHALL NOT imply automatic instrumentation of other ingress paths
 
 ### Requirement: append-only chains
+<!-- id: PROVENANCE-RECORDS-02 -->
 
 Transformations SHALL append to the chain with content digests. Modification or removal of chain entries SHALL be detectable by the verifier.
 
@@ -41,6 +43,7 @@ Transformations SHALL append to the chain with content digests. Modification or 
 - **THEN** it SHALL reject the chain naming the broken link.
 
 ### Requirement: provenance inheritance
+<!-- id: PROVENANCE-RECORDS-03 -->
 
 Derived content SHALL reference its parents and SHALL NOT exceed the minimum parent class unless an authorized, recorded transformation raises it.
 

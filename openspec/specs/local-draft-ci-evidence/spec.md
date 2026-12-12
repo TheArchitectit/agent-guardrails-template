@@ -8,6 +8,7 @@ hosted runner.
 ## Requirements
 
 ### Requirement: Local acceptance identifies the tested Git revision and job
+<!-- id: LOCAL-DRAFT-CI-EVIDENCE-01 -->
 
 A local draft check SHALL record its base and head, workflow job, toolchain,
 command scope, and result. Steps that depend on GitHub's hosted runtime SHALL

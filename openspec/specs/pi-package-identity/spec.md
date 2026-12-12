@@ -7,6 +7,7 @@ Defines one package identity for the Pi extension manifest, installation example
 ## Requirements
 
 ### Requirement: Pi install instructions identify the published package
+<!-- id: PI-PACKAGE-IDENTITY-01 -->
 The Pi package manifest, README installation commands, and installer help SHALL use the verified identity `@architectit/pi-guardrails`; the internal extension install directory SHALL remain `pi-guardrails`.
 
 #### Scenario: user follows a clean-install command

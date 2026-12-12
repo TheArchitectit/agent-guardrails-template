@@ -7,6 +7,7 @@ Define safe concurrent behavior for the compiled regular expression cache used b
 ## Requirements
 
 ### Requirement: Concurrent cache operations are race-free
+<!-- id: VALIDATION-REGEX-CACHE-01 -->
 
 The validation regex cache SHALL permit concurrent compilation, lookup, matching, and clearing without unsynchronized access to mutable cache values or replacement of the shared map.
 
@@ -16,6 +17,7 @@ The validation regex cache SHALL permit concurrent compilation, lookup, matching
 - **THEN** all successful matches SHALL preserve the standard matching result and the race detector SHALL report no data race
 
 ### Requirement: Regex behavior remains compatible
+<!-- id: VALIDATION-REGEX-CACHE-02 -->
 
 The cache repair SHALL preserve existing compile-error wrapping, matching behavior, and caller-provided timeout handling.
 

@@ -1,10 +1,49 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T00:59:51Z",
+ "generated": "2026-12-12T02:07:24Z",
  "requirements": {
-  "agent-install-path-preservation": {},
-  "assembly-runtime-evidence": {},
-  "audit-proposal-text-integrity": {},
+  "agent-install-path-preservation": {
+   "AGENT-INSTALL-PATH-PRESERVATION-01": {
+    "spec": "openspec/specs/agent-install-path-preservation/spec.md",
+    "sources": []
+   },
+   "AGENT-INSTALL-PATH-PRESERVATION-02": {
+    "spec": "openspec/specs/agent-install-path-preservation/spec.md",
+    "sources": []
+   }
+  },
+  "assembly-runtime-evidence": {
+   "ASSEMBLY-RUNTIME-EVIDENCE-01": {
+    "spec": "openspec/specs/assembly-runtime-evidence/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/controlplane/evaluate.go",
+      "sha256": "e0c0621b3655cdb3b23ad8e8e9a5f0685805659ae2457525366d1a74088750ae",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "ASSEMBLY-RUNTIME-EVIDENCE-02": {
+    "spec": "openspec/specs/assembly-runtime-evidence/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/controlplane/evaluate.go",
+      "sha256": "e0c0621b3655cdb3b23ad8e8e9a5f0685805659ae2457525366d1a74088750ae",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "audit-proposal-text-integrity": {
+   "AUDIT-PROPOSAL-TEXT-INTEGRITY-01": {
+    "spec": "openspec/specs/audit-proposal-text-integrity/spec.md",
+    "sources": []
+   }
+  },
   "business-readiness-evidence": {
    "doc-business-readiness-01": {
     "spec": "openspec/specs/business-readiness-evidence/spec.md",
@@ -19,10 +58,126 @@
     "sources": []
    }
   },
-  "categories-and-actions": {},
-  "ci-environment-parity": {},
-  "classification-and-mediation": {},
-  "commit-attribution-records": {},
+  "categories-and-actions": {
+   "CATEGORIES-AND-ACTIONS-01": {
+    "spec": "openspec/specs/categories-and-actions/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_config.go",
+      "sha256": "a3171635112fae656f321c76943f90549b2459d2ce8547caf0bde8e96af621b7",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "CATEGORIES-AND-ACTIONS-02": {
+    "spec": "openspec/specs/categories-and-actions/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter.go",
+      "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "CATEGORIES-AND-ACTIONS-03": {
+    "spec": "openspec/specs/categories-and-actions/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter.go",
+      "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "ci-environment-parity": {
+   "CI-ENVIRONMENT-PARITY-01": {
+    "spec": "openspec/specs/ci-environment-parity/spec.md",
+    "sources": [
+     {
+      "path": "scripts/run_local_ci.sh",
+      "sha256": "fc39ce7aa95735cb2f6f682f63bec3f8dda1fa158abf0c02b61b51789a93d03c",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "CI-ENVIRONMENT-PARITY-02": {
+    "spec": "openspec/specs/ci-environment-parity/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/team-validation.yml",
+      "sha256": "555a6162ff1f112dc8bb2e0d7eeb3758f976655f994926d4f33f6b323e56d28c",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "CI-ENVIRONMENT-PARITY-03": {
+    "spec": "openspec/specs/ci-environment-parity/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/team-validation.yml",
+      "sha256": "555a6162ff1f112dc8bb2e0d7eeb3758f976655f994926d4f33f6b323e56d28c",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "classification-and-mediation": {
+   "CLASSIFICATION-AND-MEDIATION-01": {
+    "spec": "openspec/specs/classification-and-mediation/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection.go",
+      "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "CLASSIFICATION-AND-MEDIATION-02": {
+    "spec": "openspec/specs/classification-and-mediation/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection.go",
+      "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "CLASSIFICATION-AND-MEDIATION-03": {
+    "spec": "openspec/specs/classification-and-mediation/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_scan.go",
+      "sha256": "f17cfcef0dd6677a1c16c8270dbe46efe9e390b86ce12d19911c6d5777ee79cc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "commit-attribution-records": {
+   "COMMIT-ATTRIBUTION-RECORDS-01": {
+    "spec": "openspec/specs/commit-attribution-records/spec.md",
+    "sources": []
+   }
+  },
   "compliance-probe-report-evidence": {
    "tpl-47-compliance-live-probes": {
     "spec": "openspec/specs/compliance-probe-report-evidence/spec.md",
@@ -65,25 +220,375 @@
     ]
    }
   },
-  "conformance-and-evidence": {},
-  "devgate-pin-ownership": {},
-  "evidence-and-conformance": {},
-  "external-consumer-verification": {},
-  "gitlab-python-job-dependencies": {},
-  "gitleaks-runner-installation": {},
-  "go-advisory-automation": {},
-  "go-advisory-evidence": {},
-  "ide-client-initialization": {},
-  "ide-rest-endpoint": {},
-  "ide-selection-contract": {},
-  "ide03-jetbrains-runtime": {},
-  "indirect-injection-provenance-records": {},
-  "isolation-levels": {},
-  "javascript-dependency-advisory-review": {},
-  "jetbrains-plugin-compatibility": {},
-  "kubernetes-profile-evidence": {},
-  "legacy-ci-go-toolchain-selection": {},
+  "conformance-and-evidence": {
+   "CONFORMANCE-AND-EVIDENCE-01": {
+    "spec": "openspec/specs/conformance-and-evidence/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_conformance.go",
+      "sha256": "fb49bd9eec42c455eff6f12030ebd67aad01e7982e9f3652ff15699d34dacd4a",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "CONFORMANCE-AND-EVIDENCE-02": {
+    "spec": "openspec/specs/conformance-and-evidence/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox.go",
+      "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "devgate-pin-ownership": {
+   "DEVGATE-PIN-OWNERSHIP-01": {
+    "spec": "openspec/specs/devgate-pin-ownership/spec.md",
+    "sources": []
+   },
+   "DEVGATE-PIN-OWNERSHIP-02": {
+    "spec": "openspec/specs/devgate-pin-ownership/spec.md",
+    "sources": []
+   }
+  },
+  "evidence-and-conformance": {
+   "EVIDENCE-AND-CONFORMANCE-01": {
+    "spec": "openspec/specs/evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/mcp/evidence_wiring.go",
+      "sha256": "feea8652c8709583651d6b76fc6726f269b6c01ab24cb47262554c1a837f27c4",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "EVIDENCE-AND-CONFORMANCE-02": {
+    "spec": "openspec/specs/evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_conformance.go",
+      "sha256": "ab9ecfb827f2b5fd805e54baf6d902c81732865f0c2952271eedfd6a5effb75e",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "EVIDENCE-AND-CONFORMANCE-03": {
+    "spec": "openspec/specs/evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection.go",
+      "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "EVIDENCE-AND-CONFORMANCE-04": {
+    "spec": "openspec/specs/evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter.go",
+      "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "EVIDENCE-AND-CONFORMANCE-05": {
+    "spec": "openspec/specs/evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance.go",
+      "sha256": "337993885a2cd64345590ae7323c1b770076885214982724ccd29b2afcc383dc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "EVIDENCE-AND-CONFORMANCE-06": {
+    "spec": "openspec/specs/evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance.go",
+      "sha256": "337993885a2cd64345590ae7323c1b770076885214982724ccd29b2afcc383dc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "external-consumer-verification": {
+   "EXTERNAL-CONSUMER-VERIFICATION-01": {
+    "spec": "openspec/specs/external-consumer-verification/spec.md",
+    "sources": []
+   }
+  },
+  "gitlab-python-job-dependencies": {
+   "GITLAB-PYTHON-JOB-DEPENDENCIES-01": {
+    "spec": "openspec/specs/gitlab-python-job-dependencies/spec.md",
+    "sources": []
+   },
+   "GITLAB-PYTHON-JOB-DEPENDENCIES-02": {
+    "spec": "openspec/specs/gitlab-python-job-dependencies/spec.md",
+    "sources": []
+   }
+  },
+  "gitleaks-runner-installation": {
+   "GITLEAKS-RUNNER-INSTALLATION-01": {
+    "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
+    "sources": []
+   },
+   "GITLEAKS-RUNNER-INSTALLATION-02": {
+    "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
+    "sources": []
+   },
+   "GITLEAKS-RUNNER-INSTALLATION-03": {
+    "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
+    "sources": []
+   },
+   "GITLEAKS-RUNNER-INSTALLATION-04": {
+    "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
+    "sources": []
+   }
+  },
+  "go-advisory-automation": {
+   "GO-ADVISORY-AUTOMATION-01": {
+    "spec": "openspec/specs/go-advisory-automation/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/go-advisories.yml",
+      "sha256": "3f699e9638a1d6ffc4e7c5da7973fd9b453ae3ea2a2c2260a3a3e8988a2dfbb0",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "go-advisory-evidence": {
+   "GO-ADVISORY-EVIDENCE-01": {
+    "spec": "openspec/specs/go-advisory-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "ide-client-initialization": {
+   "IDE-CLIENT-INITIALIZATION-01": {
+    "spec": "openspec/specs/ide-client-initialization/spec.md",
+    "sources": []
+   }
+  },
+  "ide-rest-endpoint": {
+   "IDE-REST-ENDPOINT-01": {
+    "spec": "openspec/specs/ide-rest-endpoint/spec.md",
+    "sources": []
+   }
+  },
+  "ide-selection-contract": {
+   "IDE-SELECTION-CONTRACT-01": {
+    "spec": "openspec/specs/ide-selection-contract/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/web/handlers_ide.go",
+      "sha256": "b63fb35149f31efabba05fcf3ea7ede44329217d696432acfc230f2fcccf3ccb",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "ide03-jetbrains-runtime": {
+   "IDE03-JETBRAINS-RUNTIME-01": {
+    "spec": "openspec/specs/ide03-jetbrains-runtime/spec.md",
+    "sources": []
+   }
+  },
+  "indirect-injection-provenance-records": {
+   "INDIRECT-INJECTION-PROVENANCE-RECORDS-01": {
+    "spec": "openspec/specs/indirect-injection-provenance-records/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance.go",
+      "sha256": "a2c6cacf6230edcb6dd204e0247416f43adce54f3989d86c2e744308e7b84dff",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "INDIRECT-INJECTION-PROVENANCE-RECORDS-02": {
+    "spec": "openspec/specs/indirect-injection-provenance-records/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain.go",
+      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "INDIRECT-INJECTION-PROVENANCE-RECORDS-03": {
+    "spec": "openspec/specs/indirect-injection-provenance-records/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection.go",
+      "sha256": "33ef20966c065aad986a40f5f23360c0e36d51093bd5cd1b2bc94bdf20e9ff10",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "isolation-levels": {
+   "ISOLATION-LEVELS-01": {
+    "spec": "openspec/specs/isolation-levels/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability_matrix.go",
+      "sha256": "35a6dc3a3656eacc3ca7aff0a978e528b23c2192612163fca4095657510a1c12",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "ISOLATION-LEVELS-02": {
+    "spec": "openspec/specs/isolation-levels/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox.go",
+      "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "ISOLATION-LEVELS-03": {
+    "spec": "openspec/specs/isolation-levels/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox.go",
+      "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "javascript-dependency-advisory-review": {
+   "JAVASCRIPT-DEPENDENCY-ADVISORY-REVIEW-01": {
+    "spec": "openspec/specs/javascript-dependency-advisory-review/spec.md",
+    "sources": [
+     {
+      "path": "scripts/audit-javascript-dev-dependencies.mjs",
+      "sha256": "7c662cb7594cefcd7f4d4df6318bfd4620b0905d8b9ad9533e01ee9fb12e220c",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "JAVASCRIPT-DEPENDENCY-ADVISORY-REVIEW-02": {
+    "spec": "openspec/specs/javascript-dependency-advisory-review/spec.md",
+    "sources": [
+     {
+      "path": "scripts/audit-javascript-dev-dependencies.mjs",
+      "sha256": "7c662cb7594cefcd7f4d4df6318bfd4620b0905d8b9ad9533e01ee9fb12e220c",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  "jetbrains-plugin-compatibility": {
+   "JETBRAINS-PLUGIN-COMPATIBILITY-01": {
+    "spec": "openspec/specs/jetbrains-plugin-compatibility/spec.md",
+    "sources": []
+   }
+  },
+  "kubernetes-profile-evidence": {
+   "KUBERNETES-PROFILE-EVIDENCE-01": {
+    "spec": "openspec/specs/kubernetes-profile-evidence/spec.md",
+    "sources": [
+     {
+      "path": "scripts/render_k8s_profile.py",
+      "sha256": "02dede8e1c583a517c48eb4997c84be69f86e5e2a73bfb420bdee2a8e8934c63",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  "legacy-ci-go-toolchain-selection": {
+   "LEGACY-CI-GO-TOOLCHAIN-SELECTION-01": {
+    "spec": "openspec/specs/legacy-ci-go-toolchain-selection/spec.md",
+    "sources": []
+   },
+   "LEGACY-CI-GO-TOOLCHAIN-SELECTION-02": {
+    "spec": "openspec/specs/legacy-ci-go-toolchain-selection/spec.md",
+    "sources": []
+   }
+  },
   "local-docker-compose-pilot": {
+   "LOCAL-DOCKER-COMPOSE-PILOT-01": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-02": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-03": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-04": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-05": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-06": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-07": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-09": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-10": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
+   "LOCAL-DOCKER-COMPOSE-PILOT-12": {
+    "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
+    "sources": []
+   },
    "tpl-43-windows-cold-start": {
     "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
     "sources": []
@@ -93,10 +598,62 @@
     "sources": []
    }
   },
-  "local-draft-ci-evidence": {},
-  "mcp-docker-context": {},
-  "mcp-image-codex-client-acceptance": {},
-  "mcp-session-topology": {},
+  "local-draft-ci-evidence": {
+   "LOCAL-DRAFT-CI-EVIDENCE-01": {
+    "spec": "openspec/specs/local-draft-ci-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "mcp-docker-context": {
+   "MCP-DOCKER-CONTEXT-01": {
+    "spec": "openspec/specs/mcp-docker-context/spec.md",
+    "sources": []
+   }
+  },
+  "mcp-image-codex-client-acceptance": {
+   "MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-01": {
+    "spec": "openspec/specs/mcp-image-codex-client-acceptance/spec.md",
+    "sources": []
+   },
+   "MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-02": {
+    "spec": "openspec/specs/mcp-image-codex-client-acceptance/spec.md",
+    "sources": [
+     {
+      "path": "scripts/codex_mcp_runtime_smoke.sh",
+      "sha256": "d385a4a332a4bc8c1161794333cfc70a6c2f1137622e4676da45c40462362b6a",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   },
+   "MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-03": {
+    "spec": "openspec/specs/mcp-image-codex-client-acceptance/spec.md",
+    "sources": [
+     {
+      "path": "scripts/run_mcp_image_codex_harness.sh",
+      "sha256": "3cc912f203e6f0a391c614fa6a3f29aee5ad0097baa25e2e66e6bdf931907c70",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  "mcp-session-topology": {
+   "MCP-SESSION-TOPOLOGY-01": {
+    "spec": "openspec/specs/mcp-session-topology/spec.md",
+    "sources": [
+     {
+      "path": "scripts/render_k8s_profile.py",
+      "sha256": "02dede8e1c583a517c48eb4997c84be69f86e5e2a73bfb420bdee2a8e8934c63",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   }
+  },
   "multi-agent-runtime-enforcement": {
    "tpl-46-chain-enforcement": {
     "spec": "openspec/specs/multi-agent-runtime-enforcement/spec.md",
@@ -186,14 +743,66 @@
     ]
    }
   },
-  "multi-instance-revocation-evidence": {},
-  "numbered-design-status-evidence": {},
-  "openspec-archive-provenance": {},
-  "openspec-catalog-identity": {},
-  "openspec-strict-validation": {},
-  "operational-recovery-rehearsal": {},
-  "optional-mcp-surface-authorization": {},
-  "organization-scoped-document-access": {},
+  "multi-instance-revocation-evidence": {
+   "MULTI-INSTANCE-REVOCATION-EVIDENCE-01": {
+    "spec": "openspec/specs/multi-instance-revocation-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "numbered-design-status-evidence": {
+   "NUMBERED-DESIGN-STATUS-EVIDENCE-01": {
+    "spec": "openspec/specs/numbered-design-status-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "openspec-archive-provenance": {
+   "OPENSPEC-ARCHIVE-PROVENANCE-01": {
+    "spec": "openspec/specs/openspec-archive-provenance/spec.md",
+    "sources": []
+   }
+  },
+  "openspec-catalog-identity": {
+   "OPENSPEC-CATALOG-IDENTITY-01": {
+    "spec": "openspec/specs/openspec-catalog-identity/spec.md",
+    "sources": []
+   },
+   "OPENSPEC-CATALOG-IDENTITY-02": {
+    "spec": "openspec/specs/openspec-catalog-identity/spec.md",
+    "sources": []
+   }
+  },
+  "openspec-strict-validation": {
+   "OPENSPEC-STRICT-VALIDATION-01": {
+    "spec": "openspec/specs/openspec-strict-validation/spec.md",
+    "sources": []
+   }
+  },
+  "operational-recovery-rehearsal": {
+   "OPERATIONAL-RECOVERY-REHEARSAL-01": {
+    "spec": "openspec/specs/operational-recovery-rehearsal/spec.md",
+    "sources": []
+   }
+  },
+  "optional-mcp-surface-authorization": {
+   "OPTIONAL-MCP-SURFACE-AUTHORIZATION-01": {
+    "spec": "openspec/specs/optional-mcp-surface-authorization/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/auth/authz.go",
+      "sha256": "9a2fc7223e88bb4c67986f73aafe3717d7ded8461f775aaa75e083c544e87d97",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "organization-scoped-document-access": {
+   "ORGANIZATION-SCOPED-DOCUMENT-ACCESS-01": {
+    "spec": "openspec/specs/organization-scoped-document-access/spec.md",
+    "sources": []
+   }
+  },
   "pi-consumer-runtime-evidence": {
    "tpl-44-pi-mediation": {
     "spec": "openspec/specs/pi-consumer-runtime-evidence/spec.md",
@@ -234,11 +843,64 @@
     ]
    }
   },
-  "pi-mcp-sdk-development": {},
-  "pi-package-identity": {},
-  "platform-skill-file-destinations": {},
-  "platform-state-evidence": {},
-  "policy-and-conformance": {},
+  "pi-mcp-sdk-development": {
+   "PI-MCP-SDK-DEVELOPMENT-01": {
+    "spec": "openspec/specs/pi-mcp-sdk-development/spec.md",
+    "sources": []
+   },
+   "PI-MCP-SDK-DEVELOPMENT-02": {
+    "spec": "openspec/specs/pi-mcp-sdk-development/spec.md",
+    "sources": []
+   }
+  },
+  "pi-package-identity": {
+   "PI-PACKAGE-IDENTITY-01": {
+    "spec": "openspec/specs/pi-package-identity/spec.md",
+    "sources": []
+   }
+  },
+  "platform-skill-file-destinations": {
+   "PLATFORM-SKILL-FILE-DESTINATIONS-01": {
+    "spec": "openspec/specs/platform-skill-file-destinations/spec.md",
+    "sources": []
+   },
+   "PLATFORM-SKILL-FILE-DESTINATIONS-02": {
+    "spec": "openspec/specs/platform-skill-file-destinations/spec.md",
+    "sources": []
+   }
+  },
+  "platform-state-evidence": {
+   "PLATFORM-STATE-EVIDENCE-01": {
+    "spec": "openspec/specs/platform-state-evidence/spec.md",
+    "sources": []
+   }
+  },
+  "policy-and-conformance": {
+   "POLICY-AND-CONFORMANCE-01": {
+    "spec": "openspec/specs/policy-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_config.go",
+      "sha256": "484423365526180acfca49a7cfd22ab1ed081b0c388dded7f7a23738fea45abc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "POLICY-AND-CONFORMANCE-02": {
+    "spec": "openspec/specs/policy-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain.go",
+      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
   "policy-pack-runtime-activation": {
    "tpl-45-policy-pack-runtime": {
     "spec": "openspec/specs/policy-pack-runtime-activation/spec.md",
@@ -260,31 +922,444 @@
     ]
    }
   },
-  "postgres-connection-credential-encoding": {},
-  "production-deployment-procedure": {},
-  "prompt-injection-classification-and-mediation": {},
-  "prompt-injection-evidence-and-conformance": {},
-  "provenance-policy-and-conformance": {},
-  "provenance-records": {},
-  "python-test-suite-inventory": {},
-  "python-utc-timestamps": {},
-  "regression-guard-committed-diff": {},
-  "regression-guard-step-output": {},
-  "release-metadata-delivery": {},
-  "rollout-inventory-and-ownership": {},
-  "sandbox-conformance-and-evidence": {},
-  "sandbox-isolation-levels": {},
-  "semantic-filtering-categories-and-actions": {},
-  "semantic-filtering-evidence-and-conformance": {},
-  "team-cli-backend-distribution": {},
-  "team-cli-output-contract": {},
-  "test-fixture-permissions": {},
-  "validation-regex-cache": {},
-  "vscode-extension-linting": {}
+  "postgres-connection-credential-encoding": {
+   "POSTGRES-CONNECTION-CREDENTIAL-ENCODING-01": {
+    "spec": "openspec/specs/postgres-connection-credential-encoding/spec.md",
+    "sources": []
+   }
+  },
+  "production-deployment-procedure": {
+   "PRODUCTION-DEPLOYMENT-PROCEDURE-01": {
+    "spec": "openspec/specs/production-deployment-procedure/spec.md",
+    "sources": []
+   }
+  },
+  "prompt-injection-classification-and-mediation": {
+   "PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-01": {
+    "spec": "openspec/specs/prompt-injection-classification-and-mediation/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection.go",
+      "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-02": {
+    "spec": "openspec/specs/prompt-injection-classification-and-mediation/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection.go",
+      "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-03": {
+    "spec": "openspec/specs/prompt-injection-classification-and-mediation/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_scan.go",
+      "sha256": "f17cfcef0dd6677a1c16c8270dbe46efe9e390b86ce12d19911c6d5777ee79cc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "prompt-injection-evidence-and-conformance": {
+   "PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-01": {
+    "spec": "openspec/specs/prompt-injection-evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/mcp/evidence_wiring.go",
+      "sha256": "feea8652c8709583651d6b76fc6726f269b6c01ab24cb47262554c1a837f27c4",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-02": {
+    "spec": "openspec/specs/prompt-injection-evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_conformance.go",
+      "sha256": "ab9ecfb827f2b5fd805e54baf6d902c81732865f0c2952271eedfd6a5effb75e",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-03": {
+    "spec": "openspec/specs/prompt-injection-evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection.go",
+      "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-04": {
+    "spec": "openspec/specs/prompt-injection-evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/mcp/evidence_wiring.go",
+      "sha256": "feea8652c8709583651d6b76fc6726f269b6c01ab24cb47262554c1a837f27c4",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "provenance-policy-and-conformance": {
+   "PROVENANCE-POLICY-AND-CONFORMANCE-01": {
+    "spec": "openspec/specs/provenance-policy-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_config.go",
+      "sha256": "484423365526180acfca49a7cfd22ab1ed081b0c388dded7f7a23738fea45abc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROVENANCE-POLICY-AND-CONFORMANCE-02": {
+    "spec": "openspec/specs/provenance-policy-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain.go",
+      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "provenance-records": {
+   "PROVENANCE-RECORDS-01": {
+    "spec": "openspec/specs/provenance-records/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance.go",
+      "sha256": "a2c6cacf6230edcb6dd204e0247416f43adce54f3989d86c2e744308e7b84dff",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROVENANCE-RECORDS-02": {
+    "spec": "openspec/specs/provenance-records/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain.go",
+      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "PROVENANCE-RECORDS-03": {
+    "spec": "openspec/specs/provenance-records/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection.go",
+      "sha256": "33ef20966c065aad986a40f5f23360c0e36d51093bd5cd1b2bc94bdf20e9ff10",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "python-test-suite-inventory": {
+   "PYTHON-TEST-SUITE-INVENTORY-01": {
+    "spec": "openspec/specs/python-test-suite-inventory/spec.md",
+    "sources": []
+   }
+  },
+  "python-utc-timestamps": {
+   "PYTHON-UTC-TIMESTAMPS-01": {
+    "spec": "openspec/specs/python-utc-timestamps/spec.md",
+    "sources": []
+   },
+   "PYTHON-UTC-TIMESTAMPS-02": {
+    "spec": "openspec/specs/python-utc-timestamps/spec.md",
+    "sources": []
+   }
+  },
+  "regression-guard-committed-diff": {
+   "REGRESSION-GUARD-COMMITTED-DIFF-01": {
+    "spec": "openspec/specs/regression-guard-committed-diff/spec.md",
+    "sources": []
+   },
+   "REGRESSION-GUARD-COMMITTED-DIFF-02": {
+    "spec": "openspec/specs/regression-guard-committed-diff/spec.md",
+    "sources": []
+   }
+  },
+  "regression-guard-step-output": {
+   "REGRESSION-GUARD-STEP-OUTPUT-01": {
+    "spec": "openspec/specs/regression-guard-step-output/spec.md",
+    "sources": []
+   }
+  },
+  "release-metadata-delivery": {
+   "RELEASE-METADATA-DELIVERY-01": {
+    "spec": "openspec/specs/release-metadata-delivery/spec.md",
+    "sources": [
+     {
+      "path": ".github/workflows/release-coverage.yml",
+      "sha256": "415df3cf967587571cf77638ce558ae7ec962cab4aede14cc83ae77542c4c344",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "rollout-inventory-and-ownership": {
+   "ROLLOUT-INVENTORY-AND-OWNERSHIP-01": {
+    "spec": "openspec/specs/rollout-inventory-and-ownership/spec.md",
+    "sources": []
+   }
+  },
+  "sandbox-conformance-and-evidence": {
+   "SANDBOX-CONFORMANCE-AND-EVIDENCE-01": {
+    "spec": "openspec/specs/sandbox-conformance-and-evidence/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_conformance.go",
+      "sha256": "fb49bd9eec42c455eff6f12030ebd67aad01e7982e9f3652ff15699d34dacd4a",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SANDBOX-CONFORMANCE-AND-EVIDENCE-02": {
+    "spec": "openspec/specs/sandbox-conformance-and-evidence/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox.go",
+      "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SANDBOX-CONFORMANCE-AND-EVIDENCE-03": {
+    "spec": "openspec/specs/sandbox-conformance-and-evidence/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_conformance.go",
+      "sha256": "fb49bd9eec42c455eff6f12030ebd67aad01e7982e9f3652ff15699d34dacd4a",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "sandbox-isolation-levels": {
+   "SANDBOX-ISOLATION-LEVELS-01": {
+    "spec": "openspec/specs/sandbox-isolation-levels/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability_matrix.go",
+      "sha256": "35a6dc3a3656eacc3ca7aff0a978e528b23c2192612163fca4095657510a1c12",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SANDBOX-ISOLATION-LEVELS-02": {
+    "spec": "openspec/specs/sandbox-isolation-levels/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox.go",
+      "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SANDBOX-ISOLATION-LEVELS-03": {
+    "spec": "openspec/specs/sandbox-isolation-levels/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/sandbox.go",
+      "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "semantic-filtering-categories-and-actions": {
+   "SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-01": {
+    "spec": "openspec/specs/semantic-filtering-categories-and-actions/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_config.go",
+      "sha256": "a3171635112fae656f321c76943f90549b2459d2ce8547caf0bde8e96af621b7",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-02": {
+    "spec": "openspec/specs/semantic-filtering-categories-and-actions/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter.go",
+      "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-03": {
+    "spec": "openspec/specs/semantic-filtering-categories-and-actions/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter.go",
+      "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "semantic-filtering-evidence-and-conformance": {
+   "SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-01": {
+    "spec": "openspec/specs/semantic-filtering-evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter.go",
+      "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-02": {
+    "spec": "openspec/specs/semantic-filtering-evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance.go",
+      "sha256": "337993885a2cd64345590ae7323c1b770076885214982724ccd29b2afcc383dc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-03": {
+    "spec": "openspec/specs/semantic-filtering-evidence-and-conformance/spec.md",
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance.go",
+      "sha256": "337993885a2cd64345590ae7323c1b770076885214982724ccd29b2afcc383dc",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "team-cli-backend-distribution": {
+   "TEAM-CLI-BACKEND-DISTRIBUTION-01": {
+    "spec": "openspec/specs/team-cli-backend-distribution/spec.md",
+    "sources": [
+     {
+      "path": "cmd/team-cli/main_test.go",
+      "sha256": "a9d7772a4196a13a0951730fab72077fb8f5e2facb1bb4f75e3214d96142f8b6",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   },
+   "TEAM-CLI-BACKEND-DISTRIBUTION-02": {
+    "spec": "openspec/specs/team-cli-backend-distribution/spec.md",
+    "sources": [
+     {
+      "path": "cmd/team-cli/main_test.go",
+      "sha256": "a9d7772a4196a13a0951730fab72077fb8f5e2facb1bb4f75e3214d96142f8b6",
+      "lines": [
+       1
+      ]
+     }
+    ]
+   }
+  },
+  "team-cli-output-contract": {
+   "TEAM-CLI-OUTPUT-CONTRACT-01": {
+    "spec": "openspec/specs/team-cli-output-contract/spec.md",
+    "sources": [
+     {
+      "path": "tests/regression/test_team_cli_output_contract.sh",
+      "sha256": "fa973e0d4d983c608606ddfe8c9d35e36a2549dae7142dedcfddde6c15ac7b34",
+      "lines": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  "test-fixture-permissions": {
+   "TEST-FIXTURE-PERMISSIONS-01": {
+    "spec": "openspec/specs/test-fixture-permissions/spec.md",
+    "sources": []
+   },
+   "TEST-FIXTURE-PERMISSIONS-02": {
+    "spec": "openspec/specs/test-fixture-permissions/spec.md",
+    "sources": []
+   }
+  },
+  "validation-regex-cache": {
+   "VALIDATION-REGEX-CACHE-01": {
+    "spec": "openspec/specs/validation-regex-cache/spec.md",
+    "sources": []
+   },
+   "VALIDATION-REGEX-CACHE-02": {
+    "spec": "openspec/specs/validation-regex-cache/spec.md",
+    "sources": []
+   }
+  },
+  "vscode-extension-linting": {
+   "VSCODE-EXTENSION-LINTING-01": {
+    "spec": "openspec/specs/vscode-extension-linting/spec.md",
+    "sources": []
+   }
+  }
  },
  "summary": {
-  "total": 11,
-  "proven": 6,
-  "unproven": 5
+  "total": 136,
+  "proven": 70,
+  "unproven": 66
  }
 }

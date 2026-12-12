@@ -7,6 +7,7 @@ Defines explicit Go toolchain selection for legacy CI jobs that build repository
 ## Requirements
 
 ### Requirement: Legacy CI selects each module's declared Go toolchain
+<!-- id: LEGACY-CI-GO-TOOLCHAIN-SELECTION-01 -->
 
 Legacy CI Go jobs SHALL select an explicit toolchain compatible with the `go` directive of the module they build.
 
@@ -26,6 +27,7 @@ Legacy CI Go jobs SHALL select an explicit toolchain compatible with the `go` di
 - **THEN** its setup selects a toolchain compatible with that module's own `go.mod` directive
 
 ### Requirement: Legacy toolchain setup does not depend on implicit downloads
+<!-- id: LEGACY-CI-GO-TOOLCHAIN-SELECTION-02 -->
 
 Legacy CI jobs SHALL make toolchain selection explicit before build or test execution.
 

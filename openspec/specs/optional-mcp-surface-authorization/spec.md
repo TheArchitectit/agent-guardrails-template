@@ -1,6 +1,6 @@
 # optional-mcp-surface-authorization Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ The optional Vision dispatch runs ahead of the common MCP authorization and deci
 ## Requirements
 
 ### Requirement: Enabled optional tools use the registered authorization and audit boundary
+<!-- id: OPTIONAL-MCP-SURFACE-AUTHORIZATION-01 -->
 Every enabled optional operation SHALL pass the same trusted caller, scope, role and resource authorization and redacted decision-audit contract as other operations before reading scoped data, calling a provider, or causing a mutation. The supported profile SHALL keep optional operations disabled by default.
 
 #### Scenario: Authorized optional operation

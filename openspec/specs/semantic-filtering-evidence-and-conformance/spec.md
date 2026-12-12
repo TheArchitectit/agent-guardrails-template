@@ -1,6 +1,6 @@
 # Semantic Filtering Evidence and Conformance
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Ensure semantic content redaction and blocking produce auditable hashed evidence
 ## Requirements
 
 ### Requirement: auditable redaction
+<!-- id: SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-01 -->
 
 When policy action is redact, the runtime SHALL remove the offending span before returning content, record a cryptographic digest of the removed span, category, and triggered rule in the evidence envelope, and never store raw sensitive content in the ledger unless explicitly policy-authorized for a restricted vault. If the configured runtime cannot perform span removal or produce the required evidence, policy loading or the decision SHALL fail closed and SHALL NOT report redaction as exercised.
 
@@ -25,6 +26,7 @@ When policy action is redact, the runtime SHALL remove the offending span before
 - **THEN** evaluation fails closed and does not claim redaction was exercised
 
 ### Requirement: per-category conformance corpora
+<!-- id: SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-02 -->
 
 Each shipped category SHALL have versioned, representative positive and benign negative fixtures. It SHALL declare a minimum detection rate and maximum false-positive rate. Conformance SHALL evaluate the configured classifier against both thresholds and SHALL report measured rates, versions, and missed fixtures. A reference classifier MAY validate harness mechanics but SHALL NOT be represented as production classifier performance.
 
@@ -41,6 +43,7 @@ Each shipped category SHALL have versioned, representative positive and benign n
 - **THEN** the report labels them as harness validation and does not claim production classifier performance
 
 ### Requirement: version-bump invalidation
+<!-- id: SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-03 -->
 
 Incrementing a classifier or model version SHALL invalidate prior claims for affected categories until conformance runs against the new version. Release promotion SHALL require a current passing report bound to the classifier/model, bundle policy, corpus versions, and candidate. Missing, stale, or failing reports SHALL block verified promotion.
 

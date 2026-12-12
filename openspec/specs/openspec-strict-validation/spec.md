@@ -7,6 +7,7 @@ Strict validation reports specification structure across the complete repository
 ## Requirements
 
 ### Requirement: Strict validation covers every specification
+<!-- id: OPENSPEC-STRICT-VALIDATION-01 -->
 The repository strict-validation procedure SHALL include every current OpenSpec specification and report scenario-format failures without treating validation as implementation evidence.
 
 #### Scenario: Strict validation covers all specs

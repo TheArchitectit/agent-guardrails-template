@@ -1,6 +1,6 @@
 # mcp-image-codex-client-acceptance Specification
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ The Docker CLI context transport fixture verifies which files the client sends. 
 ## Requirements
 
 ### Requirement: Production MCP image is built and inspected as an image
+<!-- id: MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-01 -->
 
 Qualification SHALL build the production `mcp-server/deploy/Dockerfile` from a pinned source commit with a unique disposable tag and record the resulting image digest, source revision, and engine/tool versions. Context-transport success alone SHALL NOT satisfy this requirement.
 
@@ -23,6 +24,7 @@ Qualification SHALL build the production `mcp-server/deploy/Dockerfile` from a p
 - **THEN** the result is reported as failed or unavailable with the concrete prerequisite, never as an image-build pass
 
 ### Requirement: Actual Codex client validates MCP protocol behavior against the built image
+<!-- id: MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-02 -->
 
 The built MCP image SHALL be exercised by an actual Codex MCP client over the supported transport. Acceptance SHALL verify successful MCP initialization, tool enumeration, and one benign tool invocation, and SHALL retain a redacted receipt tied to the exact image digest and client version.
 
@@ -42,6 +44,7 @@ The built MCP image SHALL be exercised by an actual Codex MCP client over the su
 - **THEN** it includes source commit, image digest, Codex version, protocol version, tool name, result summary, environment, and exit status without credentials or secret-bearing transcript content
 
 ### Requirement: Candidate builds run deterministic MCP acceptance without model usage
+<!-- id: MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-03 -->
 
 The build workflow SHALL associate deterministic real-image MCP protocol acceptance with the exact candidate source and image digest. It SHALL report whether acceptance passed, failed, was skipped, or could not run, and SHALL NOT substitute a source-only or context-transport result. Unattended builds SHALL NOT invoke a model-backed Codex session. Actual Codex acceptance SHALL be available on demand and reported separately.
 

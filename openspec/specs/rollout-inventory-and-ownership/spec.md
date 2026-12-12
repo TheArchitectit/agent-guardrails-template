@@ -9,6 +9,7 @@ Defines reviewable evidence for the approved rollout inventory and ownership rec
 ## Requirements
 
 ### Requirement: A rollout
+<!-- id: ROLLOUT-INVENTORY-AND-OWNERSHIP-01 -->
 A rollout SHALL have an approved inventory of consumers, topology, supported profile, data/network boundaries, applicable controls, and accountable service, control, and operations owners before it is described as ready.
 
 #### Scenario: a consumer, profile, boundary, applicable control, or accountable owner is missing from the approved inventory

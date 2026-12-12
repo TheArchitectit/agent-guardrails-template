@@ -1,6 +1,6 @@
 # javascript-dependency-advisory-review Specification
 
-Status: CLOSED (EXERCISED 2)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines dated advisory review evidence for JavaScript extension dependency trees
 ## Requirements
 
 ### Requirement: Dependency advisory results are dated and scoped
+<!-- id: JAVASCRIPT-DEPENDENCY-ADVISORY-REVIEW-01 -->
 
 Maintainers SHALL record JavaScript advisory results with scan date, lockfile identity, and runtime versus development dependency scope.
 
@@ -18,6 +19,7 @@ Maintainers SHALL record JavaScript advisory results with scan date, lockfile id
 - **THEN** the record identifies the scanned lockfile and date and reports runtime and development results separately without asserting reachability from counts alone
 
 ### Requirement: Advisory results receive an explicit disposition
+<!-- id: JAVASCRIPT-DEPENDENCY-ADVISORY-REVIEW-02 -->
 
 Maintainers SHALL record a disposition for each dated advisory review before using it as release evidence.
 

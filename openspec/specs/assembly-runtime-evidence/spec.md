@@ -1,6 +1,6 @@
 # Assembly Runtime Evidence
 
-Status: CLOSED (EXERCISED 2)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Bind selected assembly inputs to the runtime checks that exercise them.
 ## Requirements
 
 ### Requirement: exact assembly-to-runtime binding
+<!-- id: ASSEMBLY-RUNTIME-EVIDENCE-01 -->
 
 Every runtime conformance claim for an assembled MCP deployment SHALL identify the immutable assembly selection, selected MCP build digest, active policy digest, and runtime profile. Runtime evidence SHALL report the build and policy identities observed by the checks. A passing binding SHALL require exact equality between selected and observed identities; missing or mismatching values SHALL result in incomplete or failed evidence and SHALL NOT be reported as a pass.
 
@@ -25,6 +26,7 @@ Every runtime conformance claim for an assembled MCP deployment SHALL identify t
 - **THEN** the binding is rejected as incomplete or failed and no passing conformance claim is emitted
 
 ### Requirement: bounded binding fixtures
+<!-- id: ASSEMBLY-RUNTIME-EVIDENCE-02 -->
 
 Assembly-to-runtime binding SHALL be verified with an authorized matching fixture and a controlled mismatch fixture. Evidence SHALL identify the fixture scope and SHALL NOT imply acceptance by an external consumer or a deployed transport path.
 

@@ -7,6 +7,7 @@ Defines how discovered Python test suites are represented in the repository inve
 ## Requirements
 
 ### Requirement: Every discovered suite has an executable inventory row
+<!-- id: PYTHON-TEST-SUITE-INVENTORY-01 -->
 Every directory discovered as a Python test suite SHALL have one inventory row declaring its path, test command, setup when needed, applicability, and positive minimum collection floor. The floor SHALL be no greater than the suite's current collected test count.
 
 #### Scenario: Root tests suite is covered by the inventory
