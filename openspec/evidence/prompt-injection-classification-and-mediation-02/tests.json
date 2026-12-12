@@ -1,0 +1,1 @@
+{"tests":{"mcp-server/internal/guardrails/injection_l1_failclosed_test.go":"passed","mcp-server/internal/guardrails/injection_l3_wiring_test.go":"passed","mcp-server/internal/guardrails/injection_startup_test.go":"passed"}}

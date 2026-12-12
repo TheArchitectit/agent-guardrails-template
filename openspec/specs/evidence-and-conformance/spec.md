@@ -73,3 +73,14 @@ A classifier version change SHALL invalidate prior conformance claims until the 
 - **GIVEN** a deployment whose classifier updated without a corpus re-run
 - **WHEN** conformance status is queried
 - **THEN** the category SHALL report stale.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `EVIDENCE-AND-CONFORMANCE-01` (per-decision evidence) | **EXERCISED** | `mcp-server/internal/mcp/evidence_wiring.go`, `mcp-server/internal/evidence/evidence.go` | `mcp-server/internal/mcp/run04_binding_test.go`, `mcp-server/internal/mcp/evidence_test.go` |
+| `EVIDENCE-AND-CONFORMANCE-02` (adversarial conformance corpus) | **EXERCISED** | `mcp-server/internal/guardrails/injection_conformance.go` | `mcp-server/internal/guardrails/injection_conformance_test.go`, `mcp-server/internal/guardrails/injection_spec01_defaults_test.go` |
+| `EVIDENCE-AND-CONFORMANCE-03` (benign-corpus false-positive budget) | **EXERCISED** | `mcp-server/internal/guardrails/injection_detection.go` | `mcp-server/internal/guardrails/injection_conformance_test.go`, `mcp-server/internal/guardrails/injection_l2_bounded_score_test.go` |
+| `EVIDENCE-AND-CONFORMANCE-04` (auditable redaction) | **EXERCISED** | `mcp-server/internal/guardrails/content_filter.go` | `mcp-server/internal/guardrails/content_filter_redact_test.go` |
+| `EVIDENCE-AND-CONFORMANCE-05` (per-category conformance corpora) | **EXERCISED** | `mcp-server/internal/guardrails/content_filter_conformance.go` | `mcp-server/internal/guardrails/content_filter_conformance_test.go` |
+| `EVIDENCE-AND-CONFORMANCE-06` (version-bump invalidation) | **EXERCISED** | `mcp-server/internal/guardrails/content_filter_conformance.go` | `mcp-server/internal/guardrails/content_filter_conformance_test.go` |

@@ -56,7 +56,7 @@ Incrementing a classifier or model version SHALL invalidate prior claims for aff
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `auditable redaction` | **EXERCISED** | `mcp-server/internal/guardrails/content_filter.go`, `mcp-server/internal/guardrails/content_filter_policy.go` (`ActionRedact`, `ActionBlock`), `mcp-server/internal/mcp/tools_guardrails.go` | `mcp-server/internal/mcp/secret_leak_redaction_test.go`, `mcp-server/internal/mcp/argument_privacy_test.go`, `mcp-server/internal/guardrails/content_filter_test.go` |
-| `per-category conformance corpora` | **EXERCISED** | `mcp-server/internal/guardrails/content_filter_conformance.go` (`RunSemanticConformance`, `DefaultSemanticConformanceCorpus`, `ReferenceSemanticClassifier`), `mcp-server/internal/guardrails/content_filter_policy.go` | `mcp-server/internal/guardrails/content_filter_conformance_test.go`, `mcp-server/internal/guardrails/content_filter_taxonomy_test.go` |
-| `version-bump invalidation` | **EXERCISED** | `mcp-server/internal/guardrails/content_filter_conformance.go` (`SemanticDriftMonitor.VerifyClaim`, `SemanticDriftMonitor.CheckDrift`), `mcp-server/internal/guardrails/policy_pack.go` | `mcp-server/internal/guardrails/content_filter_conformance_test.go`, `mcp-server/internal/guardrails/policy_pack_test.go` |
+| --- | --- | --- | --- |
+| `SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-01` (auditable redaction) | **EXERCISED** | `mcp-server/internal/guardrails/content_filter.go`, `mcp-server/internal/guardrails/content_filter_policy.go` | `mcp-server/internal/mcp/secret_leak_redaction_test.go`, `mcp-server/internal/guardrails/content_filter_redact_test.go` |
+| `SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-02` (per-category conformance corpora) | **EXERCISED** | `mcp-server/internal/guardrails/content_filter_conformance.go` | `mcp-server/internal/guardrails/content_filter_conformance_test.go`, `mcp-server/internal/guardrails/content_filter_taxonomy_test.go` |
+| `SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-03` (version-bump invalidation) | **EXERCISED** | `mcp-server/internal/guardrails/content_filter_conformance.go`, `mcp-server/internal/guardrails/policy_pack.go` | `mcp-server/internal/guardrails/content_filter_conformance_test.go`, `mcp-server/internal/guardrails/policy_pack_test.go` |
