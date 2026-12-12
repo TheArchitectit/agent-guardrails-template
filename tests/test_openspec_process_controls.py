@@ -23,7 +23,11 @@ INDEX = REPO / "openspec" / "INDEX.md"
 ARCHIVE = REPO / "openspec" / "changes" / "archive"
 CI = REPO / ".github" / "workflows" / "team-validation.yml"
 
-SPEC_ROW = re.compile(r"^\|\s*\[`([^`]+)`\]\(([^)]+)\)\s*\|", re.M)
+# The catalog is rendered by the vendored fleet generator (scripts/spec_index.py,
+# the same generator the aiggp-openspec-gates suite checks with --check). Its
+# row's FIRST column is the capability link; per-requirement anchor links follow
+# in the second column, so the row link is what identifies the spec path.
+SPEC_ROW = re.compile(r"^\|\s*\[[^\]]+\]\((specs/[^)#]+/spec\.md)\)", re.M)
 
 
 def published() -> set[str]:
@@ -34,11 +38,9 @@ def published() -> set[str]:
 def test_catalog_enumerates_every_spec_once_by_full_path():
     """OPENSPEC-CATALOG-IDENTITY-01 -- the inventory is complete and unique."""
     index = INDEX.read_text(encoding="utf-8")
-    section = index.split("## Canonical specifications", 1)[1]
+    section = index.split("## Capability catalog", 1)[1]
     section = section.split("\n## ", 1)[0]
-    listed = ["specs/" + m.group(1)
-              for m in SPEC_ROW.finditer(section)
-              if m.group(1).endswith("/spec.md")]
+    listed = [m.group(1) for m in SPEC_ROW.finditer(section)]
     assert listed, "the catalog lists no specification"
     assert len(listed) == len(set(listed)), (
         "the catalog lists a specification path twice: "
@@ -47,7 +49,8 @@ def test_catalog_enumerates_every_spec_once_by_full_path():
         "the catalog and the published tree disagree: "
         f"missing={sorted(published() - set(listed))[:3]} "
         f"stale={sorted(set(listed) - published())[:3]}")
-    count = re.search(r"\*\*(\d+) specs\*\*", section)
+    # The count line sits in the page header, above the catalog section.
+    count = re.search(r"\*\*(\d+) specs\*\*", index)
     assert count and int(count.group(1)) == len(listed), (
         "the packet count line disagrees with the enumerated rows")
 
