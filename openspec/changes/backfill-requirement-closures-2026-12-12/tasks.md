@@ -40,18 +40,18 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
 - [x] 4.2 `ide-selection-contract`, `optional-mcp-surface-authorization`,
   `postgres-connection-credential-encoding`, `mcp-docker-context`.
 
-## 5. CI, workflow and script surfaces (31 requirements)
+## 5. CI, workflow and script surfaces (33 requirements) — 26 bound, 1 WIRED, 6 unbound
 
-- [ ] 5.1 Constructor / scanner / attribution: `agent-install-path-preservation`,
+- [x] 5.1 Constructor / scanner / attribution: `agent-install-path-preservation`,
   `gitleaks-runner-installation`, `commit-attribution-records`.
-- [ ] 5.2 CI parity / toolchain / advisory: `ci-environment-parity`,
+- [x] 5.2 CI parity / toolchain / advisory: `ci-environment-parity`,
   `legacy-ci-go-toolchain-selection`, `go-advisory-automation`,
   `gitlab-python-job-dependencies`, `local-draft-ci-evidence`.
-- [ ] 5.3 Guards and release: `regression-guard-committed-diff`,
+- [x] 5.3 Guards and release: `regression-guard-committed-diff`,
   `regression-guard-step-output`, `release-metadata-delivery`,
   `test-fixture-permissions`, `validation-regex-cache`,
   `python-test-suite-inventory`, `python-utc-timestamps`.
-- [ ] 5.4 Team CLI: `team-cli-backend-distribution`, `team-cli-output-contract`.
+- [x] 5.4 Team CLI: `team-cli-backend-distribution`, `team-cli-output-contract`.
 - [ ] 5.5 Pin ownership: `devgate-pin-ownership` (record-deliverable),
   `audit-proposal-text-integrity` (doc/citation control).
 

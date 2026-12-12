@@ -26,3 +26,9 @@ The MCP Go module SHALL be scanned on pull requests and main pushes with govulnc
 - **GIVEN** the scanner, database, toolchain, output parser, or package analysis fails or analyzes no packages
 - **WHEN** the workflow evaluates the scan result
 - **THEN** the job fails rather than claiming a clean advisory scan
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `GO-ADVISORY-AUTOMATION-01` (Go source-reachable findings are checked in CI) | **EXERCISED** | `.github/workflows/go-advisories.yml` | `mcp-server/tests/test_govulncheck_gate.py` |

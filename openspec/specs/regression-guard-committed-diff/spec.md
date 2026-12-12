@@ -58,3 +58,10 @@ Local staged and unstaged modes SHALL inspect their corresponding patch content.
 - **GIVEN** the staged patch adds a matching sentinel and the unstaged patch adds only its forbidden-context marker
 - **WHEN** a developer invokes `--all`
 - **THEN** the staged match is still reported because each patch is evaluated independently
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `REGRESSION-GUARD-COMMITTED-DIFF-01` (CI evaluates the committed change range) | **EXERCISED** | `scripts/regression_check.py` | `tests/test_regression_check.py` |
+| `REGRESSION-GUARD-COMMITTED-DIFF-02` (Local mode evaluates each selected patch) | **EXERCISED** | `scripts/regression_check.py` | `tests/test_regression_check.py` |

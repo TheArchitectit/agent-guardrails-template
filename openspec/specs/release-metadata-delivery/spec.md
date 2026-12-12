@@ -34,3 +34,9 @@ A release candidate SHALL have a `VERSION` value and changelog entry matching it
 ## Closure evidence
 
 The v3.8.15 rehearsal exercised matching annotated tag and changelog coverage, including negative stale-tag, missing-tag, lightweight-tag, and missing-notes cases. The published release and successful release checks are recorded in the [TPL-35 archive](../../changes/archive/2026-12-02-release-tpl35-publish-approved-main/evidence.md).
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `RELEASE-METADATA-DELIVERY-01` (Release metadata identifies the tagged candidate) | **EXERCISED** | `.github/workflows/release-coverage.yml` | `tests/test_release_coverage_workflow.py` |
