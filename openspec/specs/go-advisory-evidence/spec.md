@@ -1,6 +1,6 @@
 # go-advisory-evidence Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ The Go advisory evidence record captures the toolchain, source-reachability comp
 ## Requirements
 
 ### Requirement: QA-05 evidence identifies its toolchain and scan scope
+<!-- id: GO-ADVISORY-EVIDENCE-01 -->
 The QA-05 evidence record SHALL identify the exact reviewed Go toolchain and aligned build inputs, compare dated before-and-after source-reachability results, state residual module-only findings, and delimit the verified build scope.
 
 #### Scenario: Evidence record preserves the tested remediation boundary

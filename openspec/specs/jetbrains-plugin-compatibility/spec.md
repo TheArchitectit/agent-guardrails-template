@@ -1,6 +1,6 @@
 # jetbrains-plugin-compatibility Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ JetBrains plugin compatibility claims must be supported by the packaged artifact
 ## Requirements
 
 ### Requirement: JetBrains plugin compatibility claims are supported by its artifact
+<!-- id: JETBRAINS-PLUGIN-COMPATIBILITY-01 -->
 
 The JetBrains plugin SHALL declare only supported IDE builds. Its compiled artifact and bundled code SHALL be compatible with the runtimes and APIs of the declared builds. The verified artifact SHALL preserve the canonical IDE-03 selection request.
 

@@ -1,6 +1,6 @@
 # go-advisory-automation Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines recurring Go advisory scan behavior and how the workflow distinguishes r
 ## Requirements
 
 ### Requirement: Go source-reachable findings are checked in CI
+<!-- id: GO-ADVISORY-AUTOMATION-01 -->
 The MCP Go module SHALL be scanned on pull requests and main pushes with govulncheck using the toolchain declared by `mcp-server/go.mod` and a pinned scanner version; source-call-path findings and incomplete or failed scans SHALL fail the job.
 
 #### Scenario: source-reachable advisory appears

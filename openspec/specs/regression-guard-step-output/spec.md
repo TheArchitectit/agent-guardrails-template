@@ -8,6 +8,7 @@ step.
 ## Requirements
 
 ### Requirement: PR commit analysis emits valid consumed outputs
+<!-- id: REGRESSION-GUARD-STEP-OUTPUT-01 -->
 
 The PR commit-analysis step SHALL emit the numeric `bug_fix_count` consumed by
 downstream workflow steps, and SHALL NOT write a multiline commit-subject

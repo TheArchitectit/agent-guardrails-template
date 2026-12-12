@@ -8,6 +8,7 @@ production checks for restrictive credential and secret-file modes.
 ## Requirements
 
 ### Requirement: permission test fixtures have deterministic modes
+<!-- id: TEST-FIXTURE-PERMISSIONS-01 -->
 
 Permission-sensitive test fixtures SHALL establish the intended file mode
 independently of the test process umask.
@@ -25,6 +26,7 @@ independently of the test process umask.
 - **THEN** it evaluates the same mode and produces the same pass or fail result
 
 ### Requirement: production secret mode checks remain restrictive
+<!-- id: TEST-FIXTURE-PERMISSIONS-02 -->
 
 Tests SHALL continue to verify that production credential and secret-file
 creation uses the documented owner-only mode and rejects group/world-readable

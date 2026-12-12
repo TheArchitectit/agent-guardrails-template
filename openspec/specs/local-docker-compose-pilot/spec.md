@@ -10,6 +10,7 @@ Defines the root Compose build contract and a safe, isolated Windows laptop work
 ## Requirements
 
 ### Requirement: Root Compose resolves the MCP build from the module directory
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-01 -->
 The root Compose file SHALL resolve the MCP image build context from `mcp-server` relative to the repository root and resolve its Dockerfile relative to that context.
 
 #### Scenario: Compose configuration is evaluated from the repository root
@@ -18,6 +19,7 @@ The root Compose file SHALL resolve the MCP image build context from `mcp-server
 - **THEN** the MCP build context is `./mcp-server` and the Dockerfile path is `deploy/Dockerfile` within that context
 
 ### Requirement: Laptop pilot requires a ready local Docker environment
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-02 -->
 The Windows laptop pilot instructions SHALL require Docker Desktop with the WSL 2 Linux container backend and a responsive Docker Engine before stack startup.
 
 #### Scenario: Preflight runs before startup
@@ -26,6 +28,7 @@ The Windows laptop pilot instructions SHALL require Docker Desktop with the WSL 
 - **THEN** both client and server availability and a Compose v2 version are confirmed before any service is started
 
 ### Requirement: Pilot credentials stay synthetic and outside the build context
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-03 -->
 The pilot SHALL generate disposable credentials without printing them, store them in a user-local env file outside the repository build context, and refuse to overwrite an existing env file.
 
 #### Scenario: New private env file is created
@@ -39,6 +42,7 @@ The pilot SHALL generate disposable credentials without printing them, store the
 - **THEN** it stops without changing that file or printing credentials
 
 ### Requirement: Local pilot network publications remain loopback-only
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-04 -->
 The laptop pilot SHALL set the local deployment profile and isolated local bridge attestation and publish MCP and Web ports only on host loopback.
 
 #### Scenario: Pilot stack starts with local-only host bindings
@@ -47,6 +51,7 @@ The laptop pilot SHALL set the local deployment profile and isolated local bridg
 - **THEN** its deployment profile is `local`, its local bridge attestation is explicit, and both host port publications bind to `127.0.0.1`
 
 ### Requirement: Application startup waits for healthy dependencies
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-05 -->
 The laptop pilot SHALL start the MCP service only after PostgreSQL and Redis report healthy status and SHALL provide an application readiness check.
 
 #### Scenario: Dependencies become ready before the application
@@ -75,6 +80,7 @@ The laptop pilot SHALL start the MCP service only after PostgreSQL and Redis rep
 - **THEN** it evaluates those dependency checks independently of the published readiness state, transitions to `READY`, and continues to require HTTP 200 for the readiness endpoint
 
 ### Requirement: Pilot teardown preserves named data volumes
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-06 -->
 The default laptop pilot teardown SHALL stop and remove its containers and network without deleting named Postgres or Redis volumes.
 
 #### Scenario: Default teardown retains disposable data
@@ -83,6 +89,7 @@ The default laptop pilot teardown SHALL stop and remove its containers and netwo
 - **THEN** containers and network stop while both volumes remain available for a later restart
 
 ### Requirement: Standalone Windows launcher uses a pinned source archive
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-07 -->
 The Windows pilot SHALL be runnable from a single PowerShell script without requiring Git or an existing repository checkout. It SHALL download the exact approved source revision, verify the expected archive SHA-256 before extraction, and install only the Compose project inputs under a user-local versioned directory.
 
 #### Scenario: Standalone source bootstrap
@@ -120,6 +127,7 @@ The launcher SHALL create its synthetic env file with create-new semantics, vali
 - **THEN** the acceptance run stops before modifying any existing pilot state and remains unverified
 
 ### Requirement: Windows launcher preserves credentials across source updates
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-09 -->
 When source is repinned, the launcher SHALL validate the immediately prior revision's env file and create the new revision's env file with the same credentials using create-new semantics. It SHALL leave the prior env file unchanged.
 
 #### Scenario: Source revision update preserves credentials for existing volumes
@@ -128,6 +136,7 @@ When source is repinned, the launcher SHALL validate the immediately prior revis
 - **THEN** it validates the prior file, creates the new revision's env file without overwriting either file, preserves all credential values, and uses the new source revision for the image build
 
 ### Requirement: Windows launcher does not replace credentials for existing data
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-10 -->
 If project volumes exist without a valid current or immediately prior launcher env file, the launcher SHALL stop without generating new credentials or changing the volumes.
 
 #### Scenario: Existing volumes without validated credentials fail closed
@@ -155,6 +164,7 @@ The launcher SHALL use an explicit `desktop-linux` context whose endpoint is Doc
 - **THEN** it stops before running any Compose operation and the acceptance remains unverified
 
 ### Requirement: Launcher checks effective local policy before startup
+<!-- id: LOCAL-DOCKER-COMPOSE-PILOT-12 -->
 Before container startup the launcher SHALL render and inspect Compose configuration without revealing credentials, then verify source revision, local profile and attestation, credential wiring, and IPv4 loopback-only port publications. After startup it SHALL check the active port bindings and application readiness.
 
 #### Scenario: Rendered configuration matches pilot policy

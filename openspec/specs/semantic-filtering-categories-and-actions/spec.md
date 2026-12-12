@@ -1,6 +1,6 @@
 # Semantic Filtering Categories and Actions
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Enforce policy-declared semantic content categories and mediation actions (`allo
 ## Requirements
 
 ### Requirement: bundle-declared categories
+<!-- id: SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-01 -->
 
 Active content categories, their actions (allow, redact, block, escalate), and their failure-mode declarations SHALL come from the signed policy bundle. A bundle selecting redact SHALL be accepted only when the configured runtime supports span removal and the required redaction evidence; otherwise the policy load or decision SHALL fail closed.
 
@@ -25,6 +26,7 @@ Active content categories, their actions (allow, redact, block, escalate), and t
 - **THEN** the selection fails closed and is not reported as an exercised redaction action
 
 ### Requirement: named classifier per decision
+<!-- id: SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-02 -->
 
 Every semantic filtering decision SHALL record the classifier identity, version, and configuration digest in the evidence envelope.
 
@@ -35,6 +37,7 @@ Every semantic filtering decision SHALL record the classifier identity, version,
 - **THEN** the exact classifier, version, category, and action taken are present and verifiable.
 
 ### Requirement: conservative boundary defaults
+<!-- id: SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-03 -->
 
 When a classifier fails or returns an indeterminate result at an external-egress or commit boundary, the runtime SHALL apply the category's declared failure action, defaulting to block or escalate for high-consequence categories.
 

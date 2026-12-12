@@ -7,6 +7,7 @@ Specify safe construction of PostgreSQL connection URLs when credentials contain
 ## Requirements
 
 ### Requirement: PostgreSQL URL credentials are encoded as URI userinfo
+<!-- id: POSTGRES-CONNECTION-CREDENTIAL-ENCODING-01 -->
 The configuration layer SHALL encode the PostgreSQL username and password as URL userinfo before constructing the connection URL, while preserving the established host, database path, SSL mode, and timeout parameters.
 
 #### Scenario: Ordinary credentials keep the established URL

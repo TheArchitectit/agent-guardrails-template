@@ -8,6 +8,7 @@ while preserving the section references that support each finding.
 ## Requirements
 
 ### Requirement: Audit proposal section citations pass the existing charset policy
+<!-- id: AUDIT-PROPOSAL-TEXT-INTEGRITY-01 -->
 
 Audit proposal Markdown SHALL use section citations accepted by the
 repository's pinned charset gate and preserve the referenced section

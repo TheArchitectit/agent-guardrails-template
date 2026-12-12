@@ -9,6 +9,7 @@ The generic document store supports ID, slug, category and full-text paths. Thos
 ## Requirements
 
 ### Requirement: Shared document access follows trusted organization and source authority
+<!-- id: ORGANIZATION-SCOPED-DOCUMENT-ACCESS-01 -->
 Shared document surfaces SHALL enforce trusted organization isolation and current source permissions across every supported lookup, listing, search, write and cache path. A profile that delegates retrieval SHALL identify its external enforcement owner.
 
 #### Scenario: Permitted shared retrieval

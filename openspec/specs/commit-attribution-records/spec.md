@@ -7,6 +7,7 @@ Ensure the compliance workflow inspects the complete commit messages selected fo
 ## Requirements
 
 ### Requirement: Attribution checks use complete event-scoped commit messages
+<!-- id: COMMIT-ATTRIBUTION-RECORDS-01 -->
 
 The workflow SHALL compute the event commit range via its shared helper and SHALL inspect each complete message. It SHALL report missing attribution as advisory information and fail when it cannot inspect the computed range.
 

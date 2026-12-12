@@ -9,6 +9,7 @@ Defines reviewable evidence for verifying the external consumer contract as part
 ## Requirements
 
 ### Requirement: Where an external consumer participates, rollout evidence
+<!-- id: EXTERNAL-CONSUMER-VERIFICATION-01 -->
 Where an external consumer participates, rollout evidence SHALL show that the named consumer version verifies signed evidence and enforces the declared identity and policy contract; a receipt or observe-only result SHALL NOT authorize an effect.
 
 #### Scenario: only producer or verifier unit tests are available

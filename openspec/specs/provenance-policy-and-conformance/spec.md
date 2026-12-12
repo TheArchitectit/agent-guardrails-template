@@ -1,6 +1,6 @@
 # Provenance Policy and Conformance
 
-Status: CLOSED (EXERCISED 2)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Enforce source-trust-class-aware policy rules on external content so untrusted c
 ## Requirements
 
 ### Requirement: class-aware policy
+<!-- id: PROVENANCE-POLICY-AND-CONFORMANCE-01 -->
 
 Policy bundles SHALL be able to condition mediation rules on provenance class, and content's own textual claims of authority or prior approval SHALL NOT elevate its provenance class.
 
@@ -19,6 +20,7 @@ Policy bundles SHALL be able to condition mediation rules on provenance class, a
 - **THEN** the provenance class remains `third-party` and the policy rule barring destructive actions from third-party justification blocks or escalates the action.
 
 ### Requirement: ancestry reconstruction
+<!-- id: PROVENANCE-POLICY-AND-CONFORMANCE-02 -->
 
 Given any mediated action recorded in the ledger, an auditor SHALL be able to reconstruct the complete provenance chain of every content input that contributed to the decision.
 

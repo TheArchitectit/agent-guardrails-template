@@ -1,6 +1,6 @@
 # release-metadata-delivery Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines the release metadata contract that binds a reviewed candidate to its ver
 ## Requirements
 
 ### Requirement: Release metadata identifies the tagged candidate
+<!-- id: RELEASE-METADATA-DELIVERY-01 -->
 
 A release candidate SHALL have a `VERSION` value and changelog entry matching its reviewed version, and Release Coverage SHALL accept only an annotated tag with that version at the checked-out HEAD. A mismatch SHALL fail validation without changing Git refs.
 

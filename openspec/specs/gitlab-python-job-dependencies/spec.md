@@ -7,6 +7,7 @@ Defines how GitLab Python jobs obtain declared dependencies so clean-checkout pi
 ## Requirements
 
 ### Requirement: GitLab Python jobs use declared dependency inputs
+<!-- id: GITLAB-PYTHON-JOB-DEPENDENCIES-01 -->
 
 GitLab Python jobs SHALL install dependencies from a repository-maintained manifest that exists in a clean checkout.
 
@@ -16,6 +17,7 @@ GitLab Python jobs SHALL install dependencies from a repository-maintained manif
 - **THEN** dependency installation succeeds using a tracked manifest and the jobs preserve their configured scripts and artifacts
 
 ### Requirement: GitLab test dependencies are explicit
+<!-- id: GITLAB-PYTHON-JOB-DEPENDENCIES-02 -->
 
 GitLab Python test jobs SHALL declare test and coverage dependencies through their installation steps or maintained project metadata.
 

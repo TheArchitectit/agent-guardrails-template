@@ -1,6 +1,6 @@
 # Sandbox Isolation Levels
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Define and enforce explicit sandbox isolation levels with capability matrices co
 ## Requirements
 
 ### Requirement: named levels with capability matrices
+<!-- id: SANDBOX-ISOLATION-LEVELS-01 -->
 
 The specification SHALL define four isolation levels (observer, restricted, contained, ephemeral), each with an explicit capability matrix covering filesystem, network, process, secrets, and state persistence.
 
@@ -19,6 +20,7 @@ The specification SHALL define four isolation levels (observer, restricted, cont
 - **THEN** the level name resolves to its canonical capability matrix and unknown level names are rejected.
 
 ### Requirement: declared level enforcement
+<!-- id: SANDBOX-ISOLATION-LEVELS-02 -->
 
 The runtime SHALL enforce the workload's declared isolation level or refuse execution. Silent downgrade to a weaker level SHALL NOT occur.
 
@@ -29,6 +31,7 @@ The runtime SHALL enforce the workload's declared isolation level or refuse exec
 - **THEN** execution is refused and an ERROR evidence envelope is emitted naming the missing capability.
 
 ### Requirement: fail-closed containment
+<!-- id: SANDBOX-ISOLATION-LEVELS-03 -->
 
 Any containment fault or boundary violation during execution SHALL terminate the workload, emit an ERROR evidence envelope, and prevent a PASS verdict.
 

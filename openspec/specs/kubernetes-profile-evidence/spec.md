@@ -1,6 +1,6 @@
 # kubernetes-profile-evidence Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines reviewable evidence for rendering and verifying a supported Kubernetes p
 ## Requirements
 
 ### Requirement: A supported Kubernetes rollout
+<!-- id: KUBERNETES-PROFILE-EVIDENCE-01 -->
 A supported Kubernetes rollout SHALL produce a version-bound manifest whose application bind, Pod reachability, private ingress, authentication, and probes agree with the selected supported profile.
 
 #### Scenario: the rendered Service or health probes target Pod networking but the selected profile does not permit the application listener to be reached there

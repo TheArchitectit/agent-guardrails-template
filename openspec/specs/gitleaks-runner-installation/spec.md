@@ -7,6 +7,7 @@ Establish a reproducible scanner install for secret validation and keep scanner 
 ## Requirements
 
 ### Requirement: Scanner scratch belongs to one invocation
+<!-- id: GITLEAKS-RUNNER-INSTALLATION-01 -->
 
 The scanner command SHALL create a unique temporary directory and clean up only files belonging to its invocation.
 
@@ -15,6 +16,7 @@ The scanner command SHALL create a unique temporary directory and clean up only 
 - **THEN** the installers use different directories and leave the pre-existing path intact
 
 ### Requirement: Scanner integrity is verified before execution
+<!-- id: GITLEAKS-RUNNER-INSTALLATION-02 -->
 
 The scanner command SHALL compare the pinned release archive against a reviewed SHA-256 value before extraction and SHALL check the installed executable's exact version before scanning. The scanner SHALL exit unsuccessfully on any install, verification, or scan failure.
 
@@ -23,6 +25,7 @@ The scanner command SHALL compare the pinned release archive against a reviewed 
 - **THEN** the command fails before scanning and does not report a clean result
 
 ### Requirement: The scan preserves event and commit coverage
+<!-- id: GITLEAKS-RUNNER-INSTALLATION-03 -->
 
 Secret Validation SHALL preserve the existing push and same-repository pull-request triggers, full-history checkout, and read-only permission. The scan SHALL include the history newly introduced by the event and SHALL validate the commit boundaries before scanning.
 
@@ -35,6 +38,7 @@ Secret Validation SHALL preserve the existing push and same-repository pull-requ
 - **THEN** the scanner checks available full history at that head and a shallow or unresolved checkout fails closed
 
 ### Requirement: Scanner use is available locally and reports safe outcomes
+<!-- id: GITLEAKS-RUNNER-INSTALLATION-04 -->
 
 The repository SHALL provide the same verified CLI path for local and self-hosted execution without licensed Action inputs. The command SHALL use full redaction, report detections as failure, and summarize status without publishing scan contents or artifacts.
 

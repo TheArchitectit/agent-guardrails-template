@@ -7,6 +7,7 @@ The archived-change manifest preserves verifiable links from historical packages
 ## Requirements
 
 ### Requirement: Archive manifest matches package outputs
+<!-- id: OPENSPEC-ARCHIVE-PROVENANCE-01 -->
 Each archived OpenSpec package manifest SHALL enumerate its actual specification outputs and SHALL resolve or explicitly identify unavailable historical references without inventing provenance.
 
 #### Scenario: Archive manifest matches package outputs

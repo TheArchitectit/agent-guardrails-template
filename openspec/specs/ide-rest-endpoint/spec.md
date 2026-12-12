@@ -7,6 +7,7 @@ Defines the default REST endpoint used by supported IDE integrations and preserv
 ## Requirements
 
 ### Requirement: IDE clients default to the server REST listener
+<!-- id: IDE-REST-ENDPOINT-01 -->
 VS Code, JetBrains, Vim, and Neovim integrations SHALL use `http://localhost:8081` for REST requests when no endpoint override is configured; the separate MCP transport default SHALL remain port 8080.
 
 #### Scenario: fresh IDE configuration

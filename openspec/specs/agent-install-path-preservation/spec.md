@@ -7,6 +7,7 @@ Defines safe installer destination handling while preserving hidden platform-spe
 ## Requirements
 
 ### Requirement: Installer preserves hidden destination components
+<!-- id: AGENT-INSTALL-PATH-PRESERVATION-01 -->
 
 The agent installer SHALL preserve hidden path components in configured destinations while normalizing an optional literal `./` prefix.
 
@@ -16,6 +17,7 @@ The agent installer SHALL preserve hidden path components in configured destinat
 - **THEN** the resulting file is placed beneath the root's `.claude/skills` directory with the hidden component preserved
 
 ### Requirement: Installer confines writes to configured root
+<!-- id: AGENT-INSTALL-PATH-PRESERVATION-02 -->
 
 The agent installer SHALL reject a destination whose resolved path escapes the configured installation root.
 

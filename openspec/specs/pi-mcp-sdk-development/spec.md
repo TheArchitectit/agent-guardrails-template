@@ -7,6 +7,7 @@ Defines the Pi package's development-only MCP SDK requirement and its optional r
 ## Requirements
 
 ### Requirement: Development checks have the MCP SDK available
+<!-- id: PI-MCP-SDK-DEVELOPMENT-01 -->
 The Pi package SHALL declare and lock a compatible MCP SDK in development dependencies, and SHALL NOT require that SDK as a production dependency for standalone use.
 
 #### Scenario: clean development install
@@ -15,6 +16,7 @@ The Pi package SHALL declare and lock a compatible MCP SDK in development depend
 - **THEN** SDK-present bridge tests can import the declared SDK subpaths
 
 ### Requirement: The MCP bridge remains optional at runtime
+<!-- id: PI-MCP-SDK-DEVELOPMENT-02 -->
 When the MCP SDK is absent from a production installation, the Pi extension SHALL load in standalone mode and SHALL report the bridge unavailable without throwing during package load.
 
 #### Scenario: production install omits development dependencies

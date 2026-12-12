@@ -7,6 +7,7 @@ The platform current-state inventory describes persistence wiring only to the ex
 ## Requirements
 
 ### Requirement: Audit persistence claims remain source bounded
+<!-- id: PLATFORM-STATE-EVIDENCE-01 -->
 The platform inventory SHALL describe the inspected server audit-store attachment accurately and SHALL distinguish that wiring fact from claims about all audit events or operational durability.
 
 #### Scenario: Audit store statement is source bounded

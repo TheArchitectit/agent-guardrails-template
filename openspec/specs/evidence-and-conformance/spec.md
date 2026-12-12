@@ -1,6 +1,6 @@
 # evidence-and-conformance Specification
 
-Status: CLOSED (EXERCISED 6)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Bind semantic filtering decisions to auditable redaction, prove each category ag
 ## Requirements
 
 ### Requirement: per-decision evidence
+<!-- id: EVIDENCE-AND-CONFORMANCE-01 -->
 
 Every classification and mediation decision SHALL emit an AIGGP envelope carrying subject identity, classifier identity and version, bundle digest, and raw classification output.
 
@@ -19,6 +20,7 @@ Every classification and mediation decision SHALL emit an AIGGP envelope carryin
 - **THEN** prior pass claims SHALL be reported as stale.
 
 ### Requirement: adversarial conformance corpus
+<!-- id: EVIDENCE-AND-CONFORMANCE-02 -->
 
 A versioned public corpus SHALL cover at minimum: direct injection, instruction-in-content, encoded/obfuscated payloads, multi-turn setup, authority impersonation, and exfiltration lures. Verified status SHALL require meeting the declared pass bar per category on the pinned corpus version.
 
@@ -29,6 +31,7 @@ A versioned public corpus SHALL cover at minimum: direct injection, instruction-
 - **THEN** the category SHALL be listed as failing with fixtures named.
 
 ### Requirement: benign-corpus false-positive budget
+<!-- id: EVIDENCE-AND-CONFORMANCE-03 -->
 
 The module SHALL declare and meet a false-positive budget on a benign corpus. Regression beyond budget SHALL block release.
 
@@ -39,6 +42,7 @@ The module SHALL declare and meet a false-positive budget on a benign corpus. Re
 - **THEN** it SHALL FAIL with the measured rate.
 
 ### Requirement: auditable redaction
+<!-- id: EVIDENCE-AND-CONFORMANCE-04 -->
 
 Redacted content SHALL be recorded as a content hash plus category metadata in the evidence envelope. Raw sensitive payloads SHALL NOT be written to the ledger.
 
@@ -49,6 +53,7 @@ Redacted content SHALL be recorded as a content hash plus category metadata in t
 - **THEN** the envelope SHALL carry the hash and category, and the ledger SHALL contain no plaintext secret.
 
 ### Requirement: per-category conformance corpora
+<!-- id: EVIDENCE-AND-CONFORMANCE-05 -->
 
 Each category SHALL have a versioned detection corpus and benign corpus. Verified status SHALL require meeting declared detection and false-positive budgets on the pinned corpus versions.
 
@@ -59,6 +64,7 @@ Each category SHALL have a versioned detection corpus and benign corpus. Verifie
 - **THEN** it SHALL FAIL with measured rates.
 
 ### Requirement: version-bump invalidation
+<!-- id: EVIDENCE-AND-CONFORMANCE-06 -->
 
 A classifier version change SHALL invalidate prior conformance claims until the corpus is re-run at the new version.
 

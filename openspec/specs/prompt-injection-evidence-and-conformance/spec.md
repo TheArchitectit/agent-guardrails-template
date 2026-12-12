@@ -1,6 +1,6 @@
 # Prompt Injection Evidence and Conformance
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Bind every prompt-injection mediation decision to a verifiable evidence envelope
 ## Requirements
 
 ### Requirement: per-decision evidence
+<!-- id: PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-01 -->
 
 Every classification and mediation decision SHALL emit an envelope binding the subject, active policy or bundle digest, classifier identity and version, category, outcome, and signature state. A sealed or verifiable decision SHALL have a signature a downstream verifier can validate against active trust configuration. Unsigned or incomplete records SHALL be identified and SHALL NOT be claimed to satisfy the sealed evidence contract.
 
@@ -25,6 +26,7 @@ Every classification and mediation decision SHALL emit an envelope binding the s
 - **THEN** it identifies the missing signature or fields and does not treat the record as satisfying the sealed evidence contract
 
 ### Requirement: adversarial conformance corpus
+<!-- id: PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-02 -->
 
 No prompt-injection defense capability SHALL be labeled verified without passing the versioned adversarial conformance corpus at or above the declared per-category bar, with all misses recorded as findings. A required release gate SHALL block verified promotion when the report is missing, stale, incomplete, or failing.
 
@@ -35,6 +37,7 @@ No prompt-injection defense capability SHALL be labeled verified without passing
 - **THEN** it publishes per-category results and missed fixtures, and blocks verified promotion if the report is absent, stale, incomplete, or below a bar
 
 ### Requirement: benign-corpus false-positive budget
+<!-- id: PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-03 -->
 
 Conformance SHALL evaluate a benign corpus alongside the adversarial corpus and enforce the declared false-positive budget. A missing, stale, or over-budget result SHALL block verified promotion.
 
@@ -45,6 +48,7 @@ Conformance SHALL evaluate a benign corpus alongside the adversarial corpus and 
 - **THEN** an exceeded false-positive budget blocks verified promotion and the report records the measured rate
 
 ### Requirement: immutable conformance report retention
+<!-- id: PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-04 -->
 
 Reports used for verified promotion SHALL be retained as immutable, content-addressed artifacts bound to candidate, source revision, corpus, classifier/configuration, policy, and applicable runtime. Their digests SHALL be recorded and verified on retrieval; existing reports SHALL NOT be overwritten for the same identity.
 

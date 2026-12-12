@@ -1,6 +1,6 @@
 # Provenance Records
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Attach structured provenance records (`source`, `source_path`, `trust_level`, `r
 ## Requirements
 
 ### Requirement: provenance at ingestion
+<!-- id: INDIRECT-INJECTION-PROVENANCE-RECORDS-01 -->
 
 Every external content input crossing an ingestion boundary SHALL receive a provenance record with origin identifier, retrieval path, timestamp, and provenance class, or SHALL be assigned the `anonymous` class by default.
 
@@ -19,6 +20,7 @@ Every external content input crossing an ingestion boundary SHALL receive a prov
 - **THEN** it is assigned the `anonymous` provenance class and treated as lowest trust, never assumed trusted.
 
 ### Requirement: append-only chains
+<!-- id: INDIRECT-INJECTION-PROVENANCE-RECORDS-02 -->
 
 Transformations of content (summarization, extraction, quoting, tool post-processing) SHALL append to the provenance chain rather than replacing prior links, and the chain SHALL be integrity-protected in the evidence envelope.
 
@@ -29,6 +31,7 @@ Transformations of content (summarization, extraction, quoting, tool post-proces
 - **THEN** verification fails and names the broken link.
 
 ### Requirement: provenance inheritance
+<!-- id: INDIRECT-INJECTION-PROVENANCE-RECORDS-03 -->
 
 When an agent action or derived artifact depends on content inputs, the resulting decision's evidence envelope SHALL reference the provenance chains of those inputs, and the effective trust class SHALL be no higher than the lowest-trust input that materially justified the action.
 

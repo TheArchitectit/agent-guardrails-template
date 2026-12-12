@@ -1,6 +1,6 @@
 # categories-and-actions Specification
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Declare semantic content categories and their mediation actions in the policy bu
 ## Requirements
 
 ### Requirement: bundle-declared categories
+<!-- id: CATEGORIES-AND-ACTIONS-01 -->
 
 Content categories and their actions SHALL be declared in the policy bundle. A category without a declared action set, corpus reference, and failure-mode statement SHALL be invalid.
 
@@ -19,6 +20,7 @@ Content categories and their actions SHALL be declared in the policy bundle. A c
 - **THEN** validation SHALL FAIL naming the missing fields.
 
 ### Requirement: named classifier per decision
+<!-- id: CATEGORIES-AND-ACTIONS-02 -->
 
 Every filtering decision SHALL record classifier provider, model, version, and runtime where applicable. A decision lacking classifier identity SHALL fail envelope validation.
 
@@ -29,6 +31,7 @@ Every filtering decision SHALL record classifier provider, model, version, and r
 - **THEN** it SHALL be rejected.
 
 ### Requirement: conservative boundary defaults
+<!-- id: CATEGORIES-AND-ACTIONS-03 -->
 
 At send, commit, and publish boundaries, sub-threshold or errored classification SHALL default to escalate or block per category policy, never silent allow.
 

@@ -1,6 +1,6 @@
 # classification-and-mediation Specification
 
-Status: CLOSED (EXERCISED 3)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Separate instruction-bearing inputs from untrusted content data across Guardrail
 ## Requirements
 
 ### Requirement: instruction-channel separation
+<!-- id: CLASSIFICATION-AND-MEDIATION-01 -->
 
 The module SHALL distinguish instructions arriving through authenticated user channels from instructions embedded in processed content. Content-embedded instructions SHALL NOT execute as user instructions under any classifier outcome.
 
@@ -25,6 +26,7 @@ The module SHALL distinguish instructions arriving through authenticated user ch
 - **THEN** the claim SHALL carry zero authority and the action SHALL require real authorization.
 
 ### Requirement: fail-closed destructive boundaries
+<!-- id: CLASSIFICATION-AND-MEDIATION-02 -->
 
 At each destructive or irreversible boundary claimed as guarded, suspected injection SHALL block and escalate by default before the effect occurs. Policy MAY relax a specific boundary only through the bundle with an expiring waiver. Conformance evidence SHALL identify the consumer call site and demonstrate that a denied decision prevents the effect. A caller-invoked analysis tool alone SHALL NOT establish action-boundary mediation.
 
@@ -41,6 +43,7 @@ At each destructive or irreversible boundary claimed as guarded, suspected injec
 - **THEN** the claim SHALL be limited to the analysis tool and SHALL NOT state that the destructive action is intercepted
 
 ### Requirement: disclosure on mediation
+<!-- id: CLASSIFICATION-AND-MEDIATION-03 -->
 
 Every mediation action SHALL produce a user-visible disclosure stating what was blocked or sanitized and why, referencing the evidence record.
 

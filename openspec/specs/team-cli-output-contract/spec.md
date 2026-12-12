@@ -1,6 +1,6 @@
 # team-cli-output-contract Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Advertised Team CLI output modes must be executable: supported JSON modes emit p
 ## Requirements
 
 ### Requirement: Advertised Team CLI output is executable
+<!-- id: TEAM-CLI-OUTPUT-CONTRACT-01 -->
 
 The Team CLI SHALL expose the supported output modes for each command. Supported JSON commands SHALL emit one parseable JSON result on stdout and preserve documented result fields. The CLI SHALL route diagnostics separately and reject an unsupported format before the operation starts.
 

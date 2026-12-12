@@ -1,6 +1,6 @@
 # multi-instance-revocation-evidence Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines reviewable evidence for verifying multi-instance credential revocation a
 ## Requirements
 
 ### Requirement: For a rollout with multiple service instances, credential revocation
+<!-- id: MULTI-INSTANCE-REVOCATION-EVIDENCE-01 -->
 For a rollout with multiple service instances, credential revocation SHALL become effective across the selected replica topology and failover path within the documented propagation bound.
 
 #### Scenario: revocation is tested against only one process

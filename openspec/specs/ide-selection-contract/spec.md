@@ -1,6 +1,6 @@
 # ide-selection-contract Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Defines the canonical and migration-compatible request shape for IDE selection v
 ## Requirements
 
 ### Requirement: IDE selection payloads use a canonical field
+<!-- id: IDE-SELECTION-CONTRACT-01 -->
 New IDE clients SHALL send selected text as `selection`. The handler SHALL accept legacy `code` only when `selection` is absent and SHALL reject conflicting values when both fields are present.
 
 #### Scenario: canonical selection request

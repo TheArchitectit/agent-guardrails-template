@@ -7,6 +7,7 @@ Defines the MCP Docker build-context boundary and the source assets that must re
 ## Requirements
 
 ### Requirement: MCP build context excludes local-only files
+<!-- id: MCP-DOCKER-CONTEXT-01 -->
 The Docker build SHALL exclude VCS metadata, local credentials/configuration, caches, and test/build artifacts from the `mcp-server` context while retaining Go module files, Go source, web assets, and prevention rules required by the builder.
 
 #### Scenario: local secret and cache are present

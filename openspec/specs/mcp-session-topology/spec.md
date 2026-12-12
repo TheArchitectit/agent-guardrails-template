@@ -1,6 +1,6 @@
 # mcp-session-topology Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ Session state is process-local and the existing Kubernetes example requests two 
 ## Requirements
 
 ### Requirement: Deployment supports only validated MCP session topologies
+<!-- id: MCP-SESSION-TOPOLOGY-01 -->
 Deployment preflight SHALL verify that configured replicas and routing match the supported session mode. Session renewal or resumption after replacement SHALL retain principal and resource isolation using the documented contract.
 
 #### Scenario: Unsupported configuration

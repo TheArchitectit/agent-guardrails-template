@@ -1,6 +1,6 @@
 # ide03-jetbrains-runtime Specification
 
-Status: CLOSED (EXERCISED 1)
+Status: OPEN (requirement ids assigned 2026-12-12; the EXERCISED closure cells predate the ids and are not yet bound to them — see openspec/state-ledger.jsonl)
 
 ## Purpose
 
@@ -9,6 +9,7 @@ The JetBrains plugin must compile against its pinned IntelliJ platform and send 
 ## Requirements
 
 ### Requirement: JetBrains selection validation compiles and sends the canonical field
+<!-- id: IDE03-JETBRAINS-RUNTIME-01 -->
 
 The JetBrains plugin SHALL compile against the pinned IntelliJ platform and its
 selection-validation service SHALL send the selected source under the canonical

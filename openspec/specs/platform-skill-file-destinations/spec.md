@@ -7,6 +7,7 @@ Defines target resolution for platform skill installers whose destination is a s
 ## Requirements
 
 ### Requirement: Single-file platform skills install at their declared file path
+<!-- id: PLATFORM-SKILL-FILE-DESTINATIONS-01 -->
 
 The platform skill installer SHALL write single-file rules directly to their declared destination rather than treating that destination as a directory.
 
@@ -16,6 +17,7 @@ The platform skill installer SHALL write single-file rules directly to their dec
 - **THEN** the rules are written as a regular `.windsurfrules` file directly beneath that root
 
 ### Requirement: Directory-based destinations remain directories
+<!-- id: PLATFORM-SKILL-FILE-DESTINATIONS-02 -->
 
 The platform skill installer SHALL preserve directory-based destinations for skills declared with a destination directory.
 

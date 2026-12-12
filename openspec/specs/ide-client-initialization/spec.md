@@ -7,6 +7,7 @@ Defines how the VS Code extension loads configuration and SecretStorage before m
 ## Requirements
 
 ### Requirement: Initialize VS Code configuration before requests
+<!-- id: IDE-CLIENT-INITIALIZATION-01 -->
 The VS Code extension SHALL initialize its client from workspace settings and extension SecretStorage before the first connection check or validation request, and SHALL use those values for the request.
 
 #### Scenario: activation uses configured URL and secret
