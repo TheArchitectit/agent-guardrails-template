@@ -20,3 +20,9 @@ carry a separate availability disposition.
 - **THEN** the job's verifiable checks run against the draft revision in a
   disposable local workspace
 - **AND** the evidence lists the observed results and any GitHub-only steps
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `LOCAL-DRAFT-CI-EVIDENCE-01` (Local acceptance identifies the tested Git revision and job) | **EXERCISED** | `openspec/changes/archive/2026-11-25-verify-draft-workflows-locally/evidence.md` | `tests/test_state_and_guide_contracts.py` |

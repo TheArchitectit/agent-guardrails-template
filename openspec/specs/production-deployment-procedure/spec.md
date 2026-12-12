@@ -18,10 +18,6 @@ The production deployment procedure SHALL state the current supported profile, r
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/archive/2026-12-09-dep02-reconcile-production-guide/specs/production-deployment-procedure/spec.md`](../../changes/archive/2026-12-09-dep02-reconcile-production-guide/specs/production-deployment-procedure/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `The production deployment procedure` | **EXERCISED** | Guide reconciliation not recorded | Pending: command trace, guide update, isolated-staging execution (tasks 1–3) — the 2026-12-09 reconciliation (the guide's command trace + the updated procedure + the ai04 staging execution: the render PASS, the migrations 3s/19-19, the readiness t+1s, the drain, the backup/restore 1s/22 tables, the recovery-ready t+1s, the k3d apply 1/1, the revocation bound <=12s — the archived package's evidence) |
+| --- | --- | --- | --- |
+| `PRODUCTION-DEPLOYMENT-PROCEDURE-01` (The production deployment procedure) | **EXERCISED** | `mcp-server/deployment-guide.md` | `tests/test_state_and_guide_contracts.py` |

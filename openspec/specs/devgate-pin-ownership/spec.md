@@ -45,11 +45,7 @@ Before pin ownership or values change, affected scripts and tests SHALL be valid
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/archive/2026-12-09-reconcile-devgate-pin-ownership/specs/devgate-pin-ownership/spec.md`](../../changes/archive/2026-12-09-reconcile-devgate-pin-ownership/specs/devgate-pin-ownership/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `template and consumer pins have explicit ownership` | **EXERCISED** | the pin-ownership record (`evidence/pin-ownership-2026-12-09.md` in the archived package) | The selected pin `8ccb4467…` specified; the gitignored-fixture nature recorded; the branch-only lineage evidence treated as such (2026-12-09) |
-| `pin changes require validated fetch evidence` | **EXERCISED** | the fixture fetch + a clean standalone bare clone of the authorized URL | Both resolve `8ccb4467…` (origin/main + tags v1.3.0+); the three CI scripts validated at the pin (2026-12-09) |
+| --- | --- | --- | --- |
+| `DEVGATE-PIN-OWNERSHIP-01` (template and consumer pins have explicit ownership) | **EXERCISED** | `openspec/changes/archive/2026-12-09-reconcile-devgate-pin-ownership/evidence/pin-ownership-2026-12-09.md` | `tests/test_state_and_guide_contracts.py` |
+| `DEVGATE-PIN-OWNERSHIP-02` (pin changes require validated fetch evidence) | **EXERCISED** | `openspec/changes/archive/2026-12-09-reconcile-devgate-pin-ownership/evidence/pin-ownership-2026-12-09.md` | `tests/test_state_and_guide_contracts.py` |
