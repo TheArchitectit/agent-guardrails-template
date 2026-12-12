@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T07:33:22Z",
+ "generated": "2026-12-12T18:41:16Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
@@ -1494,7 +1494,7 @@
     "sources": [
      {
       "path": "tests/test_openspec_process_controls.py",
-      "sha256": "a7b7d9cdf4e85bf59e5487dea5e2ea4232defa12ac1ae04f5699684659b00926",
+      "sha256": "790210e2248f661c6f1cda5e792179fb844b6c5327c958be5bbbb82e3fe3b23a",
       "lines": [
        1
       ]
@@ -1508,7 +1508,7 @@
     "sources": [
      {
       "path": "tests/test_openspec_process_controls.py",
-      "sha256": "a7b7d9cdf4e85bf59e5487dea5e2ea4232defa12ac1ae04f5699684659b00926",
+      "sha256": "790210e2248f661c6f1cda5e792179fb844b6c5327c958be5bbbb82e3fe3b23a",
       "lines": [
        1
       ]
@@ -1517,7 +1517,15 @@
    },
    "OPENSPEC-CATALOG-IDENTITY-02": {
     "spec": "openspec/specs/openspec-catalog-identity/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_openspec_process_controls.py",
+      "sha256": "790210e2248f661c6f1cda5e792179fb844b6c5327c958be5bbbb82e3fe3b23a",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "openspec-strict-validation": {
@@ -1526,7 +1534,7 @@
     "sources": [
      {
       "path": "tests/test_openspec_process_controls.py",
-      "sha256": "a7b7d9cdf4e85bf59e5487dea5e2ea4232defa12ac1ae04f5699684659b00926",
+      "sha256": "790210e2248f661c6f1cda5e792179fb844b6c5327c958be5bbbb82e3fe3b23a",
       "lines": [
        1
       ]
@@ -2955,7 +2963,7 @@
  },
  "summary": {
   "total": 136,
-  "proven": 119,
-  "unproven": 17
+  "proven": 120,
+  "unproven": 16
  }
 }
