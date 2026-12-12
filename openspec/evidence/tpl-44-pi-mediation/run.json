@@ -1,0 +1,1 @@
+{"command":"cd pi-extension && npx vitest run tests/tpl44-consumer-runtime.test.ts","head":"af193a5420acbd1d029a2728dcc5090579c0b6b4","ran_at":"2026-12-12T00:59:44Z","result":"passed","tool":"vitest 5.1.2"}

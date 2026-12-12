@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-11T03:04:18Z",
+ "generated": "2026-12-12T00:59:51Z",
  "requirements": {
   "agent-install-path-preservation": {},
   "assembly-runtime-evidence": {},
@@ -26,7 +26,43 @@
   "compliance-probe-report-evidence": {
    "tpl-47-compliance-live-probes": {
     "spec": "openspec/specs/compliance-probe-report-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/compliance_probe.go",
+      "sha256": "a8ed5d9f4ae453b575df831b61176e8f25417263406ad2f851069874c3b597a7",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/compliance_report.go",
+      "sha256": "769f793d2ea156dbc90b9a02b82b30a7a853df1ea4fcac28ceaee8db4b9eb386",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/compliance_test.go",
+      "sha256": "7fdd285a76f8264b53619ed7cd23c20bd3a70eb3c21772a8a9182426d905ff8b",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/compliance_watermark_test.go",
+      "sha256": "254fa46cd3e3373dc573c986cbd5eea48af8e39abab96b0e0af2abea6972ffd3",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_compliance_test.go",
+      "sha256": "3a63f149f4ed5ab8378c6e80334ce736956d5309d42c25212dd6ddd06df019a2",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "conformance-and-evidence": {},
@@ -64,11 +100,90 @@
   "multi-agent-runtime-enforcement": {
    "tpl-46-chain-enforcement": {
     "spec": "openspec/specs/multi-agent-runtime-enforcement/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/multi_agent.go",
+      "sha256": "b414de65c6f3a43d59d3ec1292b415200b62543321e9e9428554c21e94e7ec55",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/multi_agent_findings_test.go",
+      "sha256": "20b8136ecae15e429c7fea915187a8c9b0e6a632c6be64775e54fb4c63dbccbc",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/safety_chain_file.go",
+      "sha256": "625a5fe2b10c7bdc93fb25f4f97e5d7d6cfa5e931aa657cb0501cde29eed59ed",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/safety_chain_file_test.go",
+      "sha256": "b582c56865d9b573789ec72508546481ff7d6e78a50ee6c74f4b3f23784ab08e",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_multi_agent.go",
+      "sha256": "9e8d85fe5fda5522253d7b750d68cf813486fe975b74fe3b0c451bebc69a83db",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_multi_agent_test.go",
+      "sha256": "01cc817901df0bc59360002b5c57a5a17b413b9dfe2f83ef8e5fe9594eb21de2",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "tpl-46-conflict-resolution": {
     "spec": "openspec/specs/multi-agent-runtime-enforcement/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/multi_agent.go",
+      "sha256": "b414de65c6f3a43d59d3ec1292b415200b62543321e9e9428554c21e94e7ec55",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/multi_agent_conflict.go",
+      "sha256": "42d4a929a299eb15967a5c19e763b4acdd656363b4b97e5e5963c160f0ba1f7d",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/multi_agent_findings_test.go",
+      "sha256": "20b8136ecae15e429c7fea915187a8c9b0e6a632c6be64775e54fb4c63dbccbc",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_multi_agent.go",
+      "sha256": "9e8d85fe5fda5522253d7b750d68cf813486fe975b74fe3b0c451bebc69a83db",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_multi_agent_test.go",
+      "sha256": "01cc817901df0bc59360002b5c57a5a17b413b9dfe2f83ef8e5fe9594eb21de2",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "multi-instance-revocation-evidence": {},
@@ -82,11 +197,41 @@
   "pi-consumer-runtime-evidence": {
    "tpl-44-pi-mediation": {
     "spec": "openspec/specs/pi-consumer-runtime-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "pi-extension/index.ts",
+      "sha256": "7d0d81566b200e86181751aa1004e1633fdb01cad1410831554b9aada04815fc",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "pi-extension/tests/tpl44-consumer-runtime.test.ts",
+      "sha256": "551f11894ea19ae5b5c23ddca0e882569bf3aa03b20a8f2e36b8943b01b9c1c2",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "tpl-44-pi-output": {
     "spec": "openspec/specs/pi-consumer-runtime-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "pi-extension/output-validator/validator.ts",
+      "sha256": "02899df0d999bb7a8af311f970ace43ba90c4ef04ddbadc0a237c58173a81a61",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "pi-extension/tests/tpl44-consumer-runtime.test.ts",
+      "sha256": "551f11894ea19ae5b5c23ddca0e882569bf3aa03b20a8f2e36b8943b01b9c1c2",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "pi-mcp-sdk-development": {},
@@ -97,7 +242,22 @@
   "policy-pack-runtime-activation": {
    "tpl-45-policy-pack-runtime": {
     "spec": "openspec/specs/policy-pack-runtime-activation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/policy_pack.go",
+      "sha256": "3a55c1f816c186e1619093409b32e0def998349f56614e63213ff4bceec031e3",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/tpl45_activation_test.go",
+      "sha256": "291c21cbde8dc354943ac5fd1ba0e420915fcae4205e3b17274f08cb46d9a0ce",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "postgres-connection-credential-encoding": {},
@@ -124,7 +284,7 @@
  },
  "summary": {
   "total": 11,
-  "proven": 0,
-  "unproven": 11
+  "proven": 6,
+  "unproven": 5
  }
 }

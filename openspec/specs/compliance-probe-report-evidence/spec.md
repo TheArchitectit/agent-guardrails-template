@@ -36,4 +36,4 @@ A measured compliance report SHALL derive each covered control only from a named
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `tpl-47-compliance-live-probes` (Compliance report coverage is bound to live probe observatio) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/evidence/tpl47-measured-report-eu-ai-act.json` | — |
+| `tpl-47-compliance-live-probes` (Compliance report coverage is bound to live probe observatio) | **EXERCISED** | `mcp-server/internal/guardrails/compliance_report.go` | `mcp-server/internal/guardrails/compliance_test.go`, `mcp-server/internal/guardrails/compliance_watermark_test.go`, `mcp-server/internal/mcp/tools_compliance_test.go` |
