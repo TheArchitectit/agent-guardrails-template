@@ -44,7 +44,7 @@ When an agent action or derived artifact depends on content inputs, the resultin
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `provenance at ingestion` | **EXERCISED** | `mcp-server/internal/guardrails/provenance.go` (`ProvenanceTracker.TagContent`, `resolveTrust` defaulting to `TrustLevelUnknown`), `mcp-server/internal/guardrails/provenance_scan.go` (`ScanExternalContent`) | `mcp-server/internal/guardrails/provenance_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
-| `append-only chains` | **EXERCISED** | `mcp-server/internal/guardrails/provenance_chain.go` (`ProvenanceLedger.RecordIngestion`, `ProvenanceLedger.AppendTransformation`, `VerifyProvenanceChain`), `mcp-server/internal/guardrails/provenance.go` | `mcp-server/internal/guardrails/provenance_chain_test.go`, `mcp-server/internal/guardrails/provenance_cache_test.go` |
-| `provenance inheritance` | **EXERCISED** | `mcp-server/internal/mcp/tools_indirect_injection.go` (`handleScanExternalContent`, `handleMarkProvenance`, `handleCheckProvenance`), `mcp-server/internal/guardrails/provenance_scan.go` | `mcp-server/internal/guardrails/provenance_integration_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
+| --- | --- | --- | --- |
+| `INDIRECT-INJECTION-PROVENANCE-RECORDS-01` (provenance at ingestion) | **EXERCISED** | `mcp-server/internal/guardrails/provenance.go`, `mcp-server/internal/guardrails/provenance_scan.go` | `mcp-server/internal/guardrails/provenance_test.go`, `mcp-server/internal/guardrails/provenance_chain_test.go` |
+| `INDIRECT-INJECTION-PROVENANCE-RECORDS-02` (append-only chains) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_chain.go`, `mcp-server/internal/guardrails/provenance.go` | `mcp-server/internal/guardrails/provenance_chain_test.go`, `mcp-server/internal/guardrails/provenance_cache_test.go` |
+| `INDIRECT-INJECTION-PROVENANCE-RECORDS-03` (provenance inheritance) | **EXERCISED** | `mcp-server/internal/mcp/tools_indirect_injection.go`, `mcp-server/internal/guardrails/provenance_scan.go` | `mcp-server/internal/guardrails/provenance_integration_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |

@@ -52,3 +52,11 @@ Derived content SHALL reference its parents and SHALL NOT exceed the minimum par
 - **GIVEN** a summary generated from a third-party webpage
 - **WHEN** the summary justifies an action
 - **THEN** the action's evidence SHALL link the page's provenance, and the justification SHALL be classed third-party.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `PROVENANCE-RECORDS-01` (provenance at ingestion) | **EXERCISED** | `mcp-server/internal/guardrails/provenance.go`, `mcp-server/internal/guardrails/provenance_scan.go` | `mcp-server/internal/guardrails/provenance_test.go`, `mcp-server/internal/guardrails/provenance_chain_test.go` |
+| `PROVENANCE-RECORDS-02` (append-only chains) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_chain.go` | `mcp-server/internal/guardrails/provenance_chain_test.go` |
+| `PROVENANCE-RECORDS-03` (provenance inheritance) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_chain.go`, `mcp-server/internal/mcp/tools_indirect_injection.go` | `mcp-server/internal/guardrails/provenance_chain_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
