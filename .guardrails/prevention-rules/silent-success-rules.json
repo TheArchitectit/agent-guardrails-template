@@ -1,0 +1,15 @@
+{
+  "note": [
+    "This repository's silent-success detector overlay. It is merged over the bundled",
+    "baseline (templates/silent-success-rules.default.json) by scripts/silent-success-scan.sh",
+    "and validated by scripts/baseline_ownership_check.py (base-own-01) and",
+    "scripts/allowlist_health.py.",
+    "",
+    "EMPTY RULES BY DESIGN: the shipped baseline declares every family enabled:false",
+    "(rule-fresh-01), and this repository has opted into none of them, so the scan",
+    "reports its skip notice rather than imposing a detector nobody reviewed. Enabling",
+    "a family is a deliberate act: add its entry here, allowlist the occurrences that",
+    "must stay in .guardrails/silent-success-allowlist.json, and name the removal ticket."
+  ],
+  "rules": []
+}

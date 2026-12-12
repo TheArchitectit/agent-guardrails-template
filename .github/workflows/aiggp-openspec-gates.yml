@@ -1,0 +1,259 @@
+# spec: fw-gate-suite-01, fw-gate-suite-02
+name: AIGGP OpenSpec Gates
+
+# The fleet gate suite (.guardrails/openspec-gate-suite.json, aiggp-gate-suite/v1):
+# all 29 AIGGP openspec gates run HERE, on every same-repository PR and every
+# push to main. Before this workflow the repository ran 2 of them.
+#
+# Two rules make the run honest and keep it that way:
+#
+#   * every gate is its own step with `if: always()`, so a failing gate never
+#     turns the rest of the suite into skipped steps. A skipped ratchet is
+#     invisible (that is how the hub's own self-gates job died), and a suite
+#     whose later half is skipped reports coverage it does not have;
+#   * the verdicts are not collapsed. scripts/run_gate_suite.py prints the
+#     gate's own `gate-report:` line, then one of:
+#       OK            the gate passed
+#       NOT_RUN       the gate cannot evaluate THIS tree; the blocker is named
+#                     in .guardrails/openspec-gate-debt.json `not_run`
+#       FAIL-ACCEPTED the gate failed and the failure is declared debt, with
+#                     a reason and an owner, in the same file. The gate-report
+#                     line above still says FAIL - accepted debt is never a pass
+#       FAIL          the gate failed and nothing declares it: the step fails
+#     A ratchet gate (completion-audit, proof-gate) may SHRINK, never grow;
+#     a count above its baseline, or an id outside its accepted set, fails.
+#
+# The suite scripts are VENDORED (scripts/ carries them; the manifest records
+# the AIGGP ref) because gate_coverage_check.py accepts a gate only when its
+# script is both named in a workflow and shipped by this repository. The
+# vendored bytes are pinned by CHECKSUMS.sha256.
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aiggp-openspec-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate-suite:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    name: AIGGP openspec gate suite (29 gates)
+    runs-on: ${{ fromJSON(vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # spec_state_gate reconciles a commit range and the row commits must
+          # resolve; regression_check diffs a range. A shallow clone cannot do
+          # either and would report NOTHING SCANNED.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
+      - name: Install gate tooling
+        run: |
+          set -eu
+          # semantic-scan.mjs needs the TypeScript compiler API; without the
+          # parser it FAILS (it cannot evaluate the files) rather than passing.
+          npm install --no-save --no-audit --no-fund typescript@5
+          # implementation_audit.py collects tests with pytest.
+          python3 -m pip install --quiet pytest
+          # The openspec CLI is PINNED (a floating CLI moves the gate under the
+          # tree); node_modules/.bin goes on PATH so spec_id_inventory.py's
+          # `shutil.which('openspec')` resolves.
+          npm install --no-save --no-audit --no-fund @fission-ai/openspec@1.14.3
+          echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Provide the pinned gitleaks binary (checksum-verified)
+        run: |
+          set -eu
+          # secret-scan.sh drives gitleaks; the pin and the checksum are the
+          # same pair .github/scripts/gitleaks-verified.sh uses, so the suite
+          # scans with the binary the secret-validation job trusts.
+          VERSION=8.24.3
+          SHA256=9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
+          if command -v gitleaks >/dev/null 2>&1; then
+            echo "using the scanner already on PATH: $(command -v gitleaks)"
+            exit 0
+          fi
+          curl -sSL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar xzf gitleaks.tar.gz gitleaks
+          install -m 0755 gitleaks "$RUNNER_TEMP/gitleaks"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Reset the run-state record
+        run: python3 scripts/run_gate_suite.py --reset
+
+      # ------------------------------------------------------------------
+      # The 29 gates, in manifest order. Each is one step, each runs even when
+      # an earlier one failed. Step names carry the script path so the coverage
+      # gate can read them (gate_coverage_check.py).
+      # ------------------------------------------------------------------
+      - name: pattern-scan (scripts/guardrails-scan.mjs)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate pattern-scan
+
+      - name: semantic-scan (scripts/semantic-scan.mjs)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate semantic-scan
+
+      - name: secret-scan (scripts/secret-scan.sh)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate secret-scan
+
+      - name: silent-success (scripts/silent-success-scan.sh)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate silent-success
+
+      - name: regression (scripts/regression_check.py)
+        if: always()
+        env:
+          # An empty range evaluates zero files, and zero inputs is never a
+          # green: the runner refuses to fall back to `--all` on a clean tree.
+          GATE_SUITE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GATE_SUITE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/run_gate_suite.py --gate regression
+
+      - name: artifact-hygiene (scripts/artifact_hygiene.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate artifact-hygiene
+
+      - name: baseline-ownership (scripts/baseline_ownership_check.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate baseline-ownership
+
+      - name: boundary (scripts/check_boundary.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate boundary
+
+      - name: charset (scripts/check_charset.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate charset
+
+      - name: corruption (scripts/check_corruption.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate corruption
+
+      - name: encoding (scripts/check_encoding.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate encoding
+
+      - name: exec-bits (scripts/check_exec_bits.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate exec-bits
+
+      - name: manifest-join (scripts/check_manifest_join.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate manifest-join
+
+      - name: version-truth (scripts/check_version_truth.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate version-truth
+
+      - name: failure-registry (scripts/failure_registry_check.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate failure-registry
+
+      - name: negative-controls (scripts/negative_controls.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate negative-controls
+
+      - name: rules-check (scripts/rules_check.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate rules-check
+
+      - name: allowlist-health (scripts/allowlist_health.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate allowlist-health
+
+      - name: evidence-claim (scripts/evidence_claim_check.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate evidence-claim
+
+      - name: proof-gate (scripts/openspec_proof_gate.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate proof-gate
+
+      - name: proof-negative-control (scripts/openspec-proof-negative-control.sh)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate proof-negative-control
+
+      - name: traceability (scripts/spec_traceability.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate traceability
+
+      - name: spec-state (scripts/spec_state_gate.py)
+        if: always()
+        env:
+          # Per-push reconciliation (procedure Sec. 7): the pushed range, not
+          # HEAD^..HEAD blindly - a merge commit would otherwise evaluate a
+          # range the push did not author.
+          GATE_SUITE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GATE_SUITE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/run_gate_suite.py --gate spec-state
+
+      - name: spec-index (scripts/spec_index.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate spec-index
+
+      - name: gap-scan (scripts/spec_gap_scan.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate gap-scan
+
+      - name: id-inventory (scripts/spec_id_inventory.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate id-inventory
+
+      - name: checksums (scripts/gen-checksums.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate checksums
+
+      - name: completion-audit (scripts/implementation_audit.py)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate completion-audit
+
+      - name: openspec-validate (scripts/openspec-validate.sh)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --gate openspec-validate
+
+      # ------------------------------------------------------------------
+      # The run's own verdict, then the coverage claim the suite exists for.
+      # ------------------------------------------------------------------
+      - name: Suite verdict (no unexpected failure, no missing gate)
+        if: always()
+        run: python3 scripts/run_gate_suite.py --summary
+
+      - name: Coverage (every gate named in CI AND shipped by this repo)
+        if: always()
+        run: python3 scripts/gate_coverage_check.py --repo .
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "### AIGGP openspec gate suite"
+              echo ""
+              echo "Verdicts are the gate's own \`gate-report:\` lines above; accepted"
+              echo "debt is declared in \`.guardrails/openspec-gate-debt.json\` and is"
+              echo "printed as FAIL-ACCEPTED, never as a pass."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -24,7 +24,8 @@ aa20b2166f70a1e44aabe908496ce57921d0e4d4:mcp-server/internal/mcp/streamable_http
 a126d6878b1ac5da2d46f558217cfe808b913cad:docs/MCP_TOOLS_REFERENCE.md:stripe-access-token:216
 # same doc example on the follow-up commit before removal
 c8c063b252d2f9e80438e8419ae3b001bc74c1e9:docs/MCP_TOOLS_REFERENCE.md:stripe-access-token:216
-# doc example "const API_KEY = 'sk-1234567890';  // NO" in the project-context template
+# doc example in the project-context template (an anti-pattern: an inline
+# API-key assignment); the literal is intentionally not reproduced here
 79812fbf78df60f2f65593a50c35c84b6d100a33:docs/standards/PROJECT_CONTEXT_TEMPLATE.md:generic-api-key:230
 # same template example on the next revision before it moved
 244117a7d7b5db18a0040d2497d98b02cbca1230:docs/standards/PROJECT_CONTEXT_TEMPLATE.md:generic-api-key:230

@@ -34,7 +34,7 @@ logs/
 htmlcov/
 .pytest_cache/
 
-# Team runtime artifacts (regenerated at runtime — never commit)
+# Team runtime artifacts (regenerated at runtime - never commit)
 .teams/*.lock
 .teams/metrics.json
 .teams/backups/
@@ -71,7 +71,7 @@ vision_data/
 # Playwright MCP browser artifacts (transient logs + page snapshots)
 .playwright-mcp/
 
-# host-specific service configs (hardware paths, ports — keep local, never push)
+# host-specific service configs (hardware paths, ports - keep local, never push)
 mcp-server/config/llama-server.env
 
 # Local approved AIGGP checkout (materialized by CI)
@@ -80,3 +80,7 @@ mcp-server/config/llama-server.env
 # Conformance report retention (RUN-06: runtime artifacts, never commit)
 conformance-reports/
 mcp-server/conformance-gate
+
+# The gate-suite run state (scripts/run_gate_suite.py --summary) is a CI artifact
+.gate-suite-state.json
+.gate-suite-audit.json

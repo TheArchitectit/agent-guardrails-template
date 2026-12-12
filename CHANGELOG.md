@@ -1598,7 +1598,11 @@ an SSE-based client config, you need to update it — see **Migration Notes** be
 
 ---
 
-## [1.4.0] - 2026-01-16
+## [1.4] - 2026-01-16
+
+Release tag: `v1.4` (the pre-3.8 tag spelling; there is no `v1.4.0` tag, and
+this heading is written to match the artifact that exists rather than to
+claim one that does not). Reconciled 2026-12-12 by scripts/check_version_truth.py.
 
 ### Added
 
@@ -1633,7 +1637,11 @@ an SSE-based client config, you need to update it — see **Migration Notes** be
 
 ---
 
-## [1.3.0] - 2026-01-16
+## [1.3] - 2026-01-16
+
+Release tag: `v1.3` (the pre-3.8 tag spelling; there is no `v1.3.0` tag, and
+this heading is written to match the artifact that exists rather than to
+claim one that does not). Reconciled 2026-12-12 by scripts/check_version_truth.py.
 
 ### Added
 
@@ -1697,7 +1705,11 @@ an SSE-based client config, you need to update it — see **Migration Notes** be
 
 ---
 
-## [1.1.0] - 2026-01-15
+## [1.1] - 2026-01-15
+
+Release tag: `v1.1` (the pre-3.8 tag spelling; there is no `v1.1.0` tag, and
+this heading is written to match the artifact that exists rather than to
+claim one that does not). Reconciled 2026-12-12 by scripts/check_version_truth.py.
 
 ### Added
 
@@ -1728,7 +1740,11 @@ an SSE-based client config, you need to update it — see **Migration Notes** be
 
 ---
 
-## [1.0.0] - 2026-01-14
+## [1.0] - 2026-01-14
+
+Release tag: `v1.0` (the pre-3.8 tag spelling; there is no `v1.0.0` tag, and
+this heading is written to match the artifact that exists rather than to
+claim one that does not). Reconciled 2026-12-12 by scripts/check_version_truth.py.
 
 ### Added
 

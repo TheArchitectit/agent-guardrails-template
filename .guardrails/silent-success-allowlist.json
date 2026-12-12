@@ -1,0 +1,11 @@
+{
+  "note": "This repository's silent-success allowlist. EMPTY BY DESIGN. scripts/silent-success-scan.sh merges this file over the bundled baseline (templates/silent-success-rules.default.json) additively; scripts/baseline_ownership_check.py (base-own-01) fails when an entry names a path this repository does not have, and scripts/allowlist_health.py watches net growth. An entry needs file, marker, family, reason and the removal ticket.",
+  "entry_shape": {
+    "file": "repo-relative path of the file containing the marker",
+    "marker": "substring of the offending line that identifies it",
+    "family": "the detector family it matches (informational)",
+    "reason": "why it is tolerated for now",
+    "removal": "the sprint/ticket that removes it"
+  },
+  "entries": []
+}

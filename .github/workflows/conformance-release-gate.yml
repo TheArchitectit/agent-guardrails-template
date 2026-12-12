@@ -74,3 +74,6 @@ jobs:
           name: conformance-reports-${{ github.sha }}
           path: ${{ runner.temp }}/conformance-reports/
           if-no-files-found: warn
+          # fw-storage-01: an unbounded upload is a future quota incident.
+          # The bound is written where the upload is (scripts/artifact_hygiene.py).
+          retention-days: 30
