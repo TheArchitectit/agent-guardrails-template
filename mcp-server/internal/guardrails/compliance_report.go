@@ -1,3 +1,4 @@
+// spec: tpl-47-compliance-live-probes
 package guardrails
 
 // Spec 06 — measured compliance reporting.
@@ -22,6 +23,8 @@ import (
 	"path/filepath"
 	"sort"
 	"time"
+
+	"github.com/thearchitectit/guardrail-mcp/internal/controlplane"
 )
 
 // MeasuredMethodology is stamped on reports whose score counts only
@@ -220,6 +223,30 @@ func (r *ComplianceReporter) GenerateMeasuredReport(ctx context.Context, framewo
 	return art, nil
 }
 
+// artifactForRetention returns a copy of the artifact whose free-form probe
+// details are redacted. The measured report is retained and shipped, so it must
+// not carry credential-shaped material copied out of a probe's diagnostic; the
+// probe's feature name, status and the requirement binding are what a reviewer
+// needs and they are preserved (controlplane.RedactDetail keeps the variable
+// name and replaces the value).
+func artifactForRetention(art *ComplianceArtifact) *ComplianceArtifact {
+	if art == nil {
+		return nil
+	}
+	out := *art
+	out.Requirements = make([]RequirementAssessment, len(art.Requirements))
+	for i, r := range art.Requirements {
+		cp := r
+		cp.Observed = make([]FeatureObservation, len(r.Observed))
+		for j, o := range r.Observed {
+			o.Detail = controlplane.RedactDetail(o.Detail)
+			cp.Observed[j] = o
+		}
+		out.Requirements[i] = cp
+	}
+	return &out
+}
+
 // ExportArtifact writes a measured report. Mode 0600: a compliance artifact
 // names which controls are missing, which is a map of the deployment's gaps.
 func (r *ComplianceReporter) ExportArtifact(art *ComplianceArtifact, path string, format ReportFormat) (string, error) {
@@ -227,13 +254,18 @@ func (r *ComplianceReporter) ExportArtifact(art *ComplianceArtifact, path string
 		art.Framework, art.GeneratedAt.Format("20060102"), format)
 	fullPath := filepath.Join(path, fileName)
 
+	// The artifact leaves the process, so the free-form probe detail is
+	// redacted before it is written. Probe identity, observation status and
+	// the requirement binding survive; credential-shaped material does not.
+	retained := artifactForRetention(art)
+
 	var data []byte
 	var err error
 	switch format {
 	case FormatJSON:
-		data, err = json.MarshalIndent(art, "", "  ")
+		data, err = json.MarshalIndent(retained, "", "  ")
 	case FormatMarkdown:
-		data, err = []byte(renderMarkdown(art)), nil
+		data, err = []byte(renderMarkdown(retained)), nil
 	default:
 		return "", fmt.Errorf("unsupported format: %s", format)
 	}

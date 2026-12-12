@@ -1,3 +1,4 @@
+// spec: tpl-46-chain-enforcement
 package guardrails
 
 import (

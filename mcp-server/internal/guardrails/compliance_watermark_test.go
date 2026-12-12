@@ -1,3 +1,4 @@
+// spec: tpl-47-compliance-live-probes
 package guardrails
 
 // Spec 06 — a probe must not be borrowed from a control that is not the control

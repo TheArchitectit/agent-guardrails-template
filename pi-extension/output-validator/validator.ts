@@ -1,3 +1,4 @@
+// spec: tpl-44-pi-output
 export interface ValidationResult {
   hasSensitiveData: boolean;
   findings: SensitiveFinding[];

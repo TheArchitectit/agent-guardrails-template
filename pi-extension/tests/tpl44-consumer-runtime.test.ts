@@ -1,3 +1,4 @@
+// spec: tpl-44-pi-mediation, tpl-44-pi-output
 //! TPL-44 — the Pi consumer runtime fixture (`qualify`/tpl44 tasks 1.1-1.3).
 //!
 //! A synthetic host lifecycle that calls the PRODUCTION handler registration

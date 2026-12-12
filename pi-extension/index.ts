@@ -1,3 +1,4 @@
+// spec: tpl-44-pi-mediation
 import * as fs from "node:fs";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "@sinclair/typebox";

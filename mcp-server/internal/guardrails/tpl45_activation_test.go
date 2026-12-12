@@ -1,3 +1,4 @@
+// spec: tpl-45-policy-pack-runtime
 // TPL-45 — policy pack activation evidence: the manager-level candidate
 // atomicity battery + the production-startup control matrix (the archived
 // package's tasks 1.1-1.2 + the manager side of 2.2). Disposable pack/lock
@@ -57,6 +58,46 @@ func TestTpl45_ValidCandidateActivatesAndRecordsTheDigest(t *testing.T) {
 	}
 	if packs := set.Packs(); len(packs) == 0 {
 		t.Fatal("the resolved set must carry the pack record")
+	}
+}
+
+// TestTpl45_ActivationBindsSignerDigestAndRuleAttribution is the in-process
+// form of the production-startup evidence: the same ActivateFromVerified path
+// main.go drives, with the out-of-band trust set loaded from disk. It asserts
+// the three bindings the requirement names — the verified signer identity, the
+// active effective digest, and the rule that governs a tool — and fails if any
+// of them stops being recorded.
+func TestTpl45_ActivationBindsSignerDigestAndRuleAttribution(t *testing.T) {
+	dir, _, trusted, tools, _ := tpl45Fixture(t)
+
+	mgr := NewPolicyPackManager()
+	if err := mgr.ActivateFromVerified(dir, tools, trusted); err != nil {
+		t.Fatalf("valid candidate must activate: %v", err)
+	}
+	set := mgr.Active()
+	rows := set.TrustStates()
+	if len(rows) != 1 {
+		t.Fatalf("expected one trust row, got %d", len(rows))
+	}
+	if rows[0].State != TrustVerified {
+		t.Fatalf("trust state = %q, want %q (signature validity is provenance, not approval)",
+			rows[0].State, TrustVerified)
+	}
+	if !strings.HasPrefix(rows[0].KeyID, "ed25519:") {
+		t.Fatalf("the verified signer key id is not recorded: %q", rows[0].KeyID)
+	}
+
+	digest := set.EffectiveDigest()
+	if !strings.HasPrefix(digest, "sha256:") || len(digest) != len("sha256:")+64 {
+		t.Fatalf("the active effective digest is not recorded: %q", digest)
+	}
+
+	ruleDigest, ruleID, ok := set.Attribution("guardrail_verify_file_read")
+	if !ok || ruleID != "core.test.rule" {
+		t.Fatalf("the rule governing the tool is not attributed: rule=%q ok=%v", ruleID, ok)
+	}
+	if ruleDigest != digest {
+		t.Fatalf("the attribution digest %q is not the active effective digest %q", ruleDigest, digest)
 	}
 }
 

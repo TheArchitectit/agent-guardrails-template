@@ -1,3 +1,4 @@
+// spec: tpl-47-compliance-live-probes
 package mcp
 
 // Spec 06 — the compliance tools must report measurements, not declarations.

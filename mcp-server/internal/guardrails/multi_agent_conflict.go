@@ -1,6 +1,10 @@
+// spec: tpl-46-conflict-resolution
 package guardrails
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
 	"sort"
 	"strings"
 )
@@ -28,39 +32,66 @@ type ConflictResult struct {
 	ResolutionMethod string   `json:"resolution_method"`
 	Escalation       bool     `json:"escalation"`
 	Partial          bool     `json:"partial,omitempty"`
+	// InputDigests binds every input result to the resolution: one
+	// "sha256:<hex>" per agent, computed over the agent id, the output text
+	// and the sorted action set. A resolved output a reviewer cannot tie back
+	// to the inputs it was chosen from is an assertion, not evidence — the
+	// spec's conflict scenario names the input digests explicitly.
+	InputDigests map[string]string `json:"input_digests,omitempty"`
 }
 
 // ResolveConflicts applies the chosen strategy to resolve parallel agent outputs.
 func ResolveConflicts(outputs []AgentOutput, strategy ConflictStrategy) ConflictResult {
+	result := ConflictResult{InputDigests: inputDigests(outputs)}
 	if len(outputs) == 0 {
-		return ConflictResult{
-			Resolved:         true,
-			ResolvedOutput:   "",
-			ResolutionMethod: "none",
-		}
+		result.Resolved = true
+		result.ResolutionMethod = "none"
+		return result
 	}
 	if len(outputs) == 1 {
-		return ConflictResult{
-			Resolved:         true,
-			ResolvedOutput:   outputs[0].Output,
-			ResolutionMethod: "single_source",
-		}
+		result.Resolved = true
+		result.ResolvedOutput = outputs[0].Output
+		result.ResolutionMethod = "single_source"
+		return result
 	}
 
 	switch strategy {
 	case ConflictPriority:
-		return resolveByPriority(outputs)
+		result = resolveByPriority(outputs)
 	case ConflictIntersection:
-		return resolveByIntersection(outputs)
+		result = resolveByIntersection(outputs)
 	case ConflictUnion:
-		return resolveByUnion(outputs)
+		result = resolveByUnion(outputs)
 	case ConflictEscalate:
-		return resolveByEscalation(outputs)
+		result = resolveByEscalation(outputs)
 	case ConflictMajority:
-		return resolveByMajority(outputs)
+		result = resolveByMajority(outputs)
 	default:
-		return resolveByPriority(outputs)
+		result = resolveByPriority(outputs)
 	}
+	result.InputDigests = inputDigests(outputs)
+	return result
+}
+
+// inputDigests returns one content digest per agent output. The digest is
+// deterministic (sorted actions, fixed field order) so two runs over the same
+// inputs agree, and it changes when any input changes — that is what makes it
+// evidence rather than a decorated result. The output text is included, so
+// two agents that produced identical text are still distinguishable by id.
+func inputDigests(outputs []AgentOutput) map[string]string {
+	if len(outputs) == 0 {
+		return nil
+	}
+	out := make(map[string]string, len(outputs))
+	for _, o := range outputs {
+		actions := append([]string(nil), o.Actions...)
+		sort.Strings(actions)
+		h := sha256.New()
+		fmt.Fprintf(h, "agent=%s\noutput=%s\nactions=%s",
+			o.AgentID, o.Output, strings.Join(actions, ","))
+		out[o.AgentID] = "sha256:" + hex.EncodeToString(h.Sum(nil))
+	}
+	return out
 }
 
 func resolveByPriority(outputs []AgentOutput) ConflictResult {
