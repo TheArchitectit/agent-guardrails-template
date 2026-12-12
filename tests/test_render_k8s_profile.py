@@ -1,3 +1,4 @@
+# spec: KUBERNETES-PROFILE-EVIDENCE-01, MCP-SESSION-TOPOLOGY-01
 """Fixture-only checks for the Kubernetes session-topology preflight."""
 
 from copy import deepcopy

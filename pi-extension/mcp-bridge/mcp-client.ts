@@ -1,3 +1,4 @@
+// spec: PI-MCP-SDK-DEVELOPMENT-02
 // The MCP SDK is an OPTIONAL dependency. It MUST be loaded via the subpath
 // entrypoints the published package actually ships. The package root
 // (`@modelcontextprotocol/sdk`) resolves to `./dist/esm/index.js`, which no

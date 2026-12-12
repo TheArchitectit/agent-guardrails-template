@@ -1,3 +1,4 @@
+# spec: IDE-REST-ENDPOINT-01
 """Contract tests for IDE REST defaults and explicit endpoint overrides."""
 
 from __future__ import annotations
