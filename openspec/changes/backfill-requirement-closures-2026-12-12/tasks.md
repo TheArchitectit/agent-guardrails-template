@@ -55,16 +55,17 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
 - [ ] 5.5 Pin ownership: `devgate-pin-ownership` (record-deliverable),
   `audit-proposal-text-integrity` (doc/citation control).
 
-## 6. IDE, Pi, platform skills, Docker pilot, K8s (24 requirements)
+## 6. IDE, Pi, platform skills, Docker pilot, K8s (26 requirements) — 12 bound, 11 WIRED, 3 unbound
 
-- [ ] 6.1 `ide-client-initialization`, `ide-rest-endpoint`,
+- [x] 6.1 `ide-client-initialization`, `ide-rest-endpoint`,
   `jetbrains-plugin-compatibility`, `ide03-jetbrains-runtime`.
-- [ ] 6.2 `pi-mcp-sdk-development`, `pi-package-identity`,
+- [x] 6.2 `pi-mcp-sdk-development`, `pi-package-identity`,
   `platform-skill-file-destinations`.
-- [ ] 6.3 `kubernetes-profile-evidence`, `mcp-session-topology`,
+- [x] 6.3 `kubernetes-profile-evidence`, `mcp-session-topology`,
   `mcp-image-codex-client-acceptance`.
-- [ ] 6.4 `local-docker-compose-pilot` 01-12 except the 2 host-gated `tpl-43`
-  requirements, which stay WIRED/NOT_RUN with their blocker named.
+- [x] 6.4 `local-docker-compose-pilot`: 01/04/05/06 bound to the Compose/launcher
+  contract control; the six PowerShell-runtime clauses WIRED with the host
+  blocker; `tpl-43` WIRED/NOT_RUN (no authorized Windows host).
 
 ## 7. Docs and records (16 requirements)
 

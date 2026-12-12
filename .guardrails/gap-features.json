@@ -89,6 +89,70 @@
     "sha256": "3a55c1f816c186e1619093409b32e0def998349f56614e63213ff4bceec031e3"
    },
    "class": "code"
+  },
+  {
+   "id": "IDE03-JETBRAINS-RUNTIME-01",
+   "implementation": {
+    "path": "ide/jetbrains-plugin/src/main/kotlin/com/guardrail/plugin/GuardrailService.kt",
+    "sha256": "24787e3e0daa9b7736af65328eaa2ec09e244a2bb72b4616c619f332028dd3d1"
+   },
+   "class": "behavior-pending"
+  },
+  {
+   "id": "JETBRAINS-PLUGIN-COMPATIBILITY-01",
+   "implementation": {
+    "path": "ide/jetbrains-plugin/build.gradle.kts",
+    "sha256": "9d2b7ab253758d3edab3f9020d3f86311349576b1a88b6c88c1a327b7ace35a3"
+   },
+   "class": "behavior-pending"
+  },
+  {
+   "id": "LOCAL-DOCKER-COMPOSE-PILOT-02",
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
+   },
+   "class": "behavior-pending"
+  },
+  {
+   "id": "LOCAL-DOCKER-COMPOSE-PILOT-03",
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
+   },
+   "class": "behavior-pending"
+  },
+  {
+   "id": "LOCAL-DOCKER-COMPOSE-PILOT-07",
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
+   },
+   "class": "behavior-pending"
+  },
+  {
+   "id": "LOCAL-DOCKER-COMPOSE-PILOT-09",
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
+   },
+   "class": "behavior-pending"
+  },
+  {
+   "id": "LOCAL-DOCKER-COMPOSE-PILOT-10",
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
+   },
+   "class": "behavior-pending"
+  },
+  {
+   "id": "LOCAL-DOCKER-COMPOSE-PILOT-12",
+   "implementation": {
+    "path": "scripts/start-laptop-pilot.ps1",
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
+   },
+   "class": "behavior-pending"
   }
  ],
  "acceptance": {

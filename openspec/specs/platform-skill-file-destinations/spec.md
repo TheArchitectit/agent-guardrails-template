@@ -25,3 +25,10 @@ The platform skill installer SHALL preserve directory-based destinations for ski
 
 - **WHEN** a skill declares a platform destination directory
 - **THEN** its source file is placed within that directory using the platform's expected relative path
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `PLATFORM-SKILL-FILE-DESTINATIONS-01` (Single-file platform skills install at their declared file path) | **EXERCISED** | `scripts/setup_agents.py` | `tests/test_setup_agents.py` |
+| `PLATFORM-SKILL-FILE-DESTINATIONS-02` (Directory-based destinations remain directories) | **EXERCISED** | `scripts/setup_agents.py` | `tests/test_setup_agents.py` |
