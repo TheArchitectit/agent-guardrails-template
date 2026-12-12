@@ -11,7 +11,7 @@ Ensure semantic content redaction and blocking produce auditable hashed evidence
 ### Requirement: auditable redaction
 <!-- id: SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-01 -->
 
-When policy action is redact, the runtime SHALL remove the offending span before returning content, record a cryptographic digest of the removed span, category, and triggered rule in the evidence envelope, and never store raw sensitive content in the ledger unless explicitly policy-authorized for a restricted vault. If the configured runtime cannot perform span removal or produce the required evidence, policy loading or the decision SHALL fail closed and SHALL NOT report redaction as exercised.
+When policy action is redact, the runtime SHALL remove the offending span before returning content, record a digest of the removed span, category, and triggered rule in the evidence envelope, and SHALL NOT store raw sensitive content in the ledger. A runtime that cannot remove spans or produce that evidence SHALL fail closed and SHALL NOT report redaction as exercised.
 
 #### Scenario: credential redacted from tool output
 

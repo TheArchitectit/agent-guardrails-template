@@ -38,7 +38,7 @@
    "id": "tpl-43-windows-cold-start",
    "implementation": {
     "path": "scripts/start-laptop-pilot.ps1",
-    "sha256": "71e48d32b255e4a4a793a98fe4f2e01806af8ba6044450922dce4cbd1195fc4a"
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
    },
    "class": "code"
   },
@@ -46,7 +46,7 @@
    "id": "tpl-43-windows-engine-startup",
    "implementation": {
     "path": "scripts/start-laptop-pilot.ps1",
-    "sha256": "71e48d32b255e4a4a793a98fe4f2e01806af8ba6044450922dce4cbd1195fc4a"
+    "sha256": "839e01c4e6a404278d4f7ac638b114a8de624f003a481f21c174ad46d4441727"
    },
    "class": "code"
   },
@@ -86,7 +86,7 @@
    "id": "tpl-45-policy-pack-runtime",
    "implementation": {
     "path": "mcp-server/internal/guardrails/policy_pack.go",
-    "sha256": "3a55c1f816c186e1619093409b32e0def998349f56614e63213ff4bceec031e3"
+    "sha256": "def26eee80dc2603c73204c1efeef575fa602c5f15660dea1801568aa6a24057"
    },
    "class": "code"
   },
@@ -157,6 +157,6 @@
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:2ea19657667cad28f20aba759c8a33d8f3ef8a972d85991fdcc730e0385a2164"
+  "sha256": "sha256:dc791ddca1c9e6038e43caafb93a7dacfcbcbc8c165a76918f5765e0000ac9b4"
  }
 }

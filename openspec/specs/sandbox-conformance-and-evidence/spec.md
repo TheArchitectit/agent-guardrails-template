@@ -22,7 +22,7 @@ Each isolation level SHALL be tested against escape fixtures covering filesystem
 ### Requirement: isolation in evidence
 <!-- id: SANDBOX-CONFORMANCE-AND-EVIDENCE-02 -->
 
-Every executed-workload envelope SHALL record declared and actual isolation, enforcing runtime identity/version, measured host capability, and whether containment was observed through that workload's completion. Its signature SHALL cover these fields and outcome. A downstream verifier SHALL validate the signature and field binding before accepting this run-specific claim. Missing, unsigned, or unverifiable fields SHALL NOT support a successful claim.
+Every executed-workload envelope SHALL record declared and actual isolation, enforcing runtime identity/version, measured host capability, and whether containment was observed through the workload's completion, and its signature SHALL cover those fields and the outcome. A verifier SHALL validate that binding before accepting the run-specific claim; missing, unsigned, or unverifiable fields SHALL NOT support a successful claim.
 
 #### Scenario: consumer verifies containment claim
 

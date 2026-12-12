@@ -11,7 +11,7 @@ Bind selected assembly inputs to the runtime checks that exercise them.
 ### Requirement: exact assembly-to-runtime binding
 <!-- id: ASSEMBLY-RUNTIME-EVIDENCE-01 -->
 
-Every runtime conformance claim for an assembled MCP deployment SHALL identify the immutable assembly selection, selected MCP build digest, active policy digest, and runtime profile. Runtime evidence SHALL report the build and policy identities observed by the checks. A passing binding SHALL require exact equality between selected and observed identities; missing or mismatching values SHALL result in incomplete or failed evidence and SHALL NOT be reported as a pass.
+Every runtime conformance claim for an assembled MCP deployment SHALL identify the immutable assembly selection, selected MCP build digest, active policy digest, and runtime profile, and SHALL report the build and policy identities observed by the checks. A passing binding SHALL require exact equality between selected and observed identities; missing or mismatching values SHALL be incomplete or failed, never a pass.
 
 #### Scenario: selected inputs match runtime observation
 

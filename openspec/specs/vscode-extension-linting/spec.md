@@ -9,7 +9,7 @@ Defines project-scoped lint behavior for the VS Code extension package.
 ### Requirement: Lint the VS Code TypeScript source in the package lifecycle
 <!-- id: VSCODE-EXTENSION-LINTING-01 -->
 
-The VS Code extension SHALL provide a package-scoped ESLint configuration recognized by its existing lint script, using the locked ESLint and TypeScript parser/plugin dependencies without adding or upgrading dependencies. The configuration SHALL report parser errors and substantive TypeScript source violations, including unused bindings and explicit `any` types. The existing `npm test` lifecycle SHALL continue to compile, lint, and then execute the activation test.
+The VS Code extension SHALL provide a package-scoped ESLint configuration recognized by its existing lint script, using the locked ESLint and TypeScript parser/plugin dependencies without adding or upgrading them. The configuration SHALL report parser errors and substantive violations, and the existing `npm test` lifecycle SHALL compile, lint, then execute the activation test.
 
 #### Scenario: Normal package test lifecycle
 
