@@ -27,12 +27,12 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
 - [x] 2.3 `provenance-policy-and-conformance` 01-02.
 - [x] 2.4 `provenance-records` 01-03.
 
-## 3. Sandbox / isolation (11 requirements)
+## 3. Sandbox / isolation (11 requirements) — 10 bound, 1 WIRED
 
-- [ ] 3.1 `conformance-and-evidence` 01-02.
-- [ ] 3.2 `isolation-levels` 01-03.
-- [ ] 3.3 `sandbox-conformance-and-evidence` 01-03.
-- [ ] 3.4 `sandbox-isolation-levels` 01-03.
+- [x] 3.1 `conformance-and-evidence` 01-02.
+- [x] 3.2 `isolation-levels` 01-03.
+- [x] 3.3 `sandbox-conformance-and-evidence` 01-03.
+- [x] 3.4 `sandbox-isolation-levels` 01-03.
 
 ## 4. Server, web, auth, control plane (6 requirements)
 

@@ -46,3 +46,11 @@ Any containment mechanism fault SHALL stop the workload, produce an ERROR verdic
 - **GIVEN** a seccomp or mount failure mid-workload
 - **WHEN** the fault occurs
 - **THEN** execution SHALL halt and the run SHALL NOT produce a passing verdict.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `ISOLATION-LEVELS-01` (named levels with capability matrices) | **EXERCISED** | `mcp-server/internal/guardrails/sandbox_capability_matrix.go` | `mcp-server/internal/guardrails/sandbox_capability_matrix_test.go` |
+| `ISOLATION-LEVELS-02` (declared level enforcement) | **EXERCISED** | `mcp-server/internal/guardrails/sandbox.go`, `mcp-server/internal/mcp/tools_sandbox.go` | `mcp-server/internal/mcp/tools_sandbox_test.go`, `mcp-server/internal/guardrails/sandbox_capability_test.go` |
+| `ISOLATION-LEVELS-03` (fail-closed containment) | **EXERCISED** | `mcp-server/internal/guardrails/sandbox.go`, `mcp-server/internal/guardrails/sandbox_conformance.go` | `mcp-server/internal/guardrails/sandbox_test.go`, `mcp-server/internal/guardrails/sandbox_runtime_conformance_test.go` |

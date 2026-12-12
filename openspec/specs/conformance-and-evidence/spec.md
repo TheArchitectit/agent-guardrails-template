@@ -29,3 +29,10 @@ Every evidence envelope SHALL carry the workload's isolation level and the enfor
 - **GIVEN** an envelope without isolation level
 - **WHEN** validated
 - **THEN** it SHALL be rejected.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `CONFORMANCE-AND-EVIDENCE-01` (escape-fixture conformance) | **EXERCISED** | `mcp-server/internal/guardrails/sandbox_conformance.go` | `mcp-server/internal/guardrails/sandbox_conformance_test.go`, `scripts/test_check_runner_isolation.py` |
+| `CONFORMANCE-AND-EVIDENCE-02` (isolation in evidence) | **EXERCISED** | `mcp-server/internal/guardrails/sandbox.go`, `mcp-server/internal/guardrails/sandbox_capability.go` | `mcp-server/internal/guardrails/sandbox_runtime_conformance_test.go`, `mcp-server/internal/mcp/tools_sandbox_test.go` |
