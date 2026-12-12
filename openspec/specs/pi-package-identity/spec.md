@@ -19,3 +19,9 @@ The Pi package manifest, README installation commands, and installer help SHALL 
 - **GIVEN** `install.mjs --help` runs with a temporary home directory
 - **WHEN** the help text is compared with package metadata
 - **THEN** the package identity matches and no files are installed or removed
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `PI-PACKAGE-IDENTITY-01` (Pi install instructions identify the published package) | **EXERCISED** | `pi-extension/package.json`, `pi-extension/install.mjs`, `pi-extension/README.md` | `pi-extension/tests/package-identity.test.ts` |

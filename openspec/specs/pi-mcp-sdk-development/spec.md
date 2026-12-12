@@ -23,3 +23,9 @@ When the MCP SDK is absent from a production installation, the Pi extension SHAL
 - **GIVEN** a packed production install contains no MCP SDK
 - **WHEN** the extension loads its standalone tools and checks bridge availability
 - **THEN** standalone loading succeeds and the bridge is reported unavailable
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `PI-MCP-SDK-DEVELOPMENT-02` (The MCP bridge remains optional at runtime) | **EXERCISED** | `pi-extension/mcp-bridge/mcp-client.ts`, `pi-extension/package.json` | `pi-extension/mcp-bridge/mcp-client-optional.test.ts` |

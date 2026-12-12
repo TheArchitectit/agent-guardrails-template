@@ -19,3 +19,9 @@ The VS Code extension SHALL initialize its client from workspace settings and ex
 - **GIVEN** the activation request has initialized configuration but the stubbed server is unreachable
 - **WHEN** the connection check completes
 - **THEN** the extension reports disconnected and remains activated without an uninitialized-config error
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `IDE-CLIENT-INITIALIZATION-01` (Initialize VS Code configuration before requests) | **EXERCISED** | `ide/vscode-extension/src/extension.ts` | `tests/test_vscode_extension_initialization.py` |
