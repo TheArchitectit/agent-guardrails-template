@@ -1,3 +1,4 @@
+// spec: EVIDENCE-AND-CONFORMANCE-01, PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-01, PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-04
 package mcp
 
 // Spec 15 (secure-cross-product-method) request-path wiring.

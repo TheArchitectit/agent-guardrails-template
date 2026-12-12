@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+# spec: TEAM-CLI-OUTPUT-CONTRACT-01
 # Regression test for FAILURE-ID: FAIL-7f20d921
 # Bug: status JSON was forwarded to a backend that rejected it; query and
 # history JSON serializers were unreachable; and unsupported JSON output could

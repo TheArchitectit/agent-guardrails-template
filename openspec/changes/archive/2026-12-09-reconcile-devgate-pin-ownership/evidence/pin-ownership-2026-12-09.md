@@ -1,3 +1,4 @@
+<!-- spec: DEVGATE-PIN-OWNERSHIP-01, DEVGATE-PIN-OWNERSHIP-02 -->
 # TPL-37 — DevGate pin ownership + clean-fetch evidence (2026-12-09)
 
 **Recorded:** 2026-12-09 (the lead, direct) · **Package:**

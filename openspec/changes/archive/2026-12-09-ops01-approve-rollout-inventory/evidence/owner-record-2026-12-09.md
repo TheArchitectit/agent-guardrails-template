@@ -1,3 +1,4 @@
+<!-- spec: ROLLOUT-INVENTORY-AND-OWNERSHIP-01 -->
 # ops01 — the owner record (2026-12-09)
 
 **Recorded:** 2026-12-09 (the lead, direct) · **Verdict:** GAPS-REMAIN →

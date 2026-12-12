@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: KUBERNETES-PROFILE-EVIDENCE-01, MCP-SESSION-TOPOLOGY-01
 """Render and preflight the repository Kubernetes deployment profiles.
 
 This command only renders YAML and validates the rendered objects. It never

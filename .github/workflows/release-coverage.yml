@@ -1,3 +1,4 @@
+# spec: RELEASE-METADATA-DELIVERY-01
 # A version-truth check alone permits years of unreleased main history. This
 # gate requires HEAD itself to be the annotated release named by VERSION, with
 # changelog notes. The tag-triggered Release Published workflow then publishes

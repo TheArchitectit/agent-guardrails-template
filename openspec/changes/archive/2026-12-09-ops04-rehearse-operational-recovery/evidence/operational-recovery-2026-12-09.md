@@ -1,3 +1,4 @@
+<!-- spec: OPERATIONAL-RECOVERY-REHEARSAL-01 -->
 # ops04 — operational recovery rehearsal (2026-12-09)
 
 **Executed:** 2026-12-09 (the lead, direct) · **Host:** ai04 (the isolated

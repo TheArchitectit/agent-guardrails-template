@@ -1,3 +1,4 @@
+<!-- spec: ORGANIZATION-SCOPED-DOCUMENT-ACCESS-01 -->
 # TPL-54 source inventory and bounded evidence
 
 ## Source revision and scope

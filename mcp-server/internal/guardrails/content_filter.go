@@ -1,3 +1,4 @@
+// spec: CATEGORIES-AND-ACTIONS-02, CATEGORIES-AND-ACTIONS-03, EVIDENCE-AND-CONFORMANCE-04, SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-02, SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-03, SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-01
 // Package guardrails provides semantic content filtering for the MCP server.
 //
 // This module implements Spec 02: Semantic Content Filtering — a multi-classifier
