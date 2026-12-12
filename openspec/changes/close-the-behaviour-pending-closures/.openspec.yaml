@@ -1,0 +1,5 @@
+# The requirement text is unchanged: this change closes four existing
+# requirements' closure cells (EXERCISED) and records four absences.
+schema: spec-driven
+created: 2026-12-12
+skip_specs: true

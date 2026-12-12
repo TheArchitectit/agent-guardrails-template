@@ -87,14 +87,36 @@ func writeTrustFile(t *testing.T, dir string, pub ed25519.PublicKey, mode os.Fil
   ]
 }`, evidence.KeyIDFor(pub), base64.StdEncoding.EncodeToString(pub), extra)
 	path := filepath.Join(dir, "trusted-keys.json")
-	if err := os.WriteFile(path, []byte(doc), mode); err != nil {
-		t.Fatalf("write trust file: %v", err)
-	}
-	// WriteFile honours umask; force the mode the test intends.
-	if err := os.Chmod(path, mode); err != nil {
-		t.Fatalf("chmod trust file: %v", err)
-	}
+	writeFixtureMode(t, path, []byte(doc), mode)
 	return path
+}
+
+// writeFixtureMode writes a fixture with EXACTLY mode, independent of the
+// process umask (TEST-FIXTURE-PERMISSIONS-01).
+//
+// os.WriteFile applies the umask to its perm argument, so a fixture that asks
+// for 0640 is created 0600 whenever the test runs under umask 0077 - and the
+// rejection path that fixture exists for (a group-readable secret must be
+// refused) is then never exercised, while the test still passes. The explicit
+// Chmod is what makes the mode the test intends, not a side effect of the
+// environment the test happens to run in.
+func writeFixtureMode(t *testing.T, path string, body []byte, mode os.FileMode) {
+	t.Helper()
+	if err := os.WriteFile(path, body, mode); err != nil {
+		t.Fatalf("write fixture %s: %v", path, err)
+	}
+	if err := os.Chmod(path, mode); err != nil {
+		t.Fatalf("chmod fixture %s to %#o: %v", path, mode, err)
+	}
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatalf("stat fixture %s: %v", path, err)
+	}
+	if info.Mode().Perm() != mode.Perm() {
+		t.Fatalf("fixture %s has mode %#o after creation, not the intended %#o; the "+
+			"process umask decided the fixture instead of the test",
+			path, info.Mode().Perm(), mode.Perm())
+	}
 }
 
 func writeSignature(t *testing.T, dir, packRel string, priv ed25519.PrivateKey, raw []byte) {

@@ -64,6 +64,12 @@ type SandboxRuntimeRecord struct {
 	WorkloadResult string `json:"workload_result"`
 	// RecordedAt is the record time.
 	RecordedAt time.Time `json:"recorded_at"`
+	// EvidenceClass is the ONLY class a capability check may carry
+	// (SANDBOX-CONFORMANCE-AND-EVIDENCE-03): safe-capability-check-only.
+	EvidenceClass string `json:"evidence_class"`
+	// EscapeResistanceEstablished is always false. It exists so a consumer
+	// sees the negative stated rather than inferred from a missing field.
+	EscapeResistanceEstablished bool `json:"escape_resistance_established"`
 }
 
 // ObservedIsolationLevel reports the highest level the measured capability
@@ -128,6 +134,10 @@ func RunSandboxCapabilityCheck(ctx context.Context, mgr *SandboxManager, configu
 		DeniedReason:       deniedReason,
 		WorkloadResult:     workloadResult,
 		RecordedAt:         time.Now().UTC(),
+		EvidenceClass:      EvidenceClassCapabilityCheck,
+		// Never true: the permitted/denied pair is behavior, not escape
+		// resistance (AssertEscapeResistance refuses the claim).
+		EscapeResistanceEstablished: false,
 	}
 }
 

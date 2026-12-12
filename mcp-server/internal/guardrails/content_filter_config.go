@@ -51,6 +51,11 @@ type ContentFilterConfig struct {
 	// no span-removal support, so a redact selection fails closed (load seam
 	// when loaded from file; decision seam at RedactContent time).
 	Redaction []RedactionRuleConfig `yaml:"redaction"`
+	// Categories declares the categories the bundle adds or tunes, each with
+	// its action set, corpus reference and failure-mode statement
+	// (CATEGORIES-AND-ACTIONS-01). A declaration missing any of the three is
+	// refused at load, naming the missing fields.
+	Categories []CategoryDeclaration `yaml:"categories" json:"categories,omitempty"`
 }
 
 // BackendConfig holds configuration for individual classifier backends.
@@ -169,6 +174,15 @@ func (c *ContentFilterConfig) Validate() error {
 			}
 		}
 	}
+	// A declared category must be reviewable: an action set, a corpus
+	// reference and a failure-mode statement, and a rule may only select an
+	// action the declaration allows (CATEGORIES-AND-ACTIONS-01).
+	if err := validateCategoryDeclarations(c.Categories); err != nil {
+		return err
+	}
+	if err := validateDeclarationsAgainstPolicies(c.Categories, c.Policies); err != nil {
+		return err
+	}
 	// Redaction support is declared, not assumed (RUN-05): the rule set must
 	// be well-formed, and every redact selection must have span-removal
 	// support declared for its category or the config is refused at load.
@@ -220,6 +234,7 @@ type contentFilterSectionYAML struct {
 	Policies      []PolicyRule          `yaml:"policies"`
 	FailPolicy    string                `yaml:"fail_policy"`
 	Redaction     []RedactionRuleConfig `yaml:"redaction"`
+	Categories    []CategoryDeclaration `yaml:"categories"`
 }
 
 type backendConfigYAML struct {
@@ -366,6 +381,9 @@ func LoadContentConfig(path string) (*ContentFilterConfig, error) {
 	}
 	if section.Redaction != nil {
 		cfg.Redaction = section.Redaction
+	}
+	if section.Categories != nil {
+		cfg.Categories = section.Categories
 	}
 
 	if err := cfg.Validate(); err != nil {
