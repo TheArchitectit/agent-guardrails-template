@@ -40,5 +40,5 @@ A multi-agent conflict-resolution claim SHALL be tied to the actual registry/req
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `tpl-46-chain-enforcement` (Multi-agent safety-chain selection is evidenced at the MCP b) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md` | — |
-| `tpl-46-conflict-resolution` (Conflict resolution evidence identifies the applied strategy) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/evidence/multi-agent-enforcement-2026-12-09.md` | — |
+| `tpl-46-chain-enforcement` (Multi-agent safety-chain selection is evidenced at the MCP b) | **EXERCISED** | `mcp-server/internal/guardrails/multi_agent.go` | `mcp-server/internal/guardrails/safety_chain_file_test.go`, `mcp-server/internal/mcp/tools_multi_agent_test.go` |
+| `tpl-46-conflict-resolution` (Conflict resolution evidence identifies the applied strategy) | **EXERCISED** | `mcp-server/internal/guardrails/multi_agent_conflict.go` | `mcp-server/internal/mcp/tools_multi_agent_test.go`, `mcp-server/internal/guardrails/multi_agent_findings_test.go` |

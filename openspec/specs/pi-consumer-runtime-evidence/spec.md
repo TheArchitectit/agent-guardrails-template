@@ -40,5 +40,5 @@ Pi output-validation evidence SHALL distinguish content removal from warning or 
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `tpl-44-pi-mediation` (Pi consumer decisions are evidenced at the event boundary) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md` | — |
-| `tpl-44-pi-output` (Pi output validation reports its actual redaction effect) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/evidence/consumer-runtime-2026-12-09.md` | — |
+| `tpl-44-pi-mediation` (Pi consumer decisions are evidenced at the event boundary) | **EXERCISED** | `pi-extension/index.ts` | `pi-extension/tests/tpl44-consumer-runtime.test.ts` |
+| `tpl-44-pi-output` (Pi output validation reports its actual redaction effect) | **EXERCISED** | `pi-extension/output-validator/validator.ts` | `pi-extension/tests/tpl44-consumer-runtime.test.ts` |

@@ -31,4 +31,4 @@ A policy-pack acceptance claim SHALL distinguish manager candidate atomicity fro
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `tpl-45-policy-pack-runtime` (Runtime evidence binds policy-pack trust and activation) | **WIRED** | `openspec/changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/evidence/policy-pack-activation-2026-12-09.md` | — |
+| `tpl-45-policy-pack-runtime` (Runtime evidence binds policy-pack trust and activation) | **EXERCISED** | `mcp-server/internal/guardrails/policy_pack.go` | `mcp-server/internal/guardrails/tpl45_activation_test.go` |
