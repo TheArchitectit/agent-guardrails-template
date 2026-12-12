@@ -138,7 +138,7 @@ These directories contain proposals still outside the archive. Directory placeme
 
 ## Archived changes
 
-**66 archived changes**
+**67 archived changes**
 
 Archives preserve the recorded proposals and their historical evidence. Archive placement does not independently prove production acceptance.
 
@@ -178,34 +178,37 @@ Archives preserve the recorded proposals and their historical evidence. Archive 
 - [2026-11-26-package-team-cli-python-backend](changes/archive/2026-11-26-package-team-cli-python-backend/proposal.md)
 - [2026-11-26-pkg02-align-pi-package-name](changes/archive/2026-11-26-pkg02-align-pi-package-name/proposal.md)
 - [2026-11-26-tpl55-reconcile-audit-work-item-identifiers](changes/archive/2026-11-26-tpl55-reconcile-audit-work-item-identifiers/proposal.md)
-- [2026-12-02-release-tpl35-publish-approved-main](changes/archive/2026-12-02-release-tpl35-publish-approved-main/proposal.md) · [tasks](changes/archive/2026-12-02-release-tpl35-publish-approved-main/tasks.md) · [evidence](changes/archive/2026-12-02-release-tpl35-publish-approved-main/evidence.md)
+- [2026-12-02-release-tpl35-publish-approved-main](changes/archive/2026-12-02-release-tpl35-publish-approved-main/proposal.md)
 - [2026-12-04-ide03-jetbrains-runtime-followup](changes/archive/2026-12-04-ide03-jetbrains-runtime-followup/proposal.md)
 - [2026-12-04-reconcile-team-cli-output-contract](changes/archive/2026-12-04-reconcile-team-cli-output-contract/proposal.md)
 - [2026-12-04-tpl52-enforce-optional-surface-authorization](changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/proposal.md)
 - [2026-12-07-digest-followups](changes/archive/2026-12-07-digest-followups/proposal.md)
+- [2026-12-09-assess-business-readiness](changes/archive/2026-12-09-assess-business-readiness/proposal.md)
 - [2026-12-09-audit-javascript-dev-dependencies](changes/archive/2026-12-09-audit-javascript-dev-dependencies/proposal.md)
-- [2026-12-09-qualify-ci-environment-and-mcp-client](changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/proposal.md)
-- [2026-12-09-tpl43-windows-cold-start-acceptance](changes/archive/2026-12-09-tpl43-windows-cold-start-acceptance/proposal.md)
+- [2026-12-09-bind-assembly-to-runtime-evidence](changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/proposal.md)
+- [2026-12-09-bind-decision-evidence-context](changes/archive/2026-12-09-bind-decision-evidence-context/proposal.md)
+- [2026-12-09-dep01-render-kubernetes-profile](changes/archive/2026-12-09-dep01-render-kubernetes-profile/proposal.md)
+- [2026-12-09-dep02-reconcile-production-guide](changes/archive/2026-12-09-dep02-reconcile-production-guide/proposal.md)
+- [2026-12-09-implement-semantic-redaction-evidence](changes/archive/2026-12-09-implement-semantic-redaction-evidence/proposal.md)
 - [2026-12-09-ops01-approve-rollout-inventory](changes/archive/2026-12-09-ops01-approve-rollout-inventory/proposal.md)
 - [2026-12-09-ops02-verify-external-consumer](changes/archive/2026-12-09-ops02-verify-external-consumer/proposal.md)
-- [2026-12-09-tpl54-qualify-organization-scoped-documents](changes/archive/2026-12-09-tpl54-qualify-organization-scoped-documents/proposal.md)
+- [2026-12-09-ops03-verify-multi-instance-revocation](changes/archive/2026-12-09-ops03-verify-multi-instance-revocation/proposal.md)
+- [2026-12-09-ops04-rehearse-operational-recovery](changes/archive/2026-12-09-ops04-rehearse-operational-recovery/proposal.md)
+- [2026-12-09-qualify-ci-environment-and-mcp-client](changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/proposal.md)
+- [2026-12-09-qualify-jetbrains-plugin-compatibility](changes/archive/2026-12-09-qualify-jetbrains-plugin-compatibility/proposal.md)
 - [2026-12-09-reconcile-devgate-pin-ownership](changes/archive/2026-12-09-reconcile-devgate-pin-ownership/proposal.md)
-- [2026-12-09-tpl53-qualify-mcp-session-topology](changes/archive/2026-12-09-tpl53-qualify-mcp-session-topology/proposal.md)
+- [2026-12-09-release-gate-conformance-reports](changes/archive/2026-12-09-release-gate-conformance-reports/proposal.md)
+- [2026-12-09-tpl43-windows-cold-start-acceptance](changes/archive/2026-12-09-tpl43-windows-cold-start-acceptance/proposal.md)
 - [2026-12-09-tpl44-pi-consumer-runtime-evidence](changes/archive/2026-12-09-tpl44-pi-consumer-runtime-evidence/proposal.md)
 - [2026-12-09-tpl45-policy-pack-activation-evidence](changes/archive/2026-12-09-tpl45-policy-pack-activation-evidence/proposal.md)
 - [2026-12-09-tpl46-multi-agent-enforcement-evidence](changes/archive/2026-12-09-tpl46-multi-agent-enforcement-evidence/proposal.md)
 - [2026-12-09-tpl47-compliance-live-probe-evidence](changes/archive/2026-12-09-tpl47-compliance-live-probe-evidence/proposal.md)
+- [2026-12-09-tpl53-qualify-mcp-session-topology](changes/archive/2026-12-09-tpl53-qualify-mcp-session-topology/proposal.md)
+- [2026-12-09-tpl54-qualify-organization-scoped-documents](changes/archive/2026-12-09-tpl54-qualify-organization-scoped-documents/proposal.md)
 - [2026-12-09-trace-action-and-ingress-boundaries](changes/archive/2026-12-09-trace-action-and-ingress-boundaries/proposal.md)
-- [2026-12-09-bind-decision-evidence-context](changes/archive/2026-12-09-bind-decision-evidence-context/proposal.md)
-- [2026-12-09-verify-semantic-conformance-evidence](changes/archive/2026-12-09-verify-semantic-conformance-evidence/proposal.md)
-- [2026-12-09-bind-assembly-to-runtime-evidence](changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/proposal.md)
 - [2026-12-09-verify-sandbox-runtime-conformance](changes/archive/2026-12-09-verify-sandbox-runtime-conformance/proposal.md)
-- [2026-12-09-ops03-verify-multi-instance-revocation](changes/archive/2026-12-09-ops03-verify-multi-instance-revocation/proposal.md)
-- [2026-12-09-ops04-rehearse-operational-recovery](changes/archive/2026-12-09-ops04-rehearse-operational-recovery/proposal.md)
-- [2026-12-09-dep01-render-kubernetes-profile](changes/archive/2026-12-09-dep01-render-kubernetes-profile/proposal.md)
-- [2026-12-09-dep02-reconcile-production-guide](changes/archive/2026-12-09-dep02-reconcile-production-guide/proposal.md)
-- [2026-12-09-qualify-jetbrains-plugin-compatibility](changes/archive/2026-12-09-qualify-jetbrains-plugin-compatibility/proposal.md)
-- [2026-12-09-assess-business-readiness](changes/archive/2026-12-09-assess-business-readiness/proposal.md)
+- [2026-12-09-verify-semantic-conformance-evidence](changes/archive/2026-12-09-verify-semantic-conformance-evidence/proposal.md)
+- [2026-12-10-realize-agt-evidence-records](changes/archive/2026-12-10-realize-agt-evidence-records/proposal.md)
 
 ## Audit records
 

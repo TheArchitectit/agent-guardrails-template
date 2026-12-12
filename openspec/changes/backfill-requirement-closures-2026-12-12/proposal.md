@@ -39,7 +39,7 @@ the row cites the marker commit):
 - **NOT_RUN** — nothing backs the requirement. Left without a closure cell so
   the audit keeps reporting it.
 
-Procedure §4 classification is encoded in `.guardrails/gap-features.json` for
+Procedure Sec.4 classification is encoded in `.guardrails/gap-features.json` for
 the requirements whose deliverable is a document or a record
 (`doc-deliverable` / `record-deliverable`); a code requirement never earns a
 binding from prose.
