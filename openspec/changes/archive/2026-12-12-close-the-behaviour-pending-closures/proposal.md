@@ -59,9 +59,13 @@ tests named.
 - The thirteen host-gated requirements (Windows pilot, tpl-43, JetBrains,
   Docker/Codex) stay WIRED with their blockers named in the cells. A host this
   fleet does not have is not a test.
-- The four requirements with a recorded absence stay unproven. Their absences
-  are recorded in `.guardrails/gap-features.json`; a recorded absence is not a
-  proof.
+- The four requirements with no artifact stay unproven. Their absences are
+  recorded in `.guardrails/openspec-gate-debt.json` (the proof-gate ratchet's
+  accepted ids) and in their closure cells; a recorded absence is not a proof.
+  They are deliberately NOT in `.guardrails/gap-features.json`: that manifest is
+  the PROOF surface and `seal-gap-acceptance.py` refuses one carrying a recorded
+  absence, so placing them there would drop nineteen gap proofs to report four
+  absences.
 
 ## Impact
 

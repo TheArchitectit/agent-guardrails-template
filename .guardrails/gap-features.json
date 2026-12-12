@@ -1,6 +1,6 @@
 {
  "schema": "devgate.gap-features/v1",
- "note": "The AGT proof surfaces after the 2026-12-11 claim-vs-tree pass: the eleven implementation entries pin the deliverables the Sec. 4 classification names. The three business-readiness entries are RECORD-DELIVERABLEs (the assessment record family is the product); the eight behaviour entries pin the code that implements them, each carrying a spec: marker and bound to the tests in its closure cell. The tpl-43 launcher pair stays WIRED: the separate-host Windows acceptance is host-gated and NOT_RUN. Zero recorded absences remain.",
+ "note": "The AGT proof surfaces after the 2026-12-12 overnight pass: the eleven implementation entries pin the deliverables the Sec. 4 classification names. The three business-readiness entries are RECORD-DELIVERABLEs (the assessment record family is the product); the eight behaviour entries pin the code that implements them, each carrying a spec: marker and bound to the tests in its closure cell. The tpl-43 launcher pair stays WIRED: the separate-host Windows acceptance is host-gated and NOT_RUN. The four requirements with no artifact (external-consumer-verification-01, organization-scoped-document-access-01, rollout-inventory-and-ownership-01, openspec-catalog-identity-02) are recorded as ABSENCES in .guardrails/openspec-gate-debt.json (proof-gate accepted_ids) and in their closure cells, never as proofs: a recorded absence is not a proof.",
  "features": [
   {
    "id": "doc-business-readiness-01",

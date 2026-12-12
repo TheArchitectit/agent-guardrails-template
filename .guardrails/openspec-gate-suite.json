@@ -274,12 +274,14 @@
   "scripts_note": "The shipped bytes are pinned by CHECKSUMS.sha256 (scripts/gen-checksums.py), not by a second digest map in this manifest; regeneration rewrites that manifest.",
   "bundled_data": [
    ".guardrails/prevention-rules/pattern-rules.schema.json",
-   "templates/silent-success-rules.default.json",
    "hub/__init__.py",
-   "hub/safe_redirects.py",
    "hub/coherence/__init__.py",
    "hub/coherence/canon.py",
-   "hub/coherence/verification.py"
+   "hub/coherence/evidence.py",
+   "hub/coherence/result.py",
+   "hub/coherence/verification.py",
+   "hub/safe_redirects.py",
+   "templates/silent-success-rules.default.json"
   ]
  }
 }

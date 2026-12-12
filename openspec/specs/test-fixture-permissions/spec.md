@@ -41,5 +41,5 @@ files.
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
-| `TEST-FIXTURE-PERMISSIONS-01` (permission test fixtures have deterministic modes) | **WIRED** | `mcp-server/internal/guardrails/policy_signature_test.go` | the fixture that needs a fixed mode forces it with an explicit Chmod; no control runs a fixture under a restrictive umask and asserts the intended mode, which is what this requirement demands (BEHAVIOR-PENDING on a test-only control) |
+| `TEST-FIXTURE-PERMISSIONS-01` (permission test fixtures have deterministic modes) | **EXERCISED** | `mcp-server/internal/guardrails/policy_signature_test.go` (`writeFixtureMode`) | `mcp-server/internal/guardrails/fixture_mode_umask_test.go` — a group-readable 0640 fixture keeps its mode under umask 0077 and 0022, the production reader (`secretfile.Read`) rejects it under both, and the result is identical across the two umasks; removing the explicit Chmod turns the control red |
 | `TEST-FIXTURE-PERMISSIONS-02` (production secret mode checks remain restrictive) | **EXERCISED** | `mcp-server/internal/secretfile/secretfile.go` | `mcp-server/internal/secretfile/secretfile_test.go` |
