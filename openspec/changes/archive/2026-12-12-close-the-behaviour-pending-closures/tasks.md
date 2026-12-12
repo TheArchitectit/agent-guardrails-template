@@ -48,13 +48,16 @@ commit the rows cite), then the closure cell + ledger row + sealed bundle.
 
 ## 5. Close the cells
 
-- [ ] 5.1 Four closure cells -> EXERCISED with their tests named; four ledger
+- [x] 5.1 Four closure cells -> EXERCISED with their tests named; four ledger
   rows (opened `4514ddb`, landed = the marker commit) with sealed bundles.
 - [x] 5.2 `control-plane.manifest.json`: content-filter 1.1.2 and
   sandbox-isolation 1.0.7 digests recomputed over the new source paths.
-- [x] 5.3 Record the four absences in `.guardrails/gap-features.json` (a
-  recorded absence, never a proof).
-- [ ] 5.4 Regenerate, archive, `openspec validate --all --strict`,
-  `spec_state_gate --repo .` OK, completion red 21 -> 17 (the thirteen
+- [x] 5.3 Record the four absences in `.guardrails/openspec-gate-debt.json`
+  (the proof-gate ratchet's accepted ids) and in their cells; they are NOT in
+  `gap-features.json` because the acceptance seal refuses a proof surface that
+  carries an absence (measured: it dropped 19 gap proofs and reported 17
+  unproven, so the entry was reverted).
+- [x] 5.4 Regenerate, archive, `openspec validate --all --strict`,
+  `spec_state_gate --repo .` OK, completion red 21 -> 17 measured; ratchet baseline moved to 17 (the thirteen
   host-gated stay WIRED with their blockers named; the ratchet baseline moves
   with the measurement).

@@ -1,0 +1,1 @@
+{"command":"cd mcp-server && go test ./internal/guardrails ./internal/mcp ./internal/secretfile -count=1","head":"11b7016","ran_at":"2026-12-12T07:20:35Z","result":"passed","tool":"go 1.23.4"}

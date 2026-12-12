@@ -21,15 +21,15 @@
    "owner": "release-process"
   },
   "completion-audit": {
-   "reason": "the completion red is the proof backfill's remaining debt (host-gated requirements with no verification named, plus the behaviour-pending halves). It may SHRINK, never grow.",
+   "reason": "the completion red is the proof backfill's remaining debt: thirteen host-gated requirements (Windows pilot x6, tpl-43 x2, JetBrains x2, Docker/Codex x3) whose cells name their blocker, and the four recorded absences. It may SHRINK, never grow.",
    "owner": "proof-backfill",
    "ratchet": {
     "metric": "TEST-MISSING + SCENARIO-UNBOUND",
-    "baseline": 21
+    "baseline": 17
    }
   },
   "proof-gate": {
-   "reason": "four requirements have no artifact at all; the gap manifest may record an absence but a recorded absence is not a proof, so the proof gate stays red by design until code (or an owner decision demoting the requirement) lands.",
+   "reason": "four requirements have no artifact at all. They are recorded as absences in THIS file (accepted_ids) and in their closure cells, never as proofs: a recorded absence is not a proof, so the proof gate stays red by design until code (or an owner decision demoting the requirement) lands. They are NOT added to .guardrails/gap-features.json: that manifest is the PROOF surface, and seal-gap-acceptance.py refuses a manifest carrying a recorded absence - adding one there would trade four honest reds for seventeen.",
    "owner": "proof-backfill",
    "ratchet": {
     "accepted_ids": [
