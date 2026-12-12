@@ -24,4 +24,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `A rollout` | **NOT_RUN** | No approved inventory recorded | Pending: owner-agreed schema and approved pilot inventory in the private system (tasks 1–3); repo carries redacted references only |
+| `A rollout` | **NOT_RUN** | No approved inventory recorded | Pending: owner-agreed schema and approved pilot inventory in the private system (tasks 1–3); repo carries redacted references only. Clears with: an approved inventory naming consumers, topology, supported profile, data/network boundaries, applicable controls and the accountable service/control/operations owners. Owner: Platform operations (`OPS-01`); the inventory itself lives with the rollout owner, never in this repo. |

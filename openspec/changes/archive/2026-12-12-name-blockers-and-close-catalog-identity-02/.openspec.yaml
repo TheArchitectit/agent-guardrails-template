@@ -1,0 +1,7 @@
+schema: spec-driven
+created: 2026-12-13
+# This batch changes no requirement text. It binds an existing requirement to a
+# control (the closure cell, the ledger row and the sealed bundle are the work),
+# and completes the blocker cells the completion audit reads. A delta here would
+# restate requirements that did not change.
+skip_specs: true

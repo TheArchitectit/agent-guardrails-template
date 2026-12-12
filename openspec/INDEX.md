@@ -16,7 +16,7 @@
 > in the consuming game repo) and stays DEFERRED until that repo builds it —
 > it is not closed by relabelling the line.
 
-**69 specs** — CLOSED 60 · DEFERRED 0 · UNPROVEN 1 · PARTIAL 2 · OPEN 6 · UNKNOWN 0
+**69 specs** — CLOSED 60 · DEFERRED 0 · UNPROVEN 2 · PARTIAL 1 · OPEN 6 · UNKNOWN 0
 
 Browse the [capability catalog](#capability-catalog), [active changes](#active-changes),
 and [archived changes](#archived-changes) below.
@@ -59,7 +59,7 @@ and [archived changes](#archived-changes) below.
 | [`multi-instance-revocation-evidence/spec.md`](specs/multi-instance-revocation-evidence/spec.md) | Multi instance revocation evidence | **CLOSED** | Status: CLOSED (EXERCISED 1) |
 | [`numbered-design-status-evidence/spec.md`](specs/numbered-design-status-evidence/spec.md) | Numbered design status evidence | **CLOSED** | Status: CLOSED (EXERCISED 1) |
 | [`openspec-archive-provenance/spec.md`](specs/openspec-archive-provenance/spec.md) | Openspec archive provenance | **CLOSED** | Status: CLOSED (EXERCISED 1) |
-| [`openspec-catalog-identity/spec.md`](specs/openspec-catalog-identity/spec.md) | Openspec catalog identity | **PARTIAL** | EXERCISED 1 of 2 |
+| [`openspec-catalog-identity/spec.md`](specs/openspec-catalog-identity/spec.md) | Openspec catalog identity | **UNPROVEN** | UNPROVEN — 1 of 2 requirement(s) lack a proving ledger row |
 | [`openspec-strict-validation/spec.md`](specs/openspec-strict-validation/spec.md) | Openspec strict validation | **CLOSED** | Status: CLOSED (EXERCISED 1) |
 | [`operational-recovery-rehearsal/spec.md`](specs/operational-recovery-rehearsal/spec.md) | Operational recovery rehearsal | **CLOSED** | Status: CLOSED (EXERCISED 1) |
 | [`optional-mcp-surface-authorization/spec.md`](specs/optional-mcp-surface-authorization/spec.md) | Optional mcp surface authorization | **CLOSED** | Status: CLOSED (EXERCISED 1) |
@@ -149,7 +149,7 @@ Every published capability and requirement is linked to its canonical specificat
 | [Multi instance revocation evidence](specs/multi-instance-revocation-evidence/spec.md) (`multi-instance-revocation-evidence`) | [`MULTI-INSTANCE-REVOCATION-EVIDENCE-01`](specs/multi-instance-revocation-evidence/spec.md#requirement-for-a-rollout-with-multiple-service-instances-credential-revocation) | **CLOSED** | Pending |
 | [Numbered design status evidence](specs/numbered-design-status-evidence/spec.md) (`numbered-design-status-evidence`) | [`NUMBERED-DESIGN-STATUS-EVIDENCE-01`](specs/numbered-design-status-evidence/spec.md#requirement-reconciled-claims-retain-dates-and-evidence) | **CLOSED** | Pending |
 | [Openspec archive provenance](specs/openspec-archive-provenance/spec.md) (`openspec-archive-provenance`) | [`OPENSPEC-ARCHIVE-PROVENANCE-01`](specs/openspec-archive-provenance/spec.md#requirement-archive-manifest-matches-package-outputs) | **CLOSED** | Pending |
-| [Openspec catalog identity](specs/openspec-catalog-identity/spec.md) (`openspec-catalog-identity`) | [`OPENSPEC-CATALOG-IDENTITY-01`](specs/openspec-catalog-identity/spec.md#requirement-catalog-lists-spec-files-by-unique-path), [`OPENSPEC-CATALOG-IDENTITY-02`](specs/openspec-catalog-identity/spec.md#requirement-template-audit-work-item-identifiers-are-unique) | **PARTIAL** | Pending |
+| [Openspec catalog identity](specs/openspec-catalog-identity/spec.md) (`openspec-catalog-identity`) | [`OPENSPEC-CATALOG-IDENTITY-01`](specs/openspec-catalog-identity/spec.md#requirement-catalog-lists-spec-files-by-unique-path), [`OPENSPEC-CATALOG-IDENTITY-02`](specs/openspec-catalog-identity/spec.md#requirement-template-audit-work-item-identifiers-are-unique) | **UNPROVEN** | Pending |
 | [Openspec strict validation](specs/openspec-strict-validation/spec.md) (`openspec-strict-validation`) | [`OPENSPEC-STRICT-VALIDATION-01`](specs/openspec-strict-validation/spec.md#requirement-strict-validation-covers-every-specification) | **CLOSED** | Pending |
 | [Operational recovery rehearsal](specs/operational-recovery-rehearsal/spec.md) (`operational-recovery-rehearsal`) | [`OPERATIONAL-RECOVERY-REHEARSAL-01`](specs/operational-recovery-rehearsal/spec.md#requirement-a-rollout) | **CLOSED** | Pending |
 | [Optional mcp surface authorization](specs/optional-mcp-surface-authorization/spec.md) (`optional-mcp-surface-authorization`) | [`OPTIONAL-MCP-SURFACE-AUTHORIZATION-01`](specs/optional-mcp-surface-authorization/spec.md#requirement-enabled-optional-tools-use-the-registered-authorization-and-audit-boundary) | **CLOSED** | Pending |
@@ -192,7 +192,7 @@ Every published capability and requirement is linked to its canonical specificat
 
 ## Archived changes
 
-70 archived changes are cataloged from their change directories.
+71 archived changes are cataloged from their change directories.
 
 | Change | Links |
 |---|---|
@@ -265,6 +265,7 @@ Every published capability and requirement is linked to its canonical specificat
 | Realize the AGT evidence records (11 items) (`2026-12-10-realize-agt-evidence-records`) | [proposal](changes/archive/2026-12-10-realize-agt-evidence-records/proposal.md) · [tasks](changes/archive/2026-12-10-realize-agt-evidence-records/tasks.md) |
 | Close the requirement proofs the id backfill made visible (`2026-12-11-backfill-requirement-closures-2026-12-12`) | [proposal](changes/archive/2026-12-11-backfill-requirement-closures-2026-12-12/proposal.md) · [tasks](changes/archive/2026-12-11-backfill-requirement-closures-2026-12-12/tasks.md) · [delta: assembly-runtime-evidence/spec](changes/archive/2026-12-11-backfill-requirement-closures-2026-12-12/specs/assembly-runtime-evidence/spec.md) · [delta: sandbox-conformance-and-evidence/spec](changes/archive/2026-12-11-backfill-requirement-closures-2026-12-12/specs/sandbox-conformance-and-evidence/spec.md) · [delta: semantic-filtering-evidence-and-conformance/spec](changes/archive/2026-12-11-backfill-requirement-closures-2026-12-12/specs/semantic-filtering-evidence-and-conformance/spec.md) · [delta: vscode-extension-linting/spec](changes/archive/2026-12-11-backfill-requirement-closures-2026-12-12/specs/vscode-extension-linting/spec.md) |
 | Close the four behaviour-pending halves (`2026-12-12-close-the-behaviour-pending-closures`) | [proposal](changes/archive/2026-12-12-close-the-behaviour-pending-closures/proposal.md) · [tasks](changes/archive/2026-12-12-close-the-behaviour-pending-closures/tasks.md) · [OpenSpec metadata](changes/archive/2026-12-12-close-the-behaviour-pending-closures/.openspec.yaml) |
+| Name every remaining blocker, and close the one that had an artifact (`2026-12-12-name-blockers-and-close-catalog-identity-02`) | [proposal](changes/archive/2026-12-12-name-blockers-and-close-catalog-identity-02/proposal.md) · [tasks](changes/archive/2026-12-12-name-blockers-and-close-catalog-identity-02/tasks.md) · [OpenSpec metadata](changes/archive/2026-12-12-name-blockers-and-close-catalog-identity-02/.openspec.yaml) |
 | Run the AIGGP openspec gate suite in this repository's CI (`2026-12-12-wire-the-openspec-gate-suite`) | [proposal](changes/archive/2026-12-12-wire-the-openspec-gate-suite/proposal.md) · [tasks](changes/archive/2026-12-12-wire-the-openspec-gate-suite/tasks.md) · [OpenSpec metadata](changes/archive/2026-12-12-wire-the-openspec-gate-suite/.openspec.yaml) |
 
 ## Supporting materials

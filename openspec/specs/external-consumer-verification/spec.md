@@ -24,4 +24,4 @@ rows verified against the tree in the 2026-12-04 closure pass.
 
 | Requirement | Status | Implementation | Verification |
 |---|---|---|---|
-| `Where an external consumer participates, rollout evidence` | **NOT_RUN** | No consumer acceptance run recorded | Pending: named pilot consumer decision and isolated end-to-end run (tasks 1–3) |
+| `Where an external consumer participates, rollout evidence` | **NOT_RUN** | No consumer acceptance run recorded | Pending: named pilot consumer decision and isolated end-to-end run (tasks 1–3). Clears with: a named pilot consumer, its exact version, and an isolated end-to-end run showing it verifies signed evidence and enforces the identity/policy contract. Owner: Consumer integration owners (`OPS-02`). |
