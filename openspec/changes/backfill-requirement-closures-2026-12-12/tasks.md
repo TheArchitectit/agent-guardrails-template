@@ -67,12 +67,12 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
   contract control; the six PowerShell-runtime clauses WIRED with the host
   blocker; `tpl-43` WIRED/NOT_RUN (no authorized Windows host).
 
-## 7. Docs and records (16 requirements)
+## 7. Docs and records (16 requirements) — 9 bound, 7 unbound with blockers
 
-- [ ] 7.1 `openspec-archive-provenance`, `openspec-catalog-identity`,
+- [x] 7.1 `openspec-archive-provenance`, `openspec-catalog-identity`,
   `openspec-strict-validation` — DOC-DELIVERABLE, bound to the process docs and
   the catalog controls.
-- [ ] 7.2 `javascript-dependency-advisory-review`, `go-advisory-evidence`,
+- [x] 7.2 `javascript-dependency-advisory-review`, `go-advisory-evidence`,
   `numbered-design-status-evidence`, `external-consumer-verification`,
   `multi-instance-revocation-evidence`, `operational-recovery-rehearsal`,
   `organization-scoped-document-access`, `platform-state-evidence`,
@@ -82,7 +82,7 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
 
 ## 8. Repair and ceremony
 
-- [ ] 8.1 Re-pin `control-plane.manifest.json` — the id-assignment marker commit
+- [x] 8.1 Re-pin `control-plane.manifest.json` — the id-assignment marker commit
   changed three component source digests and left
   `TestCheckedInManifestMatchesTheTree` red; record it in the failure registry.
 - [ ] 8.2 `regenerate_openspec.py --root .` (gap re-pin, acceptance re-seal,

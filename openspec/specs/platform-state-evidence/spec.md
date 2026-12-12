@@ -13,3 +13,9 @@ The platform inventory SHALL describe the inspected server audit-store attachmen
 #### Scenario: Audit store statement is source bounded
 - **WHEN** the platform inventory describes server audit persistence
 - **THEN** it cites the inspected audit-store attachment and does not claim that every log event or deployment is durably covered.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `PLATFORM-STATE-EVIDENCE-01` (Audit persistence claims remain source bounded) | **EXERCISED** | `docs/platform-current-state.md` | `tests/test_state_and_guide_contracts.py` |

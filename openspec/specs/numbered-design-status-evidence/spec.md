@@ -13,3 +13,9 @@ A reconciled numbered design status claim SHALL retain its historical date, cite
 #### Scenario: Dated claim retains evidence and residuals
 - **WHEN** a numbered design status claim is reconciled
 - **THEN** its historical date and supporting source or test references remain visible and unresolved requirements or verification limits are stated.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `NUMBERED-DESIGN-STATUS-EVIDENCE-01` (Reconciled claims retain dates and evidence) | **EXERCISED** | `openspec/changes/archive/2026-11-26-legacy01-stale-numbered-design-claims/evidence.md` | `tests/test_state_and_guide_contracts.py` |

@@ -28,4 +28,5 @@ When the MCP SDK is absent from a production installation, the Pi extension SHAL
 
 | Requirement | Status | Implementation | Verification |
 | --- | --- | --- | --- |
+| `PI-MCP-SDK-DEVELOPMENT-01` (Development checks have the MCP SDK available) | **EXERCISED** | `pi-extension/package.json`, `pi-extension/package-lock.json` | `tests/test_state_and_guide_contracts.py` |
 | `PI-MCP-SDK-DEVELOPMENT-02` (The MCP bridge remains optional at runtime) | **EXERCISED** | `pi-extension/mcp-bridge/mcp-client.ts`, `pi-extension/package.json` | `pi-extension/mcp-bridge/mcp-client-optional.test.ts` |

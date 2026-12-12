@@ -1,0 +1,1 @@
+{"command":"python3 -m pytest tests/test_state_and_guide_contracts.py -q","head":"558bf6fca57044036abda2a783d8a825c4bc9156","ran_at":"2026-12-12T05:17:55Z","result":"passed","tool":"pytest 9.2.0"}
