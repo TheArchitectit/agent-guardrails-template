@@ -1,3 +1,4 @@
+// spec: CLASSIFICATION-AND-MEDIATION-01, PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-03
 package mcp
 
 // Spec 05 (guardrail-gaps-2026/05-indirect-prompt-injection) — tool-level and

@@ -9,7 +9,7 @@
     {
       "id": "policy-engine",
       "version": "1.2.1",
-      "digest": "sha256:994dd31846852aae15b054754bc03df3257bdce7a3dba58ec270435e53d9a052",
+      "digest": "sha256:d893083b120f560c61eb85d5a10e7cf15817bfe13f46b47778e146a66a5ebc38",
       "source_paths": [
         "mcp-server/internal/guardrails/engine.go",
         "mcp-server/internal/guardrails/policy_pack.go",
@@ -28,7 +28,7 @@
     {
       "id": "injection-detector",
       "version": "1.4.4",
-      "digest": "sha256:14c478051f9353c3a8984e0df108dcbd015a550c162cd1cddb85638e34802773",
+      "digest": "sha256:53592cf960fa6d2388d04ed6957385de364db763b0a0c8ab8240f59d8b930d5e",
       "source_paths": [
         "mcp-server/internal/guardrails/injection_detection.go",
         "mcp-server/internal/guardrails/injection_detection_patterns.go",
@@ -49,7 +49,7 @@
     {
       "id": "content-filter",
       "version": "1.1.1",
-      "digest": "sha256:023b3e281ccedf9a8f17e9b3ca977931191a8e6de545e89edd964f04cd453594",
+      "digest": "sha256:f5260e1f5ef980133e24a35c5967c625edde54c1efbf646d5f87000c09fa40ee",
       "source_paths": [
         "mcp-server/internal/guardrails/content_filter.go",
         "mcp-server/internal/guardrails/content_filter_backends.go",

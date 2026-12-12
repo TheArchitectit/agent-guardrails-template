@@ -1,3 +1,4 @@
+// spec: PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-01
 package mcp
 
 import (

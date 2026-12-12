@@ -1,3 +1,4 @@
+// spec: PROMPT-INJECTION-CLASSIFICATION-AND-MEDIATION-01, PROMPT-INJECTION-EVIDENCE-AND-CONFORMANCE-01
 package mcp
 
 // Spec 01 (guardrail-gaps-2026/01-prompt-injection-defense) — tool-level

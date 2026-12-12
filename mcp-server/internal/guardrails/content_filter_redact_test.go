@@ -1,3 +1,4 @@
+// spec: CLASSIFICATION-AND-MEDIATION-03, EVIDENCE-AND-CONFORMANCE-04, SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-01
 package guardrails
 
 // RUN-05 behavioral tests — semantic redaction.

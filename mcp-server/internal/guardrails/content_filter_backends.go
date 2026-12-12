@@ -1,3 +1,4 @@
+// spec: SEMANTIC-FILTERING-CATEGORIES-AND-ACTIONS-02
 // Package guardrails — content filter classification backends.
 //
 // LlamaGuardBackend and OpenAIModerationBackend implement SemanticClassifier
