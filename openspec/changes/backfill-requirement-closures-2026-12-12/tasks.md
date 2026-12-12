@@ -4,28 +4,28 @@ Each batch is two commits: the markers land first (the commit the rows cite), th
 closure cells + ledger rows + sealed bundles second. A batch is pushed only when
 `spec_state_gate.py --repo .` reconciles its range.
 
-## 1. The semantic-filtering / injection / evidence controls (25 requirements)
+## 1. The semantic-filtering / injection / evidence controls (25 requirements) — 24 bound, 1 WIRED
 
-- [ ] 1.1 `categories-and-actions` — bind 02 (classifier identity) and 03
+- [x] 1.1 `categories-and-actions` — bind 02 (classifier identity) and 03
   (fail-closed boundary); `01` stays WIRED (corpus + failure-mode validation is
   not implemented — the gap is named).
-- [ ] 1.2 `classification-and-mediation` — bind 01/02/03 to the pipeline,
+- [x] 1.2 `classification-and-mediation` — bind 01/02/03 to the pipeline,
   fail-closed and redaction-disclosure controls.
-- [ ] 1.3 `evidence-and-conformance` — bind all six to the envelope +
+- [x] 1.3 `evidence-and-conformance` — bind all six to the envelope +
   conformance-corpus + redaction + drift controls.
-- [ ] 1.4 `prompt-injection-classification-and-mediation` — re-key the three
+- [x] 1.4 `prompt-injection-classification-and-mediation` — re-key the three
   title cells to ids and bind.
-- [ ] 1.5 `prompt-injection-evidence-and-conformance` — bind 01-04 (envelope,
+- [x] 1.5 `prompt-injection-evidence-and-conformance` — bind 01-04 (envelope,
   corpus, false-positive budget, retained report store).
-- [ ] 1.6 `semantic-filtering-categories-and-actions` — bind 01-03.
-- [ ] 1.7 `semantic-filtering-evidence-and-conformance` — bind 01-03.
+- [x] 1.6 `semantic-filtering-categories-and-actions` — bind 01-03.
+- [x] 1.7 `semantic-filtering-evidence-and-conformance` — bind 01-03.
 
-## 2. Provenance and policy (10 requirements)
+## 2. Provenance and policy (10 requirements) — 9 bound, 1 WIRED
 
-- [ ] 2.1 `indirect-injection-provenance-records` 01-03.
-- [ ] 2.2 `policy-and-conformance` 01-02.
-- [ ] 2.3 `provenance-policy-and-conformance` 01-02.
-- [ ] 2.4 `provenance-records` 01-03.
+- [x] 2.1 `indirect-injection-provenance-records` 01-03.
+- [x] 2.2 `policy-and-conformance` 01-02.
+- [x] 2.3 `provenance-policy-and-conformance` 01-02.
+- [x] 2.4 `provenance-records` 01-03.
 
 ## 3. Sandbox / isolation (11 requirements)
 

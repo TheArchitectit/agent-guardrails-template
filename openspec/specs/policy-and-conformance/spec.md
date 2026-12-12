@@ -29,3 +29,10 @@ Given any mediated action, the full provenance ancestry of its justifying conten
 - **GIVEN** an action from a week ago
 - **WHEN** an auditor queries its ancestry
 - **THEN** the result SHALL list every content input with origin class and digest.
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `POLICY-AND-CONFORMANCE-01` (class-aware policy) | **WIRED** | `mcp-server/internal/guardrails/provenance_config.go`, `mcp-server/internal/guardrails/provenance_scan.go` | the bundle expresses class-aware scan policy and an untrusted source is blocked at scan time; the destructive-action consumer that refuses an action justified only by third-party content is NOT wired (BEHAVIOR-PENDING), so no control can demonstrate the action-boundary claim |
+| `POLICY-AND-CONFORMANCE-02` (ancestry reconstruction) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_chain.go`, `mcp-server/internal/mcp/tools_indirect_injection.go` | `mcp-server/internal/guardrails/provenance_chain_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |

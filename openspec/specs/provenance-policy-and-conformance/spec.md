@@ -33,6 +33,6 @@ Given any mediated action recorded in the ledger, an auditor SHALL be able to re
 ## Requirement Closure
 
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `class-aware policy` | **EXERCISED** | `mcp-server/internal/guardrails/provenance_config.go` (`LoadProvenanceConfigFromYAML`, `SourceTrustPolicies`, `UntrustedOverrides`), `mcp-server/internal/guardrails/provenance_scan.go` (`ScanExternalContent`) | `mcp-server/internal/guardrails/provenance_test.go`, `mcp-server/internal/guardrails/config_file_wiring_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
-| `ancestry reconstruction` | **EXERCISED** | `mcp-server/internal/guardrails/provenance_chain.go` (`ProvenanceLedger.RecordMediatedAction`, `ProvenanceLedger.ReconstructAncestry`), `mcp-server/internal/mcp/tools_indirect_injection.go` | `mcp-server/internal/guardrails/provenance_chain_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
+| --- | --- | --- | --- |
+| `PROVENANCE-POLICY-AND-CONFORMANCE-01` (class-aware policy) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_config.go`, `mcp-server/internal/guardrails/provenance_scan.go`, `mcp-server/internal/guardrails/provenance.go` | `mcp-server/internal/guardrails/provenance_test.go`, `mcp-server/internal/guardrails/config_file_wiring_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
+| `PROVENANCE-POLICY-AND-CONFORMANCE-02` (ancestry reconstruction) | **EXERCISED** | `mcp-server/internal/guardrails/provenance_chain.go`, `mcp-server/internal/mcp/tools_indirect_injection.go` | `mcp-server/internal/guardrails/provenance_chain_test.go`, `mcp-server/internal/mcp/tools_indirect_injection_test.go` |
