@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+# spec: GITLEAKS-RUNNER-INSTALLATION-01, GITLEAKS-RUNNER-INSTALLATION-02, GITLEAKS-RUNNER-INSTALLATION-03, GITLEAKS-RUNNER-INSTALLATION-04
 # Full-history secret scan for the R19-06 gate.
 #
 # Runs Gitleaks over the entire git history (every commit, not just the working

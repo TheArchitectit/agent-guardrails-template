@@ -1,3 +1,4 @@
+# spec: TEAM-CLI-OUTPUT-CONTRACT-01
 """Regression coverage for text and JSON status output."""
 
 import json

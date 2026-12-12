@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: TEAM-CLI-OUTPUT-CONTRACT-01, PYTHON-UTC-TIMESTAMPS-02
 """
 Team Manager - Standardized Team Layout Manager
 

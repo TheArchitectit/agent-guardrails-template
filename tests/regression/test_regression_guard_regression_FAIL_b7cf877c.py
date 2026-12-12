@@ -1,3 +1,4 @@
+# spec: REGRESSION-GUARD-STEP-OUTPUT-01
 """Regression test for failure FAIL-b7cf877c.
 
 GitHub Actions rejected multiple commit subjects written as one output record.

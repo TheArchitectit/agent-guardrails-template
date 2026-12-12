@@ -1,3 +1,4 @@
+# spec: COMMIT-ATTRIBUTION-RECORDS-01, REGRESSION-GUARD-STEP-OUTPUT-01
 name: Regression Guard
 
 on:

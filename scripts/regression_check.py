@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: REGRESSION-GUARD-COMMITTED-DIFF-01, REGRESSION-GUARD-COMMITTED-DIFF-02
 """
 Regression Check Tool
 Scans staged/unstaged changes against failure registry to detect potential regressions.

@@ -1,3 +1,4 @@
+// spec: TEST-FIXTURE-PERMISSIONS-02
 // Package secretfile is the single decision for reading a read-only mounted
 // secret file (Spec 17 R17-06 / R17-08).
 //

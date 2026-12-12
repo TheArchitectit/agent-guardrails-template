@@ -1,3 +1,4 @@
+# spec: GO-ADVISORY-AUTOMATION-01
 import json
 import subprocess
 import sys

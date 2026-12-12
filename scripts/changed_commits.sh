@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# spec: COMMIT-ATTRIBUTION-RECORDS-01
 # changed_commits.sh — the commit set for the CURRENT event.
 #
 # Companion to scripts/changed_files.sh, and it exists for the same Spec 19

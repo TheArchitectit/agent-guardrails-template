@@ -1,3 +1,4 @@
+// spec: TEST-FIXTURE-PERMISSIONS-02
 package secretfile
 
 import (

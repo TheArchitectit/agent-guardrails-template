@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# spec: CI-ENVIRONMENT-PARITY-01
+# spec: CI-ENVIRONMENT-PARITY-01, CI-ENVIRONMENT-PARITY-03
 # Run the repository's inventory-driven Python and Go checks locally.
 # This command never installs tools/packages or starts/stops containers.
 set -euo pipefail

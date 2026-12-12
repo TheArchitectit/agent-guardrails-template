@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: PYTHON-TEST-SUITE-INVENTORY-01
 """Red-on-drift self-test for scripts/check_python_tests.py (Spec 19 R19-10).
 
 Proves the gate fails on an undocumented suite, a stale inventory row, a

@@ -1,3 +1,4 @@
+# spec: COMMIT-ATTRIBUTION-RECORDS-01
 """Behavioral tests for complete event-scoped commit attribution records."""
 
 from __future__ import annotations

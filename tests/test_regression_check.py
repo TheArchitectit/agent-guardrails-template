@@ -1,3 +1,4 @@
+# spec: REGRESSION-GUARD-COMMITTED-DIFF-01, REGRESSION-GUARD-COMMITTED-DIFF-02
 """Temporary-history coverage for committed and local regression guard diffs."""
 from __future__ import annotations
 

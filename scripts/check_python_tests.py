@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: PYTHON-TEST-SUITE-INVENTORY-01
 """check_python_tests.py — Spec 19 R19-10 Python suite discovery gate.
 
 Spec 19 R19-10: *"The package gate MUST enumerate modules from the repository

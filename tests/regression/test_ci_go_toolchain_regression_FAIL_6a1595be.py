@@ -1,3 +1,4 @@
+# spec: LEGACY-CI-GO-TOOLCHAIN-SELECTION-01, LEGACY-CI-GO-TOOLCHAIN-SELECTION-02
 """Regression test for failure FAIL-6a1595be.
 
 Bug: Legacy GitLab and Jenkins Go jobs relied on Go 1.21 while the modules
