@@ -1,3 +1,4 @@
+# spec: AGENT-INSTALL-PATH-PRESERVATION-01, AGENT-INSTALL-PATH-PRESERVATION-02
 """Temporary-root regressions for the platform installer paths."""
 
 import importlib.util

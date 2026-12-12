@@ -1,4 +1,4 @@
-# spec: MCP-DOCKER-CONTEXT-01
+# spec: MCP-DOCKER-CONTEXT-01, CI-ENVIRONMENT-PARITY-03
 """Regression check for the MCP build context boundary via explicit engines."""
 
 from __future__ import annotations

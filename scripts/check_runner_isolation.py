@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: CI-ENVIRONMENT-PARITY-02
 """check_runner_isolation.py — Spec 19 R19-13 runner trust and repository isolation.
 
 Spec 19 R19-13 runner-routing contract:

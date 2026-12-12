@@ -1,3 +1,4 @@
+# spec: GITLEAKS-RUNNER-INSTALLATION-01, GITLEAKS-RUNNER-INSTALLATION-02, GITLEAKS-RUNNER-INSTALLATION-03, GITLEAKS-RUNNER-INSTALLATION-04
 """Regression controls for the verified direct Gitleaks CLI wrapper."""
 
 from __future__ import annotations

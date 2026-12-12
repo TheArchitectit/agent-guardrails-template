@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: PYTHON-UTC-TIMESTAMPS-01
 """
 Log Aggregator - Centralized log aggregation for team operations.
 

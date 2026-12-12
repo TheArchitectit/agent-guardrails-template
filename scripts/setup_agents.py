@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: AGENT-INSTALL-PATH-PRESERVATION-01, AGENT-INSTALL-PATH-PRESERVATION-02
 """
 Agent Guardrails Setup Script
 

@@ -1,3 +1,4 @@
+# spec: RELEASE-METADATA-DELIVERY-01
 """Behavioral rehearsal of the Release Coverage workflow's actual run block."""
 
 from __future__ import annotations

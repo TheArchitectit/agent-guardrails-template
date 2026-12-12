@@ -1,3 +1,4 @@
+// spec: TEST-FIXTURE-PERMISSIONS-01
 package guardrails
 
 import (

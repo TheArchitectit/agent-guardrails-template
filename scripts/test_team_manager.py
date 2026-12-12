@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# spec: PYTHON-UTC-TIMESTAMPS-02
 """
 Unit tests for TeamManager class in team_manager.py
 
