@@ -1,3 +1,4 @@
+// spec: CATEGORIES-AND-ACTIONS-02
 // RUN-04 — the completeness axis: a verified signature does NOT make the
 // context fields complete; a legacy envelope's missing fields are reported,
 // never treated as verified.

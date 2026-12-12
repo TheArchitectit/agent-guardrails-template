@@ -1,3 +1,4 @@
+// spec: CATEGORIES-AND-ACTIONS-02, EVIDENCE-AND-CONFORMANCE-01
 // RUN-04 — the decision-context binding: the signed envelope carries the
 // category, the classifier identity + version, the active policy digest and
 // the explicit signature state; the unsigned record carries its context and

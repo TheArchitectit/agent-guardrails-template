@@ -1,3 +1,4 @@
+// spec: CATEGORIES-AND-ACTIONS-02
 // Verification for the cross-product evidence contract (Spec 15 gr-xp-02,
 // gr-xp-04, gr-xp-06).
 //

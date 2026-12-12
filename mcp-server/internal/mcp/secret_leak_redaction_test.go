@@ -1,3 +1,4 @@
+// spec: SEMANTIC-FILTERING-EVIDENCE-AND-CONFORMANCE-01
 package mcp
 
 import (
