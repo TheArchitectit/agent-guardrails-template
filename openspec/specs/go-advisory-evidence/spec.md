@@ -18,6 +18,6 @@ The QA-05 evidence record SHALL identify the exact reviewed Go toolchain and ali
 
 ## Requirement Closure
 
-| Requirement | State | Evidence |
-|---|---|---|
-| QA-05 evidence identifies its toolchain and scan scope | EXERCISED | The archived evidence records the toolchain selection, build verification, source and production-tag scan results, and four module-only advisories for the merged change. [QA-05 evidence](../../changes/archive/2026-11-25-qa05-source-reachable-go-toolchain-remediation/evidence.md) |
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `GO-ADVISORY-EVIDENCE-01` (QA-05 evidence identifies its toolchain and scan scope) | **EXERCISED** | `openspec/audits/superseded-changes/strengthen-repository-qa/qa-05-evidence.md` | `tests/test_ci_and_advisory_contracts.py` |

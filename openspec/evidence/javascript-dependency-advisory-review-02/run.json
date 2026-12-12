@@ -1,0 +1,1 @@
+{"command":"python3 -m pytest tests/test_ci_and_advisory_contracts.py tests/test_openspec_process_controls.py tests/test_qualification_record_contracts.py tests/test_vscode_extension_linting.py -q","head":"94e88de17dc90f5ea9922d09ca94973e7793b969","ran_at":"2026-12-12T05:15:46Z","result":"passed","tool":"pytest 9.2.0 / eslint 8.x"}

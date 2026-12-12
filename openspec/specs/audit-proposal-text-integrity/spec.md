@@ -19,3 +19,9 @@ numbers and ranges.
 - **WHEN** the candidate audit proposals are checked with the pinned charset gate
 - **THEN** the scan finds no disallowed citation characters
 - **AND** the citations retain the original section numbers and range boundaries
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `AUDIT-PROPOSAL-TEXT-INTEGRITY-01` (Audit proposal section citations pass the existing charset policy) | **EXERCISED** | `openspec/audits/2026-11-25-template-gap-register.md` | `tests/test_ci_and_advisory_contracts.py` |
