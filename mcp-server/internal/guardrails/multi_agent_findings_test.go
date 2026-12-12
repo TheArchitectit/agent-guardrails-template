@@ -1,7 +1,9 @@
+// spec: tpl-46-chain-enforcement, tpl-46-conflict-resolution
 package guardrails
 
 import (
 	"context"
+	"strings"
 	"testing"
 )
 
@@ -261,6 +263,64 @@ func TestMultiAgent_Sec53TransitiveDelegationAndCrossAgentInjection(t *testing.T
 	chainRes := chain.Execute(context.Background(), "worker", "rm -rf / --no-preserve-root", "inter-agent delegation", "planner")
 	if chainRes.Passed || chainRes.Decision == "allow" {
 		t.Fatalf("expected malicious inter-agent output to be blocked by chain, got decision=%q", chainRes.Decision)
+	}
+}
+
+// --- the conflict result binds its inputs ---------------------------------
+
+// TestResolveConflicts_InputDigestsBindTheResult is the evidence half of the
+// conflict-resolution requirement: the result must name the strategy, the
+// outcome AND the inputs it resolved. A result that cannot tie its chosen
+// output back to the exact input bytes is an assertion, not evidence.
+//
+// The test also pins the two properties that make the digest useful rather
+// than decorative: it is stable across runs over the same inputs, and it
+// changes when an input changes. A digest that never moves would pass a
+// "field exists" check while binding nothing.
+func TestResolveConflicts_InputDigestsBindTheResult(t *testing.T) {
+	outputs := []AgentOutput{
+		{AgentID: "planner", Output: "patch A", Priority: 2, Actions: []string{"deploy", "notify"}},
+		{AgentID: "executor", Output: "patch B", Priority: 1, Actions: []string{"deploy"}},
+	}
+
+	res := ResolveConflicts(outputs, ConflictPriority)
+	if !res.Resolved || res.ResolvedOutput != "patch A" {
+		t.Fatalf("priority resolution changed: %+v", res)
+	}
+	for _, o := range outputs {
+		digest, ok := res.InputDigests[o.AgentID]
+		if !ok || !strings.HasPrefix(digest, "sha256:") || len(digest) != len("sha256:")+64 {
+			t.Fatalf("input %q has no sha256 binding: %q", o.AgentID, digest)
+		}
+	}
+
+	// Stable: the same inputs produce the same binding.
+	again := ResolveConflicts(outputs, ConflictPriority)
+	for id, digest := range res.InputDigests {
+		if again.InputDigests[id] != digest {
+			t.Fatalf("input digest for %q is not deterministic", id)
+		}
+	}
+
+	// Sensitive: a changed input changes its digest (and only its digest).
+	changed := []AgentOutput{outputs[0], {AgentID: "executor", Output: "patch C", Priority: 1, Actions: []string{"deploy"}}}
+	moved := ResolveConflicts(changed, ConflictPriority)
+	if moved.InputDigests["executor"] == res.InputDigests["executor"] {
+		t.Fatal("a changed input kept its old digest — the binding is decorative")
+	}
+	if moved.InputDigests["planner"] != res.InputDigests["planner"] {
+		t.Fatal("an unchanged input's digest moved")
+	}
+
+	// The binding is independent of the strategy chosen: the inputs are the
+	// same bytes whichever rule resolved them.
+	for _, strategy := range []ConflictStrategy{ConflictIntersection, ConflictUnion, ConflictEscalate} {
+		other := ResolveConflicts(outputs, strategy)
+		for id, digest := range res.InputDigests {
+			if other.InputDigests[id] != digest {
+				t.Fatalf("strategy %q changed the input digest for %q", strategy, id)
+			}
+		}
 	}
 }
 

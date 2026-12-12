@@ -1,8 +1,11 @@
+// spec: tpl-47-compliance-live-probes
 package guardrails
 
 import (
+	"bytes"
 	"context"
 	"log/slog"
+	"os"
 	"strings"
 	"testing"
 )
@@ -173,6 +176,61 @@ func TestEvidenceCollector_CollectEvidence(t *testing.T) {
 			t.Errorf("expected completeness 0.0, got %.2f", comp)
 		}
 	})
+}
+
+// TestExportArtifact_RedactsProbeDetailSecrets is the retention half of the
+// measured-report requirement: the artifact is written to disk and shipped, so
+// credential-shaped material copied out of a probe's diagnostic must not reach
+// it. The probe identity, the observation status and the requirement binding
+// must survive the redaction — a report that hides which control was observed
+// is not evidence either.
+func TestExportArtifact_RedactsProbeDetailSecrets(t *testing.T) {
+	mapper, err := NewEmbeddedComplianceMapper()
+	if err != nil {
+		t.Fatalf("NewEmbeddedComplianceMapper: %v", err)
+	}
+	reporter := NewComplianceReporter(mapper, nil)
+
+	const secretValue = "hunter2-example-value"
+	probes := ProbeSet{
+		"audit_trail": func(_ context.Context) (FeatureStatus, string) {
+			return FeatureActive, "events persist; DB_PASSWORD=" + secretValue
+		},
+	}
+	art, err := reporter.GenerateMeasuredReport(context.Background(), "eu_ai_act", probes)
+	if err != nil {
+		t.Fatalf("GenerateMeasuredReport: %v", err)
+	}
+
+	path, err := reporter.ExportArtifact(art, t.TempDir(), FormatJSON)
+	if err != nil {
+		t.Fatalf("ExportArtifact: %v", err)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read export: %v", err)
+	}
+	if bytes.Contains(data, []byte(secretValue)) {
+		t.Fatalf("the retained artifact carries the probe's credential value")
+	}
+	if !bytes.Contains(data, []byte("[REDACTED]")) {
+		t.Fatalf("the retained artifact shows no redaction marker; a removal " +
+			"nobody can see is indistinguishable from an empty field")
+	}
+	if !bytes.Contains(data, []byte("audit_trail")) {
+		t.Fatalf("the redaction removed the probe identity a reviewer needs")
+	}
+	if !bytes.Contains(data, []byte(`"status": "active"`)) {
+		t.Fatalf("the redaction removed the observation status")
+	}
+
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatalf("stat export: %v", err)
+	}
+	if perm := info.Mode().Perm(); perm != 0o600 {
+		t.Fatalf("the compliance artifact mode is %o, want 600: it names which controls are missing", perm)
+	}
 }
 
 func TestComplianceReporter_ExportAndGapRecords(t *testing.T) {

@@ -1,3 +1,4 @@
+// spec: tpl-46-chain-enforcement
 package guardrails
 
 // Spec 04 (guardrails-gaps-2026/04-multi-agent-safety-policies) — evidence for

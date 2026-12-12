@@ -1,3 +1,4 @@
+// spec: tpl-46-chain-enforcement, tpl-46-conflict-resolution
 // Package guardrails provides multi-agent safety policies for the MCP server.
 //
 // This module implements Spec 04: Multi-Agent Safety Policies — an inter-agent

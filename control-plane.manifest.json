@@ -9,7 +9,7 @@
     {
       "id": "policy-engine",
       "version": "1.2.1",
-      "digest": "sha256:5feda40b8393efa973e2ebb006df7dc5c95506b8cf19c1bca282ac727ebebbae",
+      "digest": "sha256:994dd31846852aae15b054754bc03df3257bdce7a3dba58ec270435e53d9a052",
       "source_paths": [
         "mcp-server/internal/guardrails/engine.go",
         "mcp-server/internal/guardrails/policy_pack.go",

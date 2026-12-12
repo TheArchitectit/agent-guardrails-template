@@ -1,3 +1,4 @@
+// spec: tpl-46-chain-enforcement, tpl-46-conflict-resolution
 package mcp
 
 // Spec 04 (guardrail-gaps-2026/04-multi-agent-safety-policies) — request-path

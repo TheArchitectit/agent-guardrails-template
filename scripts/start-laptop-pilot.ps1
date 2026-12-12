@@ -1,6 +1,13 @@
 [CmdletBinding()]
 param()
 # Requirement ids: tpl-43-windows-cold-start, tpl-43-windows-engine-startup
+#
+# Acceptance status: the cold-start / engine-startup scenarios are host-gated.
+# They require a separate authorized Windows host or VM (the spec's acceptance
+# status), which the fleet map does not have, so that acceptance is NOT_RUN.
+# The env/credential/fail-closed unit control lives in
+# scripts/tests/test-laptop-pilot-env-upgrade.ps1; it does not stand in for
+# the host-gated run.
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
