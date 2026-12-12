@@ -1,3 +1,4 @@
+// spec: POSTGRES-CONNECTION-CREDENTIAL-ENCODING-01
 package config
 
 import (

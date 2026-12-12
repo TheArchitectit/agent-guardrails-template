@@ -1,3 +1,4 @@
+// spec: ASSEMBLY-RUNTIME-EVIDENCE-01
 package mcp
 
 // Spec 08 R08-4.2.1/R08-4.2.5 — the request path.
