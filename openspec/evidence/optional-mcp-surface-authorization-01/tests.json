@@ -1,0 +1,1 @@
+{"tests":{"mcp-server/internal/auth/authz_test.go":"passed","mcp-server/internal/mcp/streamable_http_authz_test.go":"passed","mcp-server/internal/web/optional_vision_rest_test.go":"passed"}}

@@ -31,3 +31,9 @@ New IDE clients SHALL send selected text as `selection`. The handler SHALL accep
 - **GIVEN** neither field contains non-empty selected text
 - **WHEN** the handler processes the request
 - **THEN** it returns HTTP 400
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `IDE-SELECTION-CONTRACT-01` (IDE selection payloads use a canonical field) | **EXERCISED** | `mcp-server/internal/web/handlers_ide.go` | `mcp-server/internal/web/handlers_ide_selection_test.go` |

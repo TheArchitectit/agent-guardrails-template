@@ -19,3 +19,9 @@ The Docker build SHALL exclude VCS metadata, local credentials/configuration, ca
 - **GIVEN** the production MCP build uses the declared context
 - **WHEN** the builder copies source inputs
 - **THEN** `go.mod`, `go.sum`, Go source, `web/`, and `.guardrails/prevention-rules` remain available and the representative image build succeeds
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `MCP-DOCKER-CONTEXT-01` (MCP build context excludes local-only files) | **EXERCISED** | `mcp-server/deploy/Dockerfile`, `mcp-server/.dockerignore` | `tests/test_mcp_docker_context.py` |

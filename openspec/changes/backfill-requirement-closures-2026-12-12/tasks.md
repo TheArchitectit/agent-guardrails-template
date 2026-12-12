@@ -34,10 +34,10 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
 - [x] 3.3 `sandbox-conformance-and-evidence` 01-03.
 - [x] 3.4 `sandbox-isolation-levels` 01-03.
 
-## 4. Server, web, auth, control plane (6 requirements)
+## 4. Server, web, auth, control plane (6 requirements) — all bound
 
-- [ ] 4.1 `assembly-runtime-evidence` 01-02.
-- [ ] 4.2 `ide-selection-contract`, `optional-mcp-surface-authorization`,
+- [x] 4.1 `assembly-runtime-evidence` 01-02.
+- [x] 4.2 `ide-selection-contract`, `optional-mcp-surface-authorization`,
   `postgres-connection-credential-encoding`, `mcp-docker-context`.
 
 ## 5. CI, workflow and script surfaces (31 requirements)

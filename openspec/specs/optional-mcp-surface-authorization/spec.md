@@ -26,10 +26,6 @@ Every enabled optional operation SHALL pass the same trusted caller, scope, role
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md`](../../changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/specs/optional-mcp-surface-authorization/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `Enabled optional tools use the registered authorization and audit boundary` | **EXERCISED** | Per-operation authorization + decision audit reused before optional handlers; disabled-by-default exposure preserved (tasks 1.1–1.2) | `bash tests/regression/test_optional_vision_authorization.sh` PASS 2026-12-04 (`internal/auth`, `internal/web`, `internal/mcp` Go tests); acceptance matrix in [evidence.md](../../changes/archive/2026-12-04-tpl52-enforce-optional-surface-authorization/evidence.md) |
+| --- | --- | --- | --- |
+| `OPTIONAL-MCP-SURFACE-AUTHORIZATION-01` (Enabled optional tools use the registered authorization and audit boun) | **EXERCISED** | `mcp-server/internal/auth/authz.go`, `mcp-server/internal/web/middleware.go`, `mcp-server/internal/mcp/vision_tools.go` | `mcp-server/internal/auth/authz_test.go`, `mcp-server/internal/web/optional_vision_rest_test.go`, `mcp-server/internal/mcp/streamable_http_authz_test.go` |

@@ -38,11 +38,7 @@ Assembly-to-runtime binding SHALL be verified with an authorized matching fixtur
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/specs/assembly-runtime-evidence/spec.md`](../../changes/archive/2026-12-09-bind-assembly-to-runtime-evidence/specs/assembly-runtime-evidence/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `exact assembly-to-runtime binding` | **EXERCISED** | No binding implementation recorded; TPL-36 tasks unchecked | Pending: exact-match and mismatch fixture runs (tasks 1–3) — bindAssemblyToRuntime (2026-12-09): the Manifest/Observation BuildDigest + the bundle's BuildBinding/BuildBindingReason; matched/mismatch/missing; the binding rejects on mismatch or missing identity (the recorded axis; the verdict derivation unaffected) |
-| `bounded binding fixtures` | **EXERCISED** | No fixture suite recorded | Pending: authorized matching/mismatch fixtures (task 3) — the six tpl36 fixtures (exact match, controlled mismatch, the two missing identities, no-observer, the recorded axis) — all green; the controlplane suite green (2026-12-09) |
+| --- | --- | --- | --- |
+| `ASSEMBLY-RUNTIME-EVIDENCE-01` (exact assembly-to-runtime binding) | **EXERCISED** | `mcp-server/internal/controlplane/evaluate.go` | `mcp-server/internal/controlplane/tpl36_binding_test.go`, `mcp-server/internal/mcp/control_plane_test.go` |
+| `ASSEMBLY-RUNTIME-EVIDENCE-02` (bounded binding fixtures) | **EXERCISED** | `mcp-server/internal/controlplane/evaluate.go` | `mcp-server/internal/controlplane/tpl36_binding_test.go` |
