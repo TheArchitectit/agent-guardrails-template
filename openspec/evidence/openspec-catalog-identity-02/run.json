@@ -1,0 +1,1 @@
+{"command":"python3 -m pytest tests/test_openspec_process_controls.py -q","head":"69cfbfb","ran_at":"2026-12-12T18:44:44Z","result":"passed","tool":"pytest 9.2.0 / Python 3.14"}
