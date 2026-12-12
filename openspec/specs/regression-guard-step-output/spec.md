@@ -28,3 +28,9 @@ value as a single-line `GITHUB_OUTPUT` record.
 - **WHEN** CI discovers and runs its declared Python test suites
 - **THEN** `tests/regression` has an inventory row with a positive test floor
   and a command that executes that suite
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `REGRESSION-GUARD-STEP-OUTPUT-01` (PR commit analysis emits valid consumed outputs) | **EXERCISED** | `.github/workflows/regression-guard.yml` | `tests/regression/test_regression_guard_regression_FAIL_b7cf877c.py` |

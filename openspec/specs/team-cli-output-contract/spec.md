@@ -30,10 +30,6 @@ The Team CLI SHALL expose the supported output modes for each command. Supported
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md`](../../changes/archive/2026-12-04-reconcile-team-cli-output-contract/specs/team-cli-output-contract/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `Advertised Team CLI output is executable` | **EXERCISED** | `cmd/team-cli/main.go` (status JSON serialization, query/history JSON dispatch, pre-run format rejection) | `bash tests/regression/test_team_cli_output_contract.sh` **PASS** 2026-12-04 (installed prefix, per-phase/all-phase status JSON, text + JSON controls, pre-effect rejection); `python3 scripts/test_team_cli_status_output.py` (4 tests OK); `bash tests/regression/test_team_cli_backend_distribution.sh` **PASS**. Scope note: additional per-command serializers beyond status/query/history remain open (task 1.2) |
+| --- | --- | --- | --- |
+| `TEAM-CLI-OUTPUT-CONTRACT-01` (Advertised Team CLI output is executable) | **EXERCISED** | `cmd/team-cli/main.go`, `scripts/team_manager.py` | `scripts/test_team_cli_status_output.py` |

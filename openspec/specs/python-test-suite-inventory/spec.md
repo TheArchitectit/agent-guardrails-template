@@ -24,3 +24,9 @@ Every directory discovered as a Python test suite SHALL have one inventory row d
 - **GIVEN** the root `tests/` suite has a current collection of 11 cases, including any conditionally skipped Docker integration test
 - **WHEN** CI collects and runs that suite
 - **THEN** the inventory floor is 11 and the ordinary pytest command runs the collected suite, allowing only the Docker case's declared skip condition
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `PYTHON-TEST-SUITE-INVENTORY-01` (Every discovered suite has an executable inventory row) | **EXERCISED** | `scripts/check_python_tests.py`, `.guardrails/python-test-floor.json` | `scripts/test_check_python_tests.py` |

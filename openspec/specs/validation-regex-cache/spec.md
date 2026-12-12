@@ -25,3 +25,10 @@ The cache repair SHALL preserve existing compile-error wrapping, matching behavi
 
 - **WHEN** a caller compiles an invalid pattern or performs a match with a configured timeout
 - **THEN** the existing error and timeout behavior SHALL remain unchanged
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `VALIDATION-REGEX-CACHE-01` (Concurrent cache operations are race-free) | **EXERCISED** | `mcp-server/internal/validation/safe_regex.go` | `mcp-server/internal/validation/safe_regex_test.go` |
+| `VALIDATION-REGEX-CACHE-02` (Regex behavior remains compatible) | **EXERCISED** | `mcp-server/internal/validation/safe_regex.go` | `mcp-server/internal/validation/safe_regex_test.go` |

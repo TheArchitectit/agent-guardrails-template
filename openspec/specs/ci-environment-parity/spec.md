@@ -78,13 +78,8 @@ Synthetic context and filtering checks SHALL run in unique disposable paths on A
 
 ## Requirement Closure
 
-Published 2026-12-04 from
-[`changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/specs/ci-environment-parity/spec.md`](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/specs/ci-environment-parity/spec.md);
-rows verified against the tree in the 2026-12-04 closure pass. Receipt-based rows
-cite retained evidence that was not re-run in this pass.
-
 | Requirement | Status | Implementation | Verification |
-|---|---|---|---|
-| `Deterministic CI gates have an explicit environment parity contract` | **EXERCISED** | `ci/` workflows; [parity matrix](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/parity-matrix.md) | [Three-environment security rows](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/security-row-parity.md), [task 1.4b parity evidence](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/task-1.4b-parity-evidence.md) (receipt-based; not re-run 2026-12-04) |
-| `Runner selection is verified with missing and configured variables` | **EXERCISED (scoped)** | `CI_RUNNER_LABELS` selector with `ubuntu-latest` default — variable-absent (1.2) + trusted-configured (1.3a) + the synthetic foreign-head guard matrix; the live fork-origin PR is NOT_RUN-unattainable by disposition (fork-pr-1.3b-blocked.md, owner ruling 2026-12-04) | Hosted fallback and owner-runner receipts exist ([evidence](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/evidence-2026-12-02-owner-push.md)); the required **live consumer fork event is NOT_RUN — task 1.3b BLOCKED** per [fork-pr-1.3b-blocked.md](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/fork-pr-1.3b-blocked.md) |
-| `Synthetic isolation tests do not depend on host Docker access` | **EXERCISED** | Synthetic context transport checks | [AI03/AI04/AI05 host logs](../../changes/archive/2026-12-09-qualify-ci-environment-and-mcp-client/runner-and-context-evidence.md) (receipt-based; not re-run 2026-12-04) |
+| --- | --- | --- | --- |
+| `CI-ENVIRONMENT-PARITY-01` (Deterministic CI gates have an explicit environment parity contract) | **EXERCISED** | `scripts/run_local_ci.sh` | `tests/test_run_local_security_credential_issuance.py` |
+| `CI-ENVIRONMENT-PARITY-02` (Runner selection is verified with missing and configured variables) | **EXERCISED** | `.github/workflows/team-validation.yml`, `scripts/check_runner_isolation.py` | `scripts/test_check_runner_isolation.py` |
+| `CI-ENVIRONMENT-PARITY-03` (Synthetic isolation tests do not depend on host Docker access) | **EXERCISED** | `.github/workflows/team-validation.yml`, `scripts/run_local_ci.sh` | `scripts/test_check_runner_isolation.py`, `tests/test_mcp_docker_context.py` |

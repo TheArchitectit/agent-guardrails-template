@@ -45,3 +45,12 @@ The repository SHALL provide the same verified CLI path for local and self-hoste
 #### Scenario: local clean and detected fixtures
 - **WHEN** the verified command runs against a clean repository and a separate approved synthetic-detection repository
 - **THEN** the clean run succeeds, the detection run fails with the defined finding status, and the fixture value is absent from emitted output
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `GITLEAKS-RUNNER-INSTALLATION-01` (Scanner scratch belongs to one invocation) | **EXERCISED** | `scripts/gitleaks-history.sh` | `tests/test_gitleaks_temp_isolation.py` |
+| `GITLEAKS-RUNNER-INSTALLATION-02` (Scanner integrity is verified before execution) | **EXERCISED** | `scripts/gitleaks-history.sh` | `tests/test_gitleaks_temp_isolation.py` |
+| `GITLEAKS-RUNNER-INSTALLATION-03` (The scan preserves event and commit coverage) | **EXERCISED** | `.github/workflows/secret-validation.yml`, `scripts/gitleaks-history.sh` | `tests/test_gitleaks_temp_isolation.py` |
+| `GITLEAKS-RUNNER-INSTALLATION-04` (Scanner use is available locally and reports safe outcomes) | **EXERCISED** | `scripts/gitleaks-history.sh` | `tests/test_gitleaks_temp_isolation.py` |

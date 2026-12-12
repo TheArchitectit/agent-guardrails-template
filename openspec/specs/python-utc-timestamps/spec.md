@@ -39,3 +39,10 @@ and ISO timestamp strings ending in `Z` when emitting UTC instants.
   ISO-and-`Z` format
 - **THEN** it continues to interpret the value as UTC without a schema or key
   migration
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `PYTHON-UTC-TIMESTAMPS-01` (UTC time comparisons use aware values) | **EXERCISED** | `scripts/log_aggregator.py` | `scripts/test_log_aggregator.py` |
+| `PYTHON-UTC-TIMESTAMPS-02` (serialized UTC timestamp shape stays compatible) | **EXERCISED** | `scripts/team_manager.py` | `scripts/test_team_manager.py` |

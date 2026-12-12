@@ -36,3 +36,10 @@ files.
 
 - **WHEN** production code writes a credential or secret file on a POSIX host
 - **THEN** its mode remains `0600` and a group/world-readable file is rejected
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `TEST-FIXTURE-PERMISSIONS-01` (permission test fixtures have deterministic modes) | **WIRED** | `mcp-server/internal/guardrails/policy_signature_test.go` | the fixture that needs a fixed mode forces it with an explicit Chmod; no control runs a fixture under a restrictive umask and asserts the intended mode, which is what this requirement demands (BEHAVIOR-PENDING on a test-only control) |
+| `TEST-FIXTURE-PERMISSIONS-02` (production secret mode checks remain restrictive) | **EXERCISED** | `mcp-server/internal/secretfile/secretfile.go` | `mcp-server/internal/secretfile/secretfile_test.go` |

@@ -27,3 +27,10 @@ The team CLI SHALL honor `TEAM_MANAGER_PATH` as an explicit backend path overrid
 
 - **WHEN** `TEAM_MANAGER_PATH` names an available backend
 - **THEN** the CLI uses that backend before its installation-owned default
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `TEAM-CLI-BACKEND-DISTRIBUTION-01` (Installed CLI locates its packaged backend) | **EXERCISED** | `cmd/team-cli/main.go` | `cmd/team-cli/main_test.go` |
+| `TEAM-CLI-BACKEND-DISTRIBUTION-02` (Explicit backend override is preserved) | **EXERCISED** | `cmd/team-cli/main.go` | `cmd/team-cli/main_test.go` |

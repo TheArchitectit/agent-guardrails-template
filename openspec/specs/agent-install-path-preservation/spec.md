@@ -25,3 +25,10 @@ The agent installer SHALL reject a destination whose resolved path escapes the c
 
 - **WHEN** a requested destination resolves outside the configured root
 - **THEN** the installer reports failure and writes no file outside that root
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `AGENT-INSTALL-PATH-PRESERVATION-01` (Installer preserves hidden destination components) | **EXERCISED** | `scripts/setup_agents.py` | `tests/test_setup_agents.py` |
+| `AGENT-INSTALL-PATH-PRESERVATION-02` (Installer confines writes to configured root) | **EXERCISED** | `scripts/setup_agents.py` | `tests/test_setup_agents.py` |

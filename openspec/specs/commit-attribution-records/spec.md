@@ -26,3 +26,9 @@ The workflow SHALL compute the event commit range via its shared helper and SHAL
 #### Scenario: the range is empty
 - **WHEN** the shared helper successfully returns an empty range
 - **THEN** the workflow explicitly reports zero commits available for inspection
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `COMMIT-ATTRIBUTION-RECORDS-01` (Attribution checks use complete event-scoped commit messages) | **EXERCISED** | `.github/workflows/regression-guard.yml`, `scripts/changed_commits.sh` | `tests/test_commit_attribution_workflow.py` |

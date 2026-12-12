@@ -35,3 +35,10 @@ Legacy CI jobs SHALL make toolchain selection explicit before build or test exec
 
 - **WHEN** the runner's preinstalled Go version differs from the module's declared version
 - **THEN** the job installs or selects the required toolchain explicitly and reports a clear setup failure if it is unavailable
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `LEGACY-CI-GO-TOOLCHAIN-SELECTION-01` (Legacy CI selects each module's declared Go toolchain) | **EXERCISED** | `ci/gitlab-ci.yml` | `tests/regression/test_ci_go_toolchain_regression_FAIL_6a1595be.py` |
+| `LEGACY-CI-GO-TOOLCHAIN-SELECTION-02` (Legacy toolchain setup does not depend on implicit downloads) | **EXERCISED** | `ci/gitlab-ci.yml` | `tests/regression/test_ci_go_toolchain_regression_FAIL_6a1595be.py` |
