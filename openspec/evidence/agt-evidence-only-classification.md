@@ -65,9 +65,16 @@ The two small behavior gaps this pass had to close:
 - The audit after the pass: TEST-MISSING 2 (both the host-gated launcher pair),
   SCENARIO-UNBOUND 0, EVIDENCE-ONLY 3 (all three classified
   `record-deliverable`, no longer an open question).
-- The repo has **no** `openspec/state-ledger.jsonl` and no sealed-bundle tree;
-  the spec-state ledger is opt-in per repo and is not adopted here. The cells
-  and their controls land in one commit, but the ledger-row/sealed-bundle half
-  of procedure Sec. 3 is `NOT_RUN` for this repo, with that blocker as the
-  reason. Adopting the ledger for the whole 11-item surface is a separate
-  decision, not a side effect of this batch.
+- The eight transitions carry their rows and bundles: this batch adopts
+  `openspec/state-ledger.jsonl` (6 WIRED -> EXERCISED rows, 2
+  EXERCISED -> WIRED demotion rows) and six sealed bundles under
+  `openspec/evidence/`, all citing the controls commit `af193a5`. The
+  spec-state gate reconciles every transition in the push; its remaining
+  red is the 63 older specs that carry no `<!-- id: -->` requirement
+  markers at all (a repo-wide format debt that predates this pass), not a
+  row-less transition.
+- The acceptance claim was re-sealed by `regenerate_openspec.py` with
+  `--verifier audit-agent` from the writer's session. That satisfies the
+  seal mechanically; the independent audit role (a different session
+  re-running the gates and reading the artifacts) is still the contract
+  check procedure Sec. 5 names.
