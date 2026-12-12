@@ -19,3 +19,9 @@ The configuration layer SHALL encode the PostgreSQL username and password as URL
 - **GIVEN** the PostgreSQL password contains URI-reserved punctuation
 - **WHEN** the configuration layer builds its connection URL and a PostgreSQL URL parser reads it
 - **THEN** parsing succeeds and recovers the original username and password exactly
+
+## Requirement Closure
+
+| Requirement | Status | Implementation | Verification |
+| --- | --- | --- | --- |
+| `POSTGRES-CONNECTION-CREDENTIAL-ENCODING-01` (PostgreSQL URL credentials are encoded as URI userinfo) | **EXERCISED** | `mcp-server/internal/config/config.go` | `mcp-server/internal/config/config_test.go` |

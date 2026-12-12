@@ -1,0 +1,1 @@
+{"command":"cd mcp-server && go test ./internal/controlplane ./internal/web ./internal/auth ./internal/mcp ./internal/config -count=1 && cd .. && python3 -m pytest tests/test_mcp_docker_context.py -q","head":"beacd09464e7f2f5d1c46bf8b254a5ca74a81360","ran_at":"2026-12-12T05:05:06Z","result":"passed","tool":"go 1.23.4 / pytest 9.2.0"}

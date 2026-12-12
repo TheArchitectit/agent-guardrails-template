@@ -1,0 +1,1 @@
+{"assertion_id":"mcp-docker-context-01-rebinding-closure","expected":"the requirement MCP-DOCKER-CONTEXT-01 is exercised by its named control","finding_key":"queue-proof-backfill-2026-12-12","observed":"the context-exclusion contract tests pass; the one engine-requested test is skipped (no Docker daemon on this host) and no image build is claimed","verdict":"ACCEPTED"}
