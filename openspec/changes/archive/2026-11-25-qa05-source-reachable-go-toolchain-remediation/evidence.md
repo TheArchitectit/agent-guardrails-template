@@ -1,3 +1,4 @@
+<!-- spec: GO-ADVISORY-EVIDENCE-01 -->
 # QA-05 Go advisory scan evidence
 
 **Comparison baseline:** `e4f9b26`

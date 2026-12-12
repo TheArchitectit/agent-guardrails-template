@@ -1,3 +1,4 @@
+// spec: ISOLATION-LEVELS-01, SANDBOX-ISOLATION-LEVELS-01
 package guardrails
 
 // sandbox-isolation-levels R1 ("named levels with capability matrices"):

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// spec: JAVASCRIPT-DEPENDENCY-ADVISORY-REVIEW-01, JAVASCRIPT-DEPENDENCY-ADVISORY-REVIEW-02
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { copyFile, mkdir, mkdtemp, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';

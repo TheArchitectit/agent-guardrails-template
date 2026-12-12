@@ -1,3 +1,4 @@
+// spec: IDE-SELECTION-CONTRACT-01
 package web
 
 import (

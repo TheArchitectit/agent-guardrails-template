@@ -1,3 +1,4 @@
+<!-- spec: EXTERNAL-CONSUMER-VERIFICATION-01 -->
 # ops02 — the consumer-naming decision (2026-12-09)
 
 **Recorded:** 2026-12-09 (the lead, direct) · **Verdict:** GAPS-REMAIN →
