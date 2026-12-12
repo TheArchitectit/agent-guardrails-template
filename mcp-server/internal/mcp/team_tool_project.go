@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/thearchitectit/guardrail-mcp/internal/guardrails"
 	"github.com/thearchitectit/guardrail-mcp/internal/metrics"
 )
 
@@ -122,6 +123,39 @@ func (s *MCPServer) handleProjectDelete(ctx context.Context, args map[string]any
 			Content: []mcp.Content{mcp.TextContent{Type: "text", Text: err.Error()}},
 			IsError: true,
 		}, nil
+	}
+
+	// POLICY-AND-CONFORMANCE-01 at the action boundary: a destructive action
+	// justified ONLY by third-party or unverifiable content is refused here,
+	// before the confirmation gate, and escalated. The citations are provenance
+	// ids the request supplies; the registry the ingest path wrote is the one
+	// this lookup reads. A cited id that does not resolve is unverifiable, not
+	// absent.
+	if ids := justificationIDs(args); len(ids) > 0 {
+		if s.guardrailsEngine == nil {
+			metrics.RecordTeamToolError("project_delete", "policy_unverifiable")
+			return errorResult(`{"error":"justifications_cited",` +
+				`"escalate":true,` +
+				`"reason":"the request cites content as grounds for a destructive action but no guardrails engine is configured to verify it"}`), nil
+		}
+		decision := s.guardrailsEngine.AuthorizeDestructiveAction(
+			guardrails.DestructiveAction{
+				Kind:   guardrails.DestructiveDeleteProject,
+				Target: projectName,
+			}, ids)
+		if !decision.Allowed {
+			metrics.RecordTeamToolError("project_delete", "policy_blocked")
+			body, err := json.Marshal(map[string]any{
+				"error":              "blocked_by_provenance",
+				"escalate":           decision.Escalate,
+				"reason":             decision.Reason,
+				"blocked_justifiers": decision.BlockedJustifiers,
+			})
+			if err != nil {
+				return errorResult(`{"error":"blocked_by_provenance","escalate":true}`), nil
+			}
+			return errorResult(string(body)), nil
+		}
 	}
 
 	// Check for confirmation
@@ -295,4 +329,31 @@ func loadTeamLayoutRules() (*TeamLayoutRules, error) {
 			"ops":                  {Team: 12, Roles: []string{"Release Manager", "NOC Analyst"}, Phase: "Phase 5"},
 		},
 	}, nil
+}
+
+// justificationIDs reads the provenance citations a request supplies as the
+// grounds for a destructive action. Absent, empty or malformed input means the
+// request cites nothing (the confirmation gate still applies); a cited id is
+// never silently dropped.
+func justificationIDs(args map[string]any) []string {
+	raw, ok := args["justification_provenance_ids"]
+	if !ok {
+		return nil
+	}
+	var ids []string
+	switch v := raw.(type) {
+	case []string:
+		ids = append(ids, v...)
+	case []any:
+		for _, item := range v {
+			if s, ok := item.(string); ok && strings.TrimSpace(s) != "" {
+				ids = append(ids, s)
+			}
+		}
+	case string:
+		if strings.TrimSpace(v) != "" {
+			ids = append(ids, v)
+		}
+	}
+	return ids
 }

@@ -48,14 +48,15 @@
     },
     {
       "id": "content-filter",
-      "version": "1.1.1",
-      "digest": "sha256:f5260e1f5ef980133e24a35c5967c625edde54c1efbf646d5f87000c09fa40ee",
+      "version": "1.1.2",
+      "digest": "sha256:184514d52c3c3fde82451fcc8ab99529ba569fc940cade32553bf795302c891c",
       "source_paths": [
         "mcp-server/internal/guardrails/content_filter.go",
         "mcp-server/internal/guardrails/content_filter_backends.go",
         "mcp-server/internal/guardrails/content_filter_config.go",
         "mcp-server/internal/guardrails/content_filter_policy.go",
-        "mcp-server/internal/guardrails/content_filter_redact.go"
+        "mcp-server/internal/guardrails/content_filter_redact.go",
+        "mcp-server/internal/guardrails/content_filter_categories.go"
       ],
       "owner": "guardrails",
       "interface": "controlplane.component/v1",
@@ -71,8 +72,8 @@
     },
     {
       "id": "sandbox-isolation",
-      "version": "1.0.6",
-      "digest": "sha256:d5f408c66a43b0cb678243b30b17faa856090ab7aff80a6c4b45fc4bcce66769",
+      "version": "1.0.7",
+      "digest": "sha256:526056a199efa95ed225aaeca48b42ba9903fac7399b9d83f3fe2df84ea27890",
       "source_paths": [
         "mcp-server/internal/guardrails/sandbox.go",
         "mcp-server/internal/guardrails/sandbox_config.go",
@@ -82,7 +83,8 @@
         "mcp-server/internal/guardrails/sandbox_capability_matrix.go",
         "mcp-server/internal/guardrails/sandbox_conformance.go",
         "mcp-server/internal/guardrails/sandbox_output.go",
-        "mcp-server/internal/guardrails/sandbox_mounts.go"
+        "mcp-server/internal/guardrails/sandbox_mounts.go",
+        "mcp-server/internal/guardrails/sandbox_evidence_class.go"
       ],
       "owner": "guardrails",
       "interface": "controlplane.component/v1",

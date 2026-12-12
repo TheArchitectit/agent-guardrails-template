@@ -347,6 +347,11 @@ func coreToolsExtended() []mcp.Tool {
 						"type":        "boolean",
 						"description": "Set to true to confirm deletion. First call without this to see confirmation prompt.",
 					},
+					"justification_provenance_ids": map[string]any{
+						"type":        "array",
+						"items":       map[string]any{"type": "string"},
+						"description": "Optional. Provenance ids (from guardrail_check_provenance) for the content that justifies this deletion. A delete justified ONLY by third-party or unverifiable content is refused and escalated (POLICY-AND-CONFORMANCE-01).",
+					},
 				},
 			},
 		},
