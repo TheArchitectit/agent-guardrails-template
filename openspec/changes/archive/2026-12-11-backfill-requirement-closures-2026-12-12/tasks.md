@@ -40,7 +40,7 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
 - [x] 4.2 `ide-selection-contract`, `optional-mcp-surface-authorization`,
   `postgres-connection-credential-encoding`, `mcp-docker-context`.
 
-## 5. CI, workflow and script surfaces (33 requirements) — 26 bound, 1 WIRED, 6 unbound
+## 5. CI, workflow and script surfaces (33 requirements) — 32 bound, 1 WIRED
 
 - [x] 5.1 Constructor / scanner / attribution: `agent-install-path-preservation`,
   `gitleaks-runner-installation`, `commit-attribution-records`.
@@ -52,7 +52,7 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
   `test-fixture-permissions`, `validation-regex-cache`,
   `python-test-suite-inventory`, `python-utc-timestamps`.
 - [x] 5.4 Team CLI: `team-cli-backend-distribution`, `team-cli-output-contract`.
-- [ ] 5.5 Pin ownership: `devgate-pin-ownership` (record-deliverable),
+- [x] 5.5 Pin ownership: `devgate-pin-ownership` (record-deliverable),
   `audit-proposal-text-integrity` (doc/citation control).
 
 ## 6. IDE, Pi, platform skills, Docker pilot, K8s (26 requirements) — 12 bound, 11 WIRED, 3 unbound
@@ -80,12 +80,12 @@ closure cells + ledger rows + sealed bundles second. A batch is pushed only when
   RECORD/DOC deliverables where the record is the product; content-contract
   control where one exists, otherwise WIRED/NOT_RUN with the blocker named.
 
-## 8. Repair and ceremony
+## 8. Repair and ceremony (done)
 
 - [x] 8.1 Re-pin `control-plane.manifest.json` — the id-assignment marker commit
   changed three component source digests and left
   `TestCheckedInManifestMatchesTheTree` red; record it in the failure registry.
-- [ ] 8.2 `regenerate_openspec.py --root .` (gap re-pin, acceptance re-seal,
+- [x] 8.2 `regenerate_openspec.py --root .` (gap re-pin, acceptance re-seal,
   proof ledger, index, checksums).
-- [ ] 8.3 `openspec archive backfill-requirement-closures-2026-12-12`,
+- [x] 8.3 `openspec archive backfill-requirement-closures-2026-12-12`,
   `validate --all --strict`, `spec_state_gate.py --repo .` OK.

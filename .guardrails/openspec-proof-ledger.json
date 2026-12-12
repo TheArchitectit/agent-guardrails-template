@@ -1,15 +1,45 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T02:07:24Z",
+ "generated": "2026-12-12T05:18:53Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
     "spec": "openspec/specs/agent-install-path-preservation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/setup_agents.py",
+      "sha256": "f0ca886e39130227afbb10daa94117c7f3d450861d0c4d9e815b25485562b1e9",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_setup_agents.py",
+      "sha256": "1e8b2ee8d812d955396606b684fde8173866b64f14be68ede06292e602e9bec8",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "AGENT-INSTALL-PATH-PRESERVATION-02": {
     "spec": "openspec/specs/agent-install-path-preservation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/setup_agents.py",
+      "sha256": "f0ca886e39130227afbb10daa94117c7f3d450861d0c4d9e815b25485562b1e9",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_setup_agents.py",
+      "sha256": "1e8b2ee8d812d955396606b684fde8173866b64f14be68ede06292e602e9bec8",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "assembly-runtime-evidence": {
@@ -19,6 +49,20 @@
      {
       "path": "mcp-server/internal/controlplane/evaluate.go",
       "sha256": "e0c0621b3655cdb3b23ad8e8e9a5f0685805659ae2457525366d1a74088750ae",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/controlplane/tpl36_binding_test.go",
+      "sha256": "8e3f809f530a7412ee2ca3e5aa18a41ce84bc719ba5a1b345d356f7be298a318",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/control_plane_test.go",
+      "sha256": "bfe3a0f6402dba52eaa38320c0845ac376ee04d97d9656852889030a0b9d6347",
       "lines": [
        1
       ]
@@ -34,6 +78,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/controlplane/tpl36_binding_test.go",
+      "sha256": "8e3f809f530a7412ee2ca3e5aa18a41ce84bc719ba5a1b345d356f7be298a318",
+      "lines": [
+       1
+      ]
      }
     ]
    }
@@ -41,7 +92,15 @@
   "audit-proposal-text-integrity": {
    "AUDIT-PROPOSAL-TEXT-INTEGRITY-01": {
     "spec": "openspec/specs/audit-proposal-text-integrity/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_ci_and_advisory_contracts.py",
+      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "business-readiness-evidence": {
@@ -64,7 +123,14 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/content_filter_config.go",
-      "sha256": "a3171635112fae656f321c76943f90549b2459d2ce8547caf0bde8e96af621b7",
+      "sha256": "c1da0e4c87d6facf2d880e6ecff7fed50a03956836a8657a8a4e04ebddf1f18a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_policy.go",
+      "sha256": "b6ebdc6c93a44e2795205beb7482b895a19dd41af4ec8a7376a1810f6b28c1c2",
       "lines": [
        1
       ]
@@ -75,8 +141,36 @@
     "spec": "openspec/specs/categories-and-actions/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/evidence/run04_completeness_test.go",
+      "sha256": "14834580711d243a251d743d17353cf9d120fd422c636378193e995d953475d0",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/evidence/verify.go",
+      "sha256": "e0d9e95512342f716c0b96c570ca6c81bbb2eeec75b1c8ded28c89b1c8851f99",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/content_filter.go",
       "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_wiring.go",
+      "sha256": "1ca9b9889da382d6f8bddb97748f076693fd9d8ab7796a77dddfaab6f6bf4caf",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/run04_binding_test.go",
+      "sha256": "ebdca681c233160e317343b1dfbb6e75fd6848287facd959c3d58cdd0537a0e0",
       "lines": [
        1
       ]
@@ -92,6 +186,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_test.go",
+      "sha256": "c4aeab2a8efad8a9653c859195c7f4d0319313c6ed4a44d0371fe5ec397e0b02",
+      "lines": [
+       1
+      ]
      }
     ]
    }
@@ -102,9 +203,16 @@
     "sources": [
      {
       "path": "scripts/run_local_ci.sh",
-      "sha256": "fc39ce7aa95735cb2f6f682f63bec3f8dda1fa158abf0c02b61b51789a93d03c",
+      "sha256": "9e811052682991b0fdd97fc4ba20c2f7dcb927ce41b5157a356b048162b71f20",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_run_local_security_credential_issuance.py",
+      "sha256": "b49c3da643e3234152b422b01d6dab0179b68cc897dc5c6368e42422e16f1279",
+      "lines": [
+       1
       ]
      }
     ]
@@ -118,6 +226,20 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "scripts/check_runner_isolation.py",
+      "sha256": "16136d6c66f6842d58c2b72ce641cd5d08d98142f4eb6fccb09798589ccc7d62",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/test_check_runner_isolation.py",
+      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "lines": [
+       2
+      ]
      }
     ]
    },
@@ -127,6 +249,27 @@
      {
       "path": ".github/workflows/team-validation.yml",
       "sha256": "555a6162ff1f112dc8bb2e0d7eeb3758f976655f994926d4f33f6b323e56d28c",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/run_local_ci.sh",
+      "sha256": "9e811052682991b0fdd97fc4ba20c2f7dcb927ce41b5157a356b048162b71f20",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/test_check_runner_isolation.py",
+      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_mcp_docker_context.py",
+      "sha256": "c34979ee2647e8fa18db2735dbc627f68fe2d7f56f5172a3e2f0bdb006600878",
       "lines": [
        1
       ]
@@ -144,6 +287,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection_pipeline_test.go",
+      "sha256": "b910d711c37e258549207f57dffceba9781eb3a485c632ed71b7482f26cc98a5",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_scan.go",
+      "sha256": "3405a5b5f3410bed59fcbbd3f3831f49b9bad42b8e0139f1a6d4164af88c30fa",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection_test.go",
+      "sha256": "e9a0ba1a4ec6c66c9c23f60b630d69034b2bf402c72e53aaf5a8dcd171343517",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -151,8 +315,29 @@
     "spec": "openspec/specs/classification-and-mediation/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/injection_config.go",
+      "sha256": "e7f3a2529f90b6c058d116dda76c3d282f471135c47f30379e5eb26506c5bc69",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/injection_detection.go",
       "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_l1_failclosed_test.go",
+      "sha256": "0e24960288d450bd81cd2cdaac65c9e317f2fe0ac041f8a3f5e911b8fb8ba50c",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_l3_wiring_test.go",
+      "sha256": "610793ad23171f280e1cf19b4a43910a189d02b040ec70cb553f3e2d5c30c721",
       "lines": [
        1
       ]
@@ -163,8 +348,29 @@
     "spec": "openspec/specs/classification-and-mediation/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/content_filter_redact_test.go",
+      "sha256": "5bd3aca282288026d8987f3c748ad5d2b6faf4179120b3db56257964290793a1",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/provenance_scan.go",
-      "sha256": "f17cfcef0dd6677a1c16c8270dbe46efe9e390b86ce12d19911c6d5777ee79cc",
+      "sha256": "3405a5b5f3410bed59fcbbd3f3831f49b9bad42b8e0139f1a6d4164af88c30fa",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_test.go",
+      "sha256": "5003e921509903650e550c5c515fda1033004928e1f39387683ee5d513503b67",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_wiring.go",
+      "sha256": "1ca9b9889da382d6f8bddb97748f076693fd9d8ab7796a77dddfaab6f6bf4caf",
       "lines": [
        1
       ]
@@ -175,7 +381,29 @@
   "commit-attribution-records": {
    "COMMIT-ATTRIBUTION-RECORDS-01": {
     "spec": "openspec/specs/commit-attribution-records/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": ".github/workflows/regression-guard.yml",
+      "sha256": "7224c636a82fcbe5be4787955cf9bb0e2519c7930a9544f420fdbb4999d1f733",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/changed_commits.sh",
+      "sha256": "559a0566feb43c1aa6061ca0cdc56c84961c47a5c8fe4e15438db98830842c82",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_commit_attribution_workflow.py",
+      "sha256": "4f5aaca1025abd7e398238863811cb78af0fcf04f7f56ffcbb668d2ef1052410",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "compliance-probe-report-evidence": {
@@ -226,9 +454,23 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/sandbox_conformance.go",
-      "sha256": "fb49bd9eec42c455eff6f12030ebd67aad01e7982e9f3652ff15699d34dacd4a",
+      "sha256": "5f7abb726946d98e9cb7c5e146fd92f197b4f1b2e1d038c15e99ca2e5ae1d468",
       "lines": [
        1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_conformance_test.go",
+      "sha256": "ac609b39a1df81fd5e530a0fb30d0e72587a0470d3bb77a99aaa27350287a1c6",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/test_check_runner_isolation.py",
+      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "lines": [
+       2
       ]
      }
     ]
@@ -242,6 +484,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability.go",
+      "sha256": "068b96999f527be99abfc61a692eebd1a27124719f07157a7b6143f004abf54e",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_runtime_conformance_test.go",
+      "sha256": "b6039fdd864f8724df6ee927949f1abd4d2faa6ec714796676a3cbbe80fc87e7",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_sandbox_test.go",
+      "sha256": "f4e43cda17e7780ddc5a07bb193d00e11db8a9bd4df757174904da66c0be5ccb",
+      "lines": [
+       1
+      ]
      }
     ]
    }
@@ -249,11 +512,27 @@
   "devgate-pin-ownership": {
    "DEVGATE-PIN-OWNERSHIP-01": {
     "spec": "openspec/specs/devgate-pin-ownership/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_state_and_guide_contracts.py",
+      "sha256": "c91371ea627f0b7ca48f9f22c82d0f7af9e2a3048db0bb50c8b04601a9d9a554",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "DEVGATE-PIN-OWNERSHIP-02": {
     "spec": "openspec/specs/devgate-pin-ownership/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_state_and_guide_contracts.py",
+      "sha256": "c91371ea627f0b7ca48f9f22c82d0f7af9e2a3048db0bb50c8b04601a9d9a554",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "evidence-and-conformance": {
@@ -261,8 +540,29 @@
     "spec": "openspec/specs/evidence-and-conformance/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/evidence/evidence.go",
+      "sha256": "0b49b73e3240231a3db176ab56c0d42ade558d1cb41aa4793cba917b30c86a7a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_test.go",
+      "sha256": "5003e921509903650e550c5c515fda1033004928e1f39387683ee5d513503b67",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/mcp/evidence_wiring.go",
-      "sha256": "feea8652c8709583651d6b76fc6726f269b6c01ab24cb47262554c1a837f27c4",
+      "sha256": "1ca9b9889da382d6f8bddb97748f076693fd9d8ab7796a77dddfaab6f6bf4caf",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/run04_binding_test.go",
+      "sha256": "ebdca681c233160e317343b1dfbb6e75fd6848287facd959c3d58cdd0537a0e0",
       "lines": [
        1
       ]
@@ -278,6 +578,20 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_conformance_test.go",
+      "sha256": "bd595b9638b9fe209b73e97cbfb53495036ba91232bd95d928270cf7c9aba281",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_spec01_defaults_test.go",
+      "sha256": "8f5d83fc91d3b23a9f66562988439ac27df53827bcbdf79db6c8812f5f9aeb00",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -285,8 +599,22 @@
     "spec": "openspec/specs/evidence-and-conformance/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/injection_conformance_test.go",
+      "sha256": "bd595b9638b9fe209b73e97cbfb53495036ba91232bd95d928270cf7c9aba281",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/injection_detection.go",
       "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_l2_bounded_score_test.go",
+      "sha256": "3cf6d9dbb1e1f18933f0145e9a7dad0e3ea4ebd2d76b3914b6dd700f5cba54ba",
       "lines": [
        1
       ]
@@ -302,6 +630,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_redact_test.go",
+      "sha256": "5bd3aca282288026d8987f3c748ad5d2b6faf4179120b3db56257964290793a1",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -314,6 +649,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance_test.go",
+      "sha256": "73d500b03e3490f6adb1ff18402351adb84dd350e4f7630f0527042cc48f2607",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -323,6 +665,13 @@
      {
       "path": "mcp-server/internal/guardrails/content_filter_conformance.go",
       "sha256": "337993885a2cd64345590ae7323c1b770076885214982724ccd29b2afcc383dc",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance_test.go",
+      "sha256": "73d500b03e3490f6adb1ff18402351adb84dd350e4f7630f0527042cc48f2607",
       "lines": [
        1
       ]
@@ -339,29 +688,112 @@
   "gitlab-python-job-dependencies": {
    "GITLAB-PYTHON-JOB-DEPENDENCIES-01": {
     "spec": "openspec/specs/gitlab-python-job-dependencies/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_ci_and_advisory_contracts.py",
+      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "GITLAB-PYTHON-JOB-DEPENDENCIES-02": {
     "spec": "openspec/specs/gitlab-python-job-dependencies/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_ci_and_advisory_contracts.py",
+      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "gitleaks-runner-installation": {
    "GITLEAKS-RUNNER-INSTALLATION-01": {
     "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/gitleaks-history.sh",
+      "sha256": "7f89d5762670d64a44005f201da5290d18449f8d2aee873f64606b65c9bf70e0",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_gitleaks_temp_isolation.py",
+      "sha256": "0cf2427c340df45fe5d44a229ff6aa24edff6e7b77382ba287d67c035df75ba7",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "GITLEAKS-RUNNER-INSTALLATION-02": {
     "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/gitleaks-history.sh",
+      "sha256": "7f89d5762670d64a44005f201da5290d18449f8d2aee873f64606b65c9bf70e0",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_gitleaks_temp_isolation.py",
+      "sha256": "0cf2427c340df45fe5d44a229ff6aa24edff6e7b77382ba287d67c035df75ba7",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "GITLEAKS-RUNNER-INSTALLATION-03": {
     "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": ".github/workflows/secret-validation.yml",
+      "sha256": "d1a941aa4cfae8ab8afc673b5705d871b169c9ca0f38aab4952b89a961293143",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/gitleaks-history.sh",
+      "sha256": "7f89d5762670d64a44005f201da5290d18449f8d2aee873f64606b65c9bf70e0",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_gitleaks_temp_isolation.py",
+      "sha256": "0cf2427c340df45fe5d44a229ff6aa24edff6e7b77382ba287d67c035df75ba7",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "GITLEAKS-RUNNER-INSTALLATION-04": {
     "spec": "openspec/specs/gitleaks-runner-installation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/gitleaks-history.sh",
+      "sha256": "7f89d5762670d64a44005f201da5290d18449f8d2aee873f64606b65c9bf70e0",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_gitleaks_temp_isolation.py",
+      "sha256": "0cf2427c340df45fe5d44a229ff6aa24edff6e7b77382ba287d67c035df75ba7",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "go-advisory-automation": {
@@ -374,6 +806,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/tests/test_govulncheck_gate.py",
+      "sha256": "ea80e69e8e8d8eddd4f55f47e62f38df2e05e77873eb025f1f03557a66a845d7",
+      "lines": [
+       1
+      ]
      }
     ]
    }
@@ -381,19 +820,57 @@
   "go-advisory-evidence": {
    "GO-ADVISORY-EVIDENCE-01": {
     "spec": "openspec/specs/go-advisory-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_ci_and_advisory_contracts.py",
+      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "ide-client-initialization": {
    "IDE-CLIENT-INITIALIZATION-01": {
     "spec": "openspec/specs/ide-client-initialization/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "ide/vscode-extension/src/extension.ts",
+      "sha256": "ceb19d57f4433863ed8859d4261afcaf644f55b3913febf511f4ff3cb804f161",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_vscode_extension_initialization.py",
+      "sha256": "18abaa9a14e09ca9b0d38bdff800928f573ae41299d0d3819e233074ece56f44",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "ide-rest-endpoint": {
    "IDE-REST-ENDPOINT-01": {
     "spec": "openspec/specs/ide-rest-endpoint/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "ide/vscode-extension/src/extension.ts",
+      "sha256": "ceb19d57f4433863ed8859d4261afcaf644f55b3913febf511f4ff3cb804f161",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_ide_rest_endpoint_contract.py",
+      "sha256": "c2e5e0cea4b38e0263468a4904495fb898670788aadf7bd5145c046984f19674",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "ide-selection-contract": {
@@ -403,6 +880,13 @@
      {
       "path": "mcp-server/internal/web/handlers_ide.go",
       "sha256": "b63fb35149f31efabba05fcf3ea7ede44329217d696432acfc230f2fcccf3ccb",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/web/handlers_ide_selection_test.go",
+      "sha256": "522052073831e7b6ff504367e18266fd3688b834871bb3c2b3b33fed736ee1ad",
       "lines": [
        1
       ]
@@ -422,7 +906,28 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/provenance.go",
-      "sha256": "a2c6cacf6230edcb6dd204e0247416f43adce54f3989d86c2e744308e7b84dff",
+      "sha256": "b50aed75e5ecb1813765606ca1a08171bd587710536f4bbb038439ed357d03c2",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain_test.go",
+      "sha256": "46eea536edceca2d45364796ae57df6e923a6d4c0f0bd125de66ff6069911b2f",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_scan.go",
+      "sha256": "3405a5b5f3410bed59fcbbd3f3831f49b9bad42b8e0139f1a6d4164af88c30fa",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_test.go",
+      "sha256": "bf9ced21c577b60b721194f9c096e8bfccbd587e94e880afe9a68d0592722626",
       "lines": [
        1
       ]
@@ -433,8 +938,29 @@
     "spec": "openspec/specs/indirect-injection-provenance-records/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/provenance.go",
+      "sha256": "b50aed75e5ecb1813765606ca1a08171bd587710536f4bbb038439ed357d03c2",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_cache_test.go",
+      "sha256": "d1deba36c0ccfda2f22d7c30db62bbe355b3568a6470809344f5fe5c15d55f2f",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/provenance_chain.go",
-      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "sha256": "f8492e642fcb43556b54718ee6c6e4ef4dadbf891f7b702975fa7a3306a49832",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain_test.go",
+      "sha256": "46eea536edceca2d45364796ae57df6e923a6d4c0f0bd125de66ff6069911b2f",
       "lines": [
        1
       ]
@@ -445,8 +971,29 @@
     "spec": "openspec/specs/indirect-injection-provenance-records/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/provenance_integration_test.go",
+      "sha256": "411af0aa832052e47f13babe9c3591e9832819258dee16d961291e8fb31feb35",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_scan.go",
+      "sha256": "3405a5b5f3410bed59fcbbd3f3831f49b9bad42b8e0139f1a6d4164af88c30fa",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/mcp/tools_indirect_injection.go",
-      "sha256": "33ef20966c065aad986a40f5f23360c0e36d51093bd5cd1b2bc94bdf20e9ff10",
+      "sha256": "452af4f38c2311ca4861e6fea4f72b4b4e3df2ec3bfc3783a212a5346e6ec8d0",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection_test.go",
+      "sha256": "e9a0ba1a4ec6c66c9c23f60b630d69034b2bf402c72e53aaf5a8dcd171343517",
       "lines": [
        1
       ]
@@ -464,6 +1011,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability_matrix_test.go",
+      "sha256": "aa63ab73791c8555c3e5736306f1cfb976dcbcd85a71fc2a85e975aba1777eb2",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -476,6 +1030,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability_test.go",
+      "sha256": "84f94813fa6df96dbf7815d31dbdb30a8aae68d549d24d903d5e27ebb0880fbe",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_sandbox.go",
+      "sha256": "12cb4bb292f82835c3d1a98d4baaea06b9afb0ffd63e35e94fc0e3cfb8b67a55",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_sandbox_test.go",
+      "sha256": "f4e43cda17e7780ddc5a07bb193d00e11db8a9bd4df757174904da66c0be5ccb",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -485,6 +1060,27 @@
      {
       "path": "mcp-server/internal/guardrails/sandbox.go",
       "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_conformance.go",
+      "sha256": "5f7abb726946d98e9cb7c5e146fd92f197b4f1b2e1d038c15e99ca2e5ae1d468",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_runtime_conformance_test.go",
+      "sha256": "b6039fdd864f8724df6ee927949f1abd4d2faa6ec714796676a3cbbe80fc87e7",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_test.go",
+      "sha256": "d916c8fa29bdb32323a8d634755ef0906b53cc6374ecdbc95a13db79af373c0b",
       "lines": [
        1
       ]
@@ -502,6 +1098,13 @@
       "lines": [
        2
       ]
+     },
+     {
+      "path": "tests/test_ci_and_advisory_contracts.py",
+      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -513,6 +1116,13 @@
       "sha256": "7c662cb7594cefcd7f4d4df6318bfd4620b0905d8b9ad9533e01ee9fb12e220c",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_ci_and_advisory_contracts.py",
+      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "lines": [
+       1
       ]
      }
     ]
@@ -534,6 +1144,13 @@
       "lines": [
        2
       ]
+     },
+     {
+      "path": "tests/test_render_k8s_profile.py",
+      "sha256": "34c62b41ab0a4b5584de4b19278da14b7bbd461d421ea79c12fe383d54eac147",
+      "lines": [
+       1
+      ]
      }
     ]
    }
@@ -541,17 +1158,41 @@
   "legacy-ci-go-toolchain-selection": {
    "LEGACY-CI-GO-TOOLCHAIN-SELECTION-01": {
     "spec": "openspec/specs/legacy-ci-go-toolchain-selection/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/regression/test_ci_go_toolchain_regression_FAIL_6a1595be.py",
+      "sha256": "4f2c61230d9012f403fcc507132af48a877873461357a80a39203520dcb14d30",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "LEGACY-CI-GO-TOOLCHAIN-SELECTION-02": {
     "spec": "openspec/specs/legacy-ci-go-toolchain-selection/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/regression/test_ci_go_toolchain_regression_FAIL_6a1595be.py",
+      "sha256": "4f2c61230d9012f403fcc507132af48a877873461357a80a39203520dcb14d30",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "local-docker-compose-pilot": {
    "LOCAL-DOCKER-COMPOSE-PILOT-01": {
     "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_laptop_pilot_contract.py",
+      "sha256": "2ed4c233373b4f72e53692f806910e8b0fb6d84aef98716b7d6e0de308f91c79",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "LOCAL-DOCKER-COMPOSE-PILOT-02": {
     "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
@@ -563,15 +1204,39 @@
    },
    "LOCAL-DOCKER-COMPOSE-PILOT-04": {
     "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_laptop_pilot_contract.py",
+      "sha256": "2ed4c233373b4f72e53692f806910e8b0fb6d84aef98716b7d6e0de308f91c79",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "LOCAL-DOCKER-COMPOSE-PILOT-05": {
     "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_laptop_pilot_contract.py",
+      "sha256": "2ed4c233373b4f72e53692f806910e8b0fb6d84aef98716b7d6e0de308f91c79",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "LOCAL-DOCKER-COMPOSE-PILOT-06": {
     "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_laptop_pilot_contract.py",
+      "sha256": "2ed4c233373b4f72e53692f806910e8b0fb6d84aef98716b7d6e0de308f91c79",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "LOCAL-DOCKER-COMPOSE-PILOT-07": {
     "spec": "openspec/specs/local-docker-compose-pilot/spec.md",
@@ -601,26 +1266,50 @@
   "local-draft-ci-evidence": {
    "LOCAL-DRAFT-CI-EVIDENCE-01": {
     "spec": "openspec/specs/local-draft-ci-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_state_and_guide_contracts.py",
+      "sha256": "c91371ea627f0b7ca48f9f22c82d0f7af9e2a3048db0bb50c8b04601a9d9a554",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "mcp-docker-context": {
    "MCP-DOCKER-CONTEXT-01": {
     "spec": "openspec/specs/mcp-docker-context/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_mcp_docker_context.py",
+      "sha256": "c34979ee2647e8fa18db2735dbc627f68fe2d7f56f5172a3e2f0bdb006600878",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "mcp-image-codex-client-acceptance": {
    "MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-01": {
     "spec": "openspec/specs/mcp-image-codex-client-acceptance/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/run_mcp_image_codex_harness.sh",
+      "sha256": "00d270e97d7d806ab26cc029c795df725cb73982ba7818628d590fef0b52378d",
+      "lines": [
+       2
+      ]
+     }
+    ]
    },
    "MCP-IMAGE-CODEX-CLIENT-ACCEPTANCE-02": {
     "spec": "openspec/specs/mcp-image-codex-client-acceptance/spec.md",
     "sources": [
      {
       "path": "scripts/codex_mcp_runtime_smoke.sh",
-      "sha256": "d385a4a332a4bc8c1161794333cfc70a6c2f1137622e4676da45c40462362b6a",
+      "sha256": "059f4b13b9e0b593aa1ae8b8f9ab76ebc6986a5feca28ec4e41b98aa8adee478",
       "lines": [
        2
       ]
@@ -631,8 +1320,15 @@
     "spec": "openspec/specs/mcp-image-codex-client-acceptance/spec.md",
     "sources": [
      {
+      "path": "scripts/codex_mcp_runtime_smoke.sh",
+      "sha256": "059f4b13b9e0b593aa1ae8b8f9ab76ebc6986a5feca28ec4e41b98aa8adee478",
+      "lines": [
+       2
+      ]
+     },
+     {
       "path": "scripts/run_mcp_image_codex_harness.sh",
-      "sha256": "3cc912f203e6f0a391c614fa6a3f29aee5ad0097baa25e2e66e6bdf931907c70",
+      "sha256": "00d270e97d7d806ab26cc029c795df725cb73982ba7818628d590fef0b52378d",
       "lines": [
        2
       ]
@@ -649,6 +1345,13 @@
       "sha256": "02dede8e1c583a517c48eb4997c84be69f86e5e2a73bfb420bdee2a8e8934c63",
       "lines": [
        2
+      ]
+     },
+     {
+      "path": "tests/test_render_k8s_profile.py",
+      "sha256": "34c62b41ab0a4b5584de4b19278da14b7bbd461d421ea79c12fe383d54eac147",
+      "lines": [
+       1
       ]
      }
     ]
@@ -746,25 +1449,57 @@
   "multi-instance-revocation-evidence": {
    "MULTI-INSTANCE-REVOCATION-EVIDENCE-01": {
     "spec": "openspec/specs/multi-instance-revocation-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_qualification_record_contracts.py",
+      "sha256": "76ef3cbf93e834ed2879a330d50b5535bc760a4a9d5c8e7c1a5149eae079007e",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "numbered-design-status-evidence": {
    "NUMBERED-DESIGN-STATUS-EVIDENCE-01": {
     "spec": "openspec/specs/numbered-design-status-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_state_and_guide_contracts.py",
+      "sha256": "c91371ea627f0b7ca48f9f22c82d0f7af9e2a3048db0bb50c8b04601a9d9a554",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "openspec-archive-provenance": {
    "OPENSPEC-ARCHIVE-PROVENANCE-01": {
     "spec": "openspec/specs/openspec-archive-provenance/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_openspec_process_controls.py",
+      "sha256": "a7b7d9cdf4e85bf59e5487dea5e2ea4232defa12ac1ae04f5699684659b00926",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "openspec-catalog-identity": {
    "OPENSPEC-CATALOG-IDENTITY-01": {
     "spec": "openspec/specs/openspec-catalog-identity/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_openspec_process_controls.py",
+      "sha256": "a7b7d9cdf4e85bf59e5487dea5e2ea4232defa12ac1ae04f5699684659b00926",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "OPENSPEC-CATALOG-IDENTITY-02": {
     "spec": "openspec/specs/openspec-catalog-identity/spec.md",
@@ -774,13 +1509,29 @@
   "openspec-strict-validation": {
    "OPENSPEC-STRICT-VALIDATION-01": {
     "spec": "openspec/specs/openspec-strict-validation/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_openspec_process_controls.py",
+      "sha256": "a7b7d9cdf4e85bf59e5487dea5e2ea4232defa12ac1ae04f5699684659b00926",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "operational-recovery-rehearsal": {
    "OPERATIONAL-RECOVERY-REHEARSAL-01": {
     "spec": "openspec/specs/operational-recovery-rehearsal/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_qualification_record_contracts.py",
+      "sha256": "76ef3cbf93e834ed2879a330d50b5535bc760a4a9d5c8e7c1a5149eae079007e",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "optional-mcp-surface-authorization": {
@@ -790,6 +1541,48 @@
      {
       "path": "mcp-server/internal/auth/authz.go",
       "sha256": "9a2fc7223e88bb4c67986f73aafe3717d7ded8461f775aaa75e083c544e87d97",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/auth/authz_test.go",
+      "sha256": "44e4e4502495a1ba692364b53c0043eb60948c972f214f3383d3b222d18d0855",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/server.go",
+      "sha256": "09a884cf844fe12694c8ff167dcefae2cb748c963f3f2c70de9e6b8f2ae0be9b",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/streamable_http_authz_test.go",
+      "sha256": "11e40d58763348e6e23e491dd007af8b958979c5f521f072bfb2b4e19c41de72",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/vision_tools.go",
+      "sha256": "3847bbd0cdbe8f031ed81849821f080977ed9480c6c16bcc3fa394a590d50c2b",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/web/middleware.go",
+      "sha256": "fd1b0e7de6436ce517b203297e5a87ebdd30aed4a6ebea0dd60384e379044002",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/web/optional_vision_rest_test.go",
+      "sha256": "2a75d8e7c95e1512d53ed1b81fe635cb54438ca7a910c01a1b9576e94d71b749",
       "lines": [
        1
       ]
@@ -846,33 +1639,109 @@
   "pi-mcp-sdk-development": {
    "PI-MCP-SDK-DEVELOPMENT-01": {
     "spec": "openspec/specs/pi-mcp-sdk-development/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_state_and_guide_contracts.py",
+      "sha256": "c91371ea627f0b7ca48f9f22c82d0f7af9e2a3048db0bb50c8b04601a9d9a554",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "PI-MCP-SDK-DEVELOPMENT-02": {
     "spec": "openspec/specs/pi-mcp-sdk-development/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "pi-extension/mcp-bridge/mcp-client-optional.test.ts",
+      "sha256": "7e39c1e75a8aa9f0b0d1f746c1a896621841298af9e658a870b94031973a25d0",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "pi-extension/mcp-bridge/mcp-client.ts",
+      "sha256": "51608bc8b2c5bde8716d412973f2c66f6c0eb5b6ca1af45bb932de1eb32b85b1",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "pi-package-identity": {
    "PI-PACKAGE-IDENTITY-01": {
     "spec": "openspec/specs/pi-package-identity/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "pi-extension/install.mjs",
+      "sha256": "7c015abc6a14cfeefad7eb61a958b06b819a59e84198694aee68643126f44f14",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "pi-extension/tests/package-identity.test.ts",
+      "sha256": "57013e8d66cda3ca08970f5ca5b4b396ce4de274d3b324598d8d46ebeb611164",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "platform-skill-file-destinations": {
    "PLATFORM-SKILL-FILE-DESTINATIONS-01": {
     "spec": "openspec/specs/platform-skill-file-destinations/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/setup_agents.py",
+      "sha256": "f0ca886e39130227afbb10daa94117c7f3d450861d0c4d9e815b25485562b1e9",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_setup_agents.py",
+      "sha256": "1e8b2ee8d812d955396606b684fde8173866b64f14be68ede06292e602e9bec8",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "PLATFORM-SKILL-FILE-DESTINATIONS-02": {
     "spec": "openspec/specs/platform-skill-file-destinations/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/setup_agents.py",
+      "sha256": "f0ca886e39130227afbb10daa94117c7f3d450861d0c4d9e815b25485562b1e9",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_setup_agents.py",
+      "sha256": "1e8b2ee8d812d955396606b684fde8173866b64f14be68ede06292e602e9bec8",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "platform-state-evidence": {
    "PLATFORM-STATE-EVIDENCE-01": {
     "spec": "openspec/specs/platform-state-evidence/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_state_and_guide_contracts.py",
+      "sha256": "c91371ea627f0b7ca48f9f22c82d0f7af9e2a3048db0bb50c8b04601a9d9a554",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "policy-and-conformance": {
@@ -885,6 +1754,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_scan.go",
+      "sha256": "3405a5b5f3410bed59fcbbd3f3831f49b9bad42b8e0139f1a6d4164af88c30fa",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -893,7 +1769,28 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/provenance_chain.go",
-      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "sha256": "f8492e642fcb43556b54718ee6c6e4ef4dadbf891f7b702975fa7a3306a49832",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain_test.go",
+      "sha256": "46eea536edceca2d45364796ae57df6e923a6d4c0f0bd125de66ff6069911b2f",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection.go",
+      "sha256": "452af4f38c2311ca4861e6fea4f72b4b4e3df2ec3bfc3783a212a5346e6ec8d0",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection_test.go",
+      "sha256": "e9a0ba1a4ec6c66c9c23f60b630d69034b2bf402c72e53aaf5a8dcd171343517",
       "lines": [
        1
       ]
@@ -907,7 +1804,7 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/policy_pack.go",
-      "sha256": "3a55c1f816c186e1619093409b32e0def998349f56614e63213ff4bceec031e3",
+      "sha256": "def26eee80dc2603c73204c1efeef575fa602c5f15660dea1801568aa6a24057",
       "lines": [
        1
       ]
@@ -925,13 +1822,36 @@
   "postgres-connection-credential-encoding": {
    "POSTGRES-CONNECTION-CREDENTIAL-ENCODING-01": {
     "spec": "openspec/specs/postgres-connection-credential-encoding/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/config/config.go",
+      "sha256": "f424402393b6120b027390d79b8c8e1accd3e94cf8c5051bf99878d461027362",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/config/config_test.go",
+      "sha256": "bf13f0233ddbd21df9c7f712649f77461f4cda077fc4388de4892c95a420d10b",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "production-deployment-procedure": {
    "PRODUCTION-DEPLOYMENT-PROCEDURE-01": {
     "spec": "openspec/specs/production-deployment-procedure/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_state_and_guide_contracts.py",
+      "sha256": "c91371ea627f0b7ca48f9f22c82d0f7af9e2a3048db0bb50c8b04601a9d9a554",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "prompt-injection-classification-and-mediation": {
@@ -944,6 +1864,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_detection_pipeline_test.go",
+      "sha256": "b910d711c37e258549207f57dffceba9781eb3a485c632ed71b7482f26cc98a5",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_guardrails.go",
+      "sha256": "6ce0bc962ebc62054dd2910686bd44a4771b4c33bdd9cbbf6cc5d1a12e7ea75d",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_injection_test.go",
+      "sha256": "30eca21dc133a16aec8858fcff271de8121c7864f701a4801846b810b1033411",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -951,8 +1892,36 @@
     "spec": "openspec/specs/prompt-injection-classification-and-mediation/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/injection_config.go",
+      "sha256": "e7f3a2529f90b6c058d116dda76c3d282f471135c47f30379e5eb26506c5bc69",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/injection_detection.go",
       "sha256": "ba4fa6ffea7a8262126e4b72e8452c1b88e810a81bae6a92d7e432488a0bee23",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_l1_failclosed_test.go",
+      "sha256": "0e24960288d450bd81cd2cdaac65c9e317f2fe0ac041f8a3f5e911b8fb8ba50c",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_l3_wiring_test.go",
+      "sha256": "610793ad23171f280e1cf19b4a43910a189d02b040ec70cb553f3e2d5c30c721",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_startup_test.go",
+      "sha256": "a39c5042adc66d1174d3f1e79d9c0d0a22f9525126fb02ca10918dd543d5ada4",
       "lines": [
        1
       ]
@@ -964,7 +1933,28 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/provenance_scan.go",
-      "sha256": "f17cfcef0dd6677a1c16c8270dbe46efe9e390b86ce12d19911c6d5777ee79cc",
+      "sha256": "3405a5b5f3410bed59fcbbd3f3831f49b9bad42b8e0139f1a6d4164af88c30fa",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_test.go",
+      "sha256": "5003e921509903650e550c5c515fda1033004928e1f39387683ee5d513503b67",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_wiring.go",
+      "sha256": "1ca9b9889da382d6f8bddb97748f076693fd9d8ab7796a77dddfaab6f6bf4caf",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection_test.go",
+      "sha256": "e9a0ba1a4ec6c66c9c23f60b630d69034b2bf402c72e53aaf5a8dcd171343517",
       "lines": [
        1
       ]
@@ -977,8 +1967,29 @@
     "spec": "openspec/specs/prompt-injection-evidence-and-conformance/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/evidence/evidence.go",
+      "sha256": "0b49b73e3240231a3db176ab56c0d42ade558d1cb41aa4793cba917b30c86a7a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_test.go",
+      "sha256": "5003e921509903650e550c5c515fda1033004928e1f39387683ee5d513503b67",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/mcp/evidence_wiring.go",
-      "sha256": "feea8652c8709583651d6b76fc6726f269b6c01ab24cb47262554c1a837f27c4",
+      "sha256": "1ca9b9889da382d6f8bddb97748f076693fd9d8ab7796a77dddfaab6f6bf4caf",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_injection_test.go",
+      "sha256": "30eca21dc133a16aec8858fcff271de8121c7864f701a4801846b810b1033411",
       "lines": [
        1
       ]
@@ -994,6 +2005,20 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_conformance_test.go",
+      "sha256": "bd595b9638b9fe209b73e97cbfb53495036ba91232bd95d928270cf7c9aba281",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_spec01_defaults_test.go",
+      "sha256": "8f5d83fc91d3b23a9f66562988439ac27df53827bcbdf79db6c8812f5f9aeb00",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -1006,6 +2031,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/injection_l2_bounded_score_test.go",
+      "sha256": "3cf6d9dbb1e1f18933f0145e9a7dad0e3ea4ebd2d76b3914b6dd700f5cba54ba",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -1013,8 +2045,29 @@
     "spec": "openspec/specs/prompt-injection-evidence-and-conformance/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/conformance_gate_produce.go",
+      "sha256": "623f52908e665a383eaee1e6029c99341d386b910ad1474b8d6a0105bd7fa30c",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/conformance_gate_produce_test.go",
+      "sha256": "df813fc036c3ac1126e2c8afea8963386dd1644a4402b79397843ded0ec2115e",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/evidence_test.go",
+      "sha256": "5003e921509903650e550c5c515fda1033004928e1f39387683ee5d513503b67",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/mcp/evidence_wiring.go",
-      "sha256": "feea8652c8709583651d6b76fc6726f269b6c01ab24cb47262554c1a837f27c4",
+      "sha256": "1ca9b9889da382d6f8bddb97748f076693fd9d8ab7796a77dddfaab6f6bf4caf",
       "lines": [
        1
       ]
@@ -1027,8 +2080,43 @@
     "spec": "openspec/specs/provenance-policy-and-conformance/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/config_file_wiring_test.go",
+      "sha256": "c28face15a89de3146c7b682c0b35f95968a1c6d8549734d2578f46ea59cc463",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance.go",
+      "sha256": "b50aed75e5ecb1813765606ca1a08171bd587710536f4bbb038439ed357d03c2",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/provenance_config.go",
       "sha256": "484423365526180acfca49a7cfd22ab1ed081b0c388dded7f7a23738fea45abc",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_scan.go",
+      "sha256": "3405a5b5f3410bed59fcbbd3f3831f49b9bad42b8e0139f1a6d4164af88c30fa",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_test.go",
+      "sha256": "bf9ced21c577b60b721194f9c096e8bfccbd587e94e880afe9a68d0592722626",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection_test.go",
+      "sha256": "e9a0ba1a4ec6c66c9c23f60b630d69034b2bf402c72e53aaf5a8dcd171343517",
       "lines": [
        1
       ]
@@ -1040,7 +2128,28 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/provenance_chain.go",
-      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "sha256": "f8492e642fcb43556b54718ee6c6e4ef4dadbf891f7b702975fa7a3306a49832",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain_test.go",
+      "sha256": "46eea536edceca2d45364796ae57df6e923a6d4c0f0bd125de66ff6069911b2f",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection.go",
+      "sha256": "452af4f38c2311ca4861e6fea4f72b4b4e3df2ec3bfc3783a212a5346e6ec8d0",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_indirect_injection_test.go",
+      "sha256": "e9a0ba1a4ec6c66c9c23f60b630d69034b2bf402c72e53aaf5a8dcd171343517",
       "lines": [
        1
       ]
@@ -1054,7 +2163,7 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/provenance.go",
-      "sha256": "a2c6cacf6230edcb6dd204e0247416f43adce54f3989d86c2e744308e7b84dff",
+      "sha256": "b50aed75e5ecb1813765606ca1a08171bd587710536f4bbb038439ed357d03c2",
       "lines": [
        1
       ]
@@ -1066,7 +2175,7 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/provenance_chain.go",
-      "sha256": "2af92ceb6c98741da6dbf9b16e5331166a361f64278c6e76fc5036829e2beedb",
+      "sha256": "f8492e642fcb43556b54718ee6c6e4ef4dadbf891f7b702975fa7a3306a49832",
       "lines": [
        1
       ]
@@ -1077,8 +2186,22 @@
     "spec": "openspec/specs/provenance-records/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/provenance_chain.go",
+      "sha256": "f8492e642fcb43556b54718ee6c6e4ef4dadbf891f7b702975fa7a3306a49832",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/provenance_chain_test.go",
+      "sha256": "46eea536edceca2d45364796ae57df6e923a6d4c0f0bd125de66ff6069911b2f",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/mcp/tools_indirect_injection.go",
-      "sha256": "33ef20966c065aad986a40f5f23360c0e36d51093bd5cd1b2bc94bdf20e9ff10",
+      "sha256": "452af4f38c2311ca4861e6fea4f72b4b4e3df2ec3bfc3783a212a5346e6ec8d0",
       "lines": [
        1
       ]
@@ -1089,33 +2212,123 @@
   "python-test-suite-inventory": {
    "PYTHON-TEST-SUITE-INVENTORY-01": {
     "spec": "openspec/specs/python-test-suite-inventory/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/check_python_tests.py",
+      "sha256": "cfb2a6ec3f9ee438da06840a17c01a5076faa3fdc1d34d54f3c771384fd8890d",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/test_check_python_tests.py",
+      "sha256": "0ac282fb945d0e9f992ab5b2116b52012c8058410c27f2fd249f22067fe36a6f",
+      "lines": [
+       2
+      ]
+     }
+    ]
    }
   },
   "python-utc-timestamps": {
    "PYTHON-UTC-TIMESTAMPS-01": {
     "spec": "openspec/specs/python-utc-timestamps/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/log_aggregator.py",
+      "sha256": "78ee72b08d05425c8a00370a99883676599786b0408fb5dba6e42f5f751d2ecb",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/test_log_aggregator.py",
+      "sha256": "d635c506cffde015012b6a6ebb8d0a8134eb973c82608982d73696dd9b516716",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "PYTHON-UTC-TIMESTAMPS-02": {
     "spec": "openspec/specs/python-utc-timestamps/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/team_manager.py",
+      "sha256": "cf7b1aebe5ceaf0d17905bd43694ba712e3fdd308a9bb8f0da9f5a13cdd9eb47",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/test_team_manager.py",
+      "sha256": "9e81c390e52bdf1a5bf73507e65d67fad52a3d51a06b8ae17328f79feebe59c4",
+      "lines": [
+       2
+      ]
+     }
+    ]
    }
   },
   "regression-guard-committed-diff": {
    "REGRESSION-GUARD-COMMITTED-DIFF-01": {
     "spec": "openspec/specs/regression-guard-committed-diff/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/regression_check.py",
+      "sha256": "691a2b88b556b9cb4da9716115c0197c558e42c5f3ba7c14107a402ca8945fe4",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_regression_check.py",
+      "sha256": "5353f5d62dbaa6093ef63052c6ecf39b4100c41ed55a0991702bc476d97c8686",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "REGRESSION-GUARD-COMMITTED-DIFF-02": {
     "spec": "openspec/specs/regression-guard-committed-diff/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "scripts/regression_check.py",
+      "sha256": "691a2b88b556b9cb4da9716115c0197c558e42c5f3ba7c14107a402ca8945fe4",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "tests/test_regression_check.py",
+      "sha256": "5353f5d62dbaa6093ef63052c6ecf39b4100c41ed55a0991702bc476d97c8686",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "regression-guard-step-output": {
    "REGRESSION-GUARD-STEP-OUTPUT-01": {
     "spec": "openspec/specs/regression-guard-step-output/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": ".github/workflows/regression-guard.yml",
+      "sha256": "7224c636a82fcbe5be4787955cf9bb0e2519c7930a9544f420fdbb4999d1f733",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/regression/test_regression_guard_regression_FAIL_b7cf877c.py",
+      "sha256": "119352712cc9ffca10588eeaf570302a424c45d42e742c22304d38c13527cec0",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "release-metadata-delivery": {
@@ -1125,6 +2338,13 @@
      {
       "path": ".github/workflows/release-coverage.yml",
       "sha256": "415df3cf967587571cf77638ce558ae7ec962cab4aede14cc83ae77542c4c344",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "tests/test_release_coverage_workflow.py",
+      "sha256": "6078aeed1d51a50b4957d1d78f57c8144c38b7a0871f53a467da487d497d0c82",
       "lines": [
        1
       ]
@@ -1144,9 +2364,37 @@
     "sources": [
      {
       "path": "mcp-server/internal/guardrails/sandbox_conformance.go",
-      "sha256": "fb49bd9eec42c455eff6f12030ebd67aad01e7982e9f3652ff15699d34dacd4a",
+      "sha256": "5f7abb726946d98e9cb7c5e146fd92f197b4f1b2e1d038c15e99ca2e5ae1d468",
       "lines": [
        1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_conformance_test.go",
+      "sha256": "ac609b39a1df81fd5e530a0fb30d0e72587a0470d3bb77a99aaa27350287a1c6",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_mounts.go",
+      "sha256": "07aa0a2ca9be38c7db0294fbad6a859c0c16eeabdf1face556605c3b58e66cb9",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_mounts_test.go",
+      "sha256": "3b9145b4c5c30daa14abd0ce2e8213f9b11daabc8cd040c21e8e5e0ccf1cc60b",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/test_check_runner_isolation.py",
+      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "lines": [
+       2
       ]
      }
     ]
@@ -1160,6 +2408,34 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability.go",
+      "sha256": "068b96999f527be99abfc61a692eebd1a27124719f07157a7b6143f004abf54e",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability_test.go",
+      "sha256": "84f94813fa6df96dbf7815d31dbdb30a8aae68d549d24d903d5e27ebb0880fbe",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_runtime_conformance_test.go",
+      "sha256": "b6039fdd864f8724df6ee927949f1abd4d2faa6ec714796676a3cbbe80fc87e7",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_sandbox.go",
+      "sha256": "12cb4bb292f82835c3d1a98d4baaea06b9afb0ffd63e35e94fc0e3cfb8b67a55",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -1167,8 +2443,15 @@
     "spec": "openspec/specs/sandbox-conformance-and-evidence/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/sandbox_capability.go",
+      "sha256": "068b96999f527be99abfc61a692eebd1a27124719f07157a7b6143f004abf54e",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/sandbox_conformance.go",
-      "sha256": "fb49bd9eec42c455eff6f12030ebd67aad01e7982e9f3652ff15699d34dacd4a",
+      "sha256": "5f7abb726946d98e9cb7c5e146fd92f197b4f1b2e1d038c15e99ca2e5ae1d468",
       "lines": [
        1
       ]
@@ -1186,6 +2469,13 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability_matrix_test.go",
+      "sha256": "aa63ab73791c8555c3e5736306f1cfb976dcbcd85a71fc2a85e975aba1777eb2",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -1195,6 +2485,27 @@
      {
       "path": "mcp-server/internal/guardrails/sandbox.go",
       "sha256": "9ebe66a555b0605d6a68217a312256ba089ec8d22764e2e1be11cafa5c6d04ad",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_capability_test.go",
+      "sha256": "84f94813fa6df96dbf7815d31dbdb30a8aae68d549d24d903d5e27ebb0880fbe",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_sandbox.go",
+      "sha256": "12cb4bb292f82835c3d1a98d4baaea06b9afb0ffd63e35e94fc0e3cfb8b67a55",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_sandbox_test.go",
+      "sha256": "f4e43cda17e7780ddc5a07bb193d00e11db8a9bd4df757174904da66c0be5ccb",
       "lines": [
        1
       ]
@@ -1210,6 +2521,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_limits_test.go",
+      "sha256": "70257bbc5c90c50d5309c6f3e3b19c91ae89801e3862aa635e48bc0297dbfcc9",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_mounts.go",
+      "sha256": "07aa0a2ca9be38c7db0294fbad6a859c0c16eeabdf1face556605c3b58e66cb9",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/sandbox_test.go",
+      "sha256": "d916c8fa29bdb32323a8d634755ef0906b53cc6374ecdbc95a13db79af373c0b",
+      "lines": [
+       1
+      ]
      }
     ]
    }
@@ -1219,8 +2551,29 @@
     "spec": "openspec/specs/semantic-filtering-categories-and-actions/spec.md",
     "sources": [
      {
+      "path": "mcp-server/internal/guardrails/config_file_wiring_test.go",
+      "sha256": "c28face15a89de3146c7b682c0b35f95968a1c6d8549734d2578f46ea59cc463",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "mcp-server/internal/guardrails/content_filter_config.go",
-      "sha256": "a3171635112fae656f321c76943f90549b2459d2ce8547caf0bde8e96af621b7",
+      "sha256": "c1da0e4c87d6facf2d880e6ecff7fed50a03956836a8657a8a4e04ebddf1f18a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_policy.go",
+      "sha256": "b6ebdc6c93a44e2795205beb7482b895a19dd41af4ec8a7376a1810f6b28c1c2",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_taxonomy_test.go",
+      "sha256": "f2686caaf46f72488a08e600d2386a39e20575bbf45fdf9475c50b438a624e65",
       "lines": [
        1
       ]
@@ -1236,6 +2589,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_backends.go",
+      "sha256": "f491de8ec4670767a6382668144ed15f16ba37563710cc13376e447b59311cb4",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_test.go",
+      "sha256": "c4aeab2a8efad8a9653c859195c7f4d0319313c6ed4a44d0371fe5ec397e0b02",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_guardrails_test.go",
+      "sha256": "53fafd47bf8afaeaea561c0a2953da8fe2920141fb3446ab25c6d2ab9aff1b67",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -1245,6 +2619,27 @@
      {
       "path": "mcp-server/internal/guardrails/content_filter.go",
       "sha256": "7f7cd629ac692d029c95fdc76970aa55e0cb14903eaa471110f75b0133c13331",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_config.go",
+      "sha256": "c1da0e4c87d6facf2d880e6ecff7fed50a03956836a8657a8a4e04ebddf1f18a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_test.go",
+      "sha256": "c4aeab2a8efad8a9653c859195c7f4d0319313c6ed4a44d0371fe5ec397e0b02",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/tools_guardrails_test.go",
+      "sha256": "53fafd47bf8afaeaea561c0a2953da8fe2920141fb3446ab25c6d2ab9aff1b67",
       "lines": [
        1
       ]
@@ -1262,6 +2657,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_policy.go",
+      "sha256": "b6ebdc6c93a44e2795205beb7482b895a19dd41af4ec8a7376a1810f6b28c1c2",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_redact_test.go",
+      "sha256": "5bd3aca282288026d8987f3c748ad5d2b6faf4179120b3db56257964290793a1",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/mcp/secret_leak_redaction_test.go",
+      "sha256": "56c4d617886c30f14c2ba7a6be1cdf232420706e6f7cfae4dab0bbdb2cb1adb8",
+      "lines": [
+       1
+      ]
      }
     ]
    },
@@ -1271,6 +2687,20 @@
      {
       "path": "mcp-server/internal/guardrails/content_filter_conformance.go",
       "sha256": "337993885a2cd64345590ae7323c1b770076885214982724ccd29b2afcc383dc",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance_test.go",
+      "sha256": "73d500b03e3490f6adb1ff18402351adb84dd350e4f7630f0527042cc48f2607",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_taxonomy_test.go",
+      "sha256": "f2686caaf46f72488a08e600d2386a39e20575bbf45fdf9475c50b438a624e65",
       "lines": [
        1
       ]
@@ -1286,6 +2716,27 @@
       "lines": [
        1
       ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/content_filter_conformance_test.go",
+      "sha256": "73d500b03e3490f6adb1ff18402351adb84dd350e4f7630f0527042cc48f2607",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/policy_pack.go",
+      "sha256": "def26eee80dc2603c73204c1efeef575fa602c5f15660dea1801568aa6a24057",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/guardrails/policy_pack_test.go",
+      "sha256": "45deb68aa071b7ddad6b571571ddd24cc1af52e99f72901d641655c6a4c014b9",
+      "lines": [
+       1
+      ]
      }
     ]
    }
@@ -1294,6 +2745,13 @@
    "TEAM-CLI-BACKEND-DISTRIBUTION-01": {
     "spec": "openspec/specs/team-cli-backend-distribution/spec.md",
     "sources": [
+     {
+      "path": "cmd/team-cli/main.go",
+      "sha256": "507cafda923016f1e855b802f5fca030054c00f2c40d5f34b46da67e6d21af88",
+      "lines": [
+       1
+      ]
+     },
      {
       "path": "cmd/team-cli/main_test.go",
       "sha256": "a9d7772a4196a13a0951730fab72077fb8f5e2facb1bb4f75e3214d96142f8b6",
@@ -1306,6 +2764,13 @@
    "TEAM-CLI-BACKEND-DISTRIBUTION-02": {
     "spec": "openspec/specs/team-cli-backend-distribution/spec.md",
     "sources": [
+     {
+      "path": "cmd/team-cli/main.go",
+      "sha256": "507cafda923016f1e855b802f5fca030054c00f2c40d5f34b46da67e6d21af88",
+      "lines": [
+       1
+      ]
+     },
      {
       "path": "cmd/team-cli/main_test.go",
       "sha256": "a9d7772a4196a13a0951730fab72077fb8f5e2facb1bb4f75e3214d96142f8b6",
@@ -1321,6 +2786,27 @@
     "spec": "openspec/specs/team-cli-output-contract/spec.md",
     "sources": [
      {
+      "path": "cmd/team-cli/main.go",
+      "sha256": "507cafda923016f1e855b802f5fca030054c00f2c40d5f34b46da67e6d21af88",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "scripts/team_manager.py",
+      "sha256": "cf7b1aebe5ceaf0d17905bd43694ba712e3fdd308a9bb8f0da9f5a13cdd9eb47",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "path": "scripts/test_team_cli_status_output.py",
+      "sha256": "6d4d4121618881926042f5b64ed282c694729fe3f3da9a4feec01f99524a8790",
+      "lines": [
+       1
+      ]
+     },
+     {
       "path": "tests/regression/test_team_cli_output_contract.sh",
       "sha256": "fa973e0d4d983c608606ddfe8c9d35e36a2549dae7142dedcfddde6c15ac7b34",
       "lines": [
@@ -1333,33 +2819,94 @@
   "test-fixture-permissions": {
    "TEST-FIXTURE-PERMISSIONS-01": {
     "spec": "openspec/specs/test-fixture-permissions/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/guardrails/policy_signature_test.go",
+      "sha256": "a35d56c6885699a55454c80ade600aa03fbf5038462a8adb2b795de3756f8009",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "TEST-FIXTURE-PERMISSIONS-02": {
     "spec": "openspec/specs/test-fixture-permissions/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/secretfile/secretfile.go",
+      "sha256": "d67d9110cefdf3a2fdd272bd6c67993a18f7a82b3fd760eabf7b2721bc13411a",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/secretfile/secretfile_test.go",
+      "sha256": "ea6a5a8cfcbff83059b8f0c8cfdaec1084628c9d562480c0210d593a84c3ba33",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "validation-regex-cache": {
    "VALIDATION-REGEX-CACHE-01": {
     "spec": "openspec/specs/validation-regex-cache/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/validation/safe_regex.go",
+      "sha256": "827cdabeeec3107776992409ac826769aa03ba5044437e3f9063e7288f6ba290",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/validation/safe_regex_test.go",
+      "sha256": "b00228e67b90994f8e43af53724738f4e26c1928ac751f87dfb1d7558a79e536",
+      "lines": [
+       1
+      ]
+     }
+    ]
    },
    "VALIDATION-REGEX-CACHE-02": {
     "spec": "openspec/specs/validation-regex-cache/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "mcp-server/internal/validation/safe_regex.go",
+      "sha256": "827cdabeeec3107776992409ac826769aa03ba5044437e3f9063e7288f6ba290",
+      "lines": [
+       1
+      ]
+     },
+     {
+      "path": "mcp-server/internal/validation/safe_regex_test.go",
+      "sha256": "b00228e67b90994f8e43af53724738f4e26c1928ac751f87dfb1d7558a79e536",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   },
   "vscode-extension-linting": {
    "VSCODE-EXTENSION-LINTING-01": {
     "spec": "openspec/specs/vscode-extension-linting/spec.md",
-    "sources": []
+    "sources": [
+     {
+      "path": "tests/test_vscode_extension_linting.py",
+      "sha256": "c124b1aa4be5a785228cdad78140d23789396762224ce8aad566375ea2ef905d",
+      "lines": [
+       1
+      ]
+     }
+    ]
    }
   }
  },
  "summary": {
   "total": 136,
-  "proven": 70,
-  "unproven": 66
+  "proven": 119,
+  "unproven": 17
  }
 }

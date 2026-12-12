@@ -58,7 +58,10 @@ binding from prose.
 
 - `implementation_audit.py` TEST-MISSING drops by exactly the bound count; every
   remaining finding is named with its blocker.
-- `openspec_proof_gate.py --check` OK (every requirement BOUND to a
-  sha256-stable artifact that names it).
+- `openspec_proof_gate.py --check` reports the binding surface honestly: every
+  requirement with an artifact is BOUND; the four requirements that have no
+  artifact (the three NOT_RUN owner/consumer items and the register-identity
+  item) are reported unproven. A recorded absence is not a proof, so they are
+  not given a fabricated binding.
 - `spec_state_gate.py --repo .` OK for each pushed range.
 - `npx @fission-ai/openspec validate --all --strict` passes.
