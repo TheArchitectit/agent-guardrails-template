@@ -237,6 +237,17 @@ jobs:
       # ------------------------------------------------------------------
       # The run's own verdict, then the coverage claim the suite exists for.
       # ------------------------------------------------------------------
+      - name: NOT_RUN has an owner (not_run_monitor.py)
+        # Named directly, not via the runner: the coverage census reads the
+        # script name in the workflow, and this step runs exactly that script.
+        run: |
+          set +e
+          python3 scripts/not_run_monitor.py \
+            --report "$RUNNER_TEMP/gate-verdicts.log" --require-owner
+          rc=$?
+          [ "$rc" -eq 3 ] && { echo "not-run-monitor: NOT_RUN — no skip rows recorded this run"; exit 0; }
+          exit "$rc"
+
       - name: Suite verdict (no unexpected failure, no missing gate)
         if: always()
         run: python3 scripts/run_gate_suite.py --summary

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# // spec: evc-01, evc-02, evc-03, evc-04, evc-05, evc-06, evc-07
+# // spec: evc-01, evc-02, evc-03, evc-04, evc-05, evc-06, evc-07, evc-08, gate-report-01
 """evidence_claim_check.py — mock, stub, or deferral without evidence is not a decision.
 
 WHY THIS EXISTS (measured, not theoretical)
@@ -45,6 +45,7 @@ Exit codes: 0 pass | 1 violation | 2 usage/config error | 3 nothing scanned
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -150,18 +151,26 @@ def repository_id(root: Path) -> str | None:
 
 def scan(root: Path, allow_globs: list[str],
          exact_lines: dict[tuple[str, str, int], str] | None = None,
-         current_repository: str | None = None) -> tuple[list[dict], int]:
+         current_repository: str | None = None,
+         skip_dirs: frozenset[str] | set[str] | None = None) -> tuple[list[dict], int]:
+    """Scan the SCOPED first-party tree (evc-08) for unevidenced markers.
+
+    The walk honors ``.guardrails/scope.json``: a Rust consumer's ``target/``
+    held 146,786 generated files, and this gate read 71+ of their embedded
+    "TODO"/"stub" strings as source claims it had to find evidence for — a
+    finding about a build artifact is a finding about nothing. The walk
+    PRUNES skipped directories (gate_common.scoped_files) instead of listing
+    and filtering, so the cost is the first-party tree's, not the whole disk.
+    """
     import fnmatch
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gate_common
     exact_lines = exact_lines or {}
     used_exact = set()
     findings, files = [], 0
-    for p in root.rglob("*"):
-        if not p.is_file() or p.suffix.lower() in SKIP_SUFFIX:
+    for p, rel in gate_common.scoped_files(root, skip_dirs):
+        if p.suffix.lower() in SKIP_SUFFIX:
             continue
-        relative = p.relative_to(root)
-        if ".git" in relative.parts:
-            continue
-        rel = relative.as_posix()
         if any(fnmatch.fnmatch(rel, g) or fnmatch.fnmatch(p.name, g) for g in allow_globs):
             continue
         try:
@@ -247,6 +256,29 @@ def scan(root: Path, allow_globs: list[str],
     return findings, files
 
 
+def _finish(code: int, root: Path, files: int, surfaces: str,
+            json_mode: bool) -> int:
+    """The uniform gate report (gate-report-01..03), verdict preserved.
+
+    This gate had no `gate-report:` line, so the fleet's uniform reader could
+    not see the suite gate that guards every mock/stub/deferral. The report
+    keeps the exit contract (2 is usage and passes through unreported) and the
+    `--json` contract: the machine document owns stdout, so the report goes to
+    stderr in that mode rather than corrupting the JSON.
+    """
+    try:
+        import gate_report  # noqa: PLC0415  (scripts/ is the sibling root)
+    except ImportError:
+        print("gate-report: unavailable - the verdict stands without the report",
+              file=sys.stderr)
+        return code
+    with contextlib.redirect_stdout(sys.stderr if json_mode else sys.stdout):
+        return gate_report.finish(
+            "evidence-claim", code, root=root,
+            standard=["scripts/evidence_claim_check.py"],
+            surfaces=surfaces, checked=files if files else None)
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -276,7 +308,8 @@ def main() -> int:
 
     if files == 0:
         print("FATAL: no files scanned — refusing a vacuous pass", file=sys.stderr)
-        return EXIT_EMPTY
+        return _finish(EXIT_EMPTY, args.root, files,
+                       "no files scanned - a vacuous pass refused", args.json)
 
     if args.json:
         print(json.dumps({"files": files, "findings": len(findings),
@@ -297,13 +330,17 @@ def main() -> int:
         print("\nFAIL: mock/stub/deferred work must carry a followable reference. "
               "Use DEFERRED(owner=,reason=,review=), MOCK(src=,why=), or STUB(issue=,why=).",
               file=sys.stderr)
-        return EXIT_VIOLATION
+        return _finish(EXIT_VIOLATION, args.root, files,
+                       f"{len(findings)} unevidenced marker(s) over {files} file(s)",
+                       args.json)
     # --json must emit a parsable document and nothing else: a trailing human
     # line makes `json.loads(stdout)` fail on the clean path only, which is the
     # worst place for machine output to break.
     if not args.json:
         print("OK: every mock/stub/deferred marker carries evidence")
-    return EXIT_OK
+    return _finish(EXIT_OK, args.root, files,
+                   f"{files} file(s) scanned; every mock/stub/deferred marker carries evidence",
+                   args.json)
 
 
 if __name__ == "__main__":
