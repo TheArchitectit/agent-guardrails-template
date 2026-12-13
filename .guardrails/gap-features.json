@@ -157,6 +157,6 @@
  ],
  "acceptance": {
   "path": ".guardrails/gap-acceptance.claim.json",
-  "sha256": "sha256:dc791ddca1c9e6038e43caafb93a7dacfcbcbc8c165a76918f5765e0000ac9b4"
+  "sha256": "sha256:a9ab6215e1a98abf67ad195f78f6f65c9f7c59ff235725a1bf38c0915069e6cd"
  }
 }
