@@ -1,18 +1,52 @@
 #!/usr/bin/env python3
-# spec: REGRESSION-GUARD-COMMITTED-DIFF-01, REGRESSION-GUARD-COMMITTED-DIFF-02
+# // spec: gate-allwindow-01, rel-target-01
 """
-Regression Check Tool
-Scans staged/unstaged changes against failure registry to detect potential regressions.
+DevGate Regression Check Tool — language-agnostic.
+Auto-detects the project root and scans whatever source directories exist.
+Does NOT assume any specific language, package manager, or directory structure.
 
 Usage:
     python scripts/regression_check.py              # Check staged changes
-    python scripts/regression_check.py --unstaged   # Check unstaged changes
-    python scripts/regression_check.py --all        # Check all changes
-    python scripts/regression_check.py --pre-commit # Exit with error code if issues found
+    python scripts/regression_check.py --unstaged     # Check unstaged changes
+    python scripts/regression_check.py --all         # Check all changes (last tag, else HEAD~20, else root)
+    python scripts/regression_check.py --base REF     # Check committed content as diff REF...HEAD
+    python scripts/regression_check.py --range A..B   # Check an explicit git revision range (CI)
+    python scripts/regression_check.py --pre-commit   # Exit non-zero if issues found; exit 2 on empty scope
+    python scripts/regression_check.py --fail-if-empty # Exit 2 when the scope scanned zero files
+
+Vacuous-green contract: a run that scanned ZERO files prints a NOTHING
+SCANNED notice instead of the clean-pass line — "green" that evaluated no
+inputs is not evidence of a clean tree (see gate-execution-contract
+gate-vacuous-01). --fail-if-empty turns that notice into exit 2 for CI.
+--pre-commit implies --fail-if-empty (the trap: --staged before git add used
+to exit 0 with a green "0 over hard limit" summary on an empty scope).
 
 Environment Variables:
-    FAILURE_REGISTRY_PATH: Path to registry file
-    PREVENTION_RULES_PATH: Path to prevention rules directory
+    FAILURE_REGISTRY_PATH: Path to registry file (overrides the bundled+overlay merge)
+    PREVENTION_RULES_PATH: Path to prevention rules directory (overrides the merge)
+    DEVGATE_DB_PATH: Database connection string (if using schema health check)
+
+With no explicit path, rules and the failure registry are MERGED from the
+bundled .devgate/.guardrails/ baseline and the project's .guardrails/ overlay
+(see gate_overlay.py): overlay entries replace same-id baseline entries, new
+ids append. The same applies to the --registry / --rules flags.
+
+Diff scanning semantics:
+    Only ADDED lines ('+' lines of a unified diff) are scanned, so pre-existing
+    legitimate code is never flagged — only new introductions. The diff parser is
+    hunk-accurate: it tracks '+++' headers and '@@' hunk ranges so every finding
+    reports the real (path, new_line_number) instead of an offset into a
+    concatenated blob.
+
+    Each failure-registry entry may carry a `regression_pattern` (a regex that
+    must not reappear in added code) and an optional `file_glob` scoping it to
+    matching files, so docs and helper scripts can quote a pattern without
+    tripping the gate. An entry with NO `file_glob` does not scan prose at all
+    (PROSE_GLOBS: *.md, *.markdown, *.mdx, *.rst); name an extension in
+    `file_glob` to opt back in, or ("*",) for everything including docs. The two
+    files that DEFINE the patterns — the registry and pattern-rules.json — are
+    excluded from the added-line scan, since every pattern trivially matches its
+    own definition.
 """
 
 import argparse
@@ -23,120 +57,88 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import List, Dict, Tuple, Optional
 
-DEFAULT_REGISTRY_PATH = Path(".guardrails/failure-registry.jsonl")
-DEFAULT_RULES_PATH = Path(".guardrails/prevention-rules")
+# Hunk-accurate diff parsing + failure-registry pattern matching live in a
+# sibling module (keeps both files under DevGate's own 500-line hard limit).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gate_overlay  # noqa: E402
+from gate_common import exit_code_for, load_source_dirs  # noqa: E402
+from regression_audit import (  # noqa: E402
+    _detect_package_manager,
+    check_npm_audit,
+    print_npm_audit_report,
+)
+from regression_sizes import (  # noqa: E402
+    SRC_HARD,
+    SRC_SOFT,
+    TEST_HARD,
+    check_file_sizes,
+    format_severity,
+    print_file_size_report,
+)
+from regression_diff import (  # noqa: E402
+    SCANNED_STATUSES,
+    SELF_REFERENTIAL,
+    check_added_against_registry,
+    check_diff_against_patterns,
+    compile_registry_patterns,
+    get_added_lines,
+    get_changed_files,
+    get_diff_content,
+    glob_matches,
+    load_active_failures,
+    parse_diff,
+)
 
+# --- Project root by LAYOUT CONTRACT (never a marker walk-up) ---------------
+# The old find_project_root() walked up from Path.cwd() for the first
+# package.json/.git/Cargo.toml — the escape the 2026-09-20 audit proved for the
+# Node scanners (root settled on a shared sibling directory above the checkout)
+# was present here too, and is the same defect class root-anchor-01 forbids.
+# Both Python scanners now import the one shared contract (root-anchor-03).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from project_root import project_root_for  # noqa: E402  # guardrails-allow PREVENT-024: shared root-contract module defined in scripts/lib/project_root.py, not an external package
 
-def run_git_command(args: List[str]) -> Tuple[int, str, str]:
-    """Run a git command and return (returncode, stdout, stderr)."""
+PROJECT_ROOT = project_root_for(Path(__file__).resolve().parent.parent)
+
+# --- Source directories to scan (fw-scope-01; overlay-extensible) -----------
+# Candidates + scope.json extra_source_dirs/source_dirs — see gate_common.
+SOURCE_DIRS = load_source_dirs()
+
+# --- Git / failure registry / pattern rules (unchanged logic) ---------------
+
+def run_git_command(args: list[str]) -> tuple[int, str, str]:
     try:
-        result = subprocess.run(
-            ["git"] + args,
-            capture_output=True,
-            text=True,
-            cwd=Path.cwd()
-        )
+        result = subprocess.run(["git"] + args, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace",
+                                cwd=str(PROJECT_ROOT))
         return result.returncode, result.stdout, result.stderr
     except FileNotFoundError:
         return 1, "", "git command not found"
 
 
-def resolve_ci_range(base: str, head: str, merge_base: bool = False) -> Tuple[str, str]:
-    """Resolve and validate the CI comparison endpoints to full commit IDs."""
-    if not base or not head:
-        raise ValueError("both --base and --head are required for a CI range")
-    revisions = []
-    for revision in (base, head):
-        rc, stdout, stderr = run_git_command(
-            ["rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}"]
-        )
-        if rc != 0:
-            raise ValueError(f"CI range revision {revision!r} is unavailable: {stderr.strip()}")
-        revisions.append(stdout.strip())
-    base_commit, head_commit = revisions
-    rc, stdout, _ = run_git_command(["rev-parse", "--is-shallow-repository"])
-    if rc != 0 or stdout.strip() == "true":
-        raise ValueError("CI range history is shallow or cannot be verified completely")
-    if merge_base:
-        rc, stdout, stderr = run_git_command(["merge-base", "--all", base_commit, head_commit])
-        common_bases = stdout.split()
-        if rc != 0 or len(common_bases) != 1:
-            detail = stderr.strip() or f"expected one common ancestor, found {len(common_bases)}"
-            raise ValueError(f"CI PR range {base}..{head} has missing or ambiguous history: {detail}")
-        return common_bases[0], head_commit
-    rc, _, stderr = run_git_command(["merge-base", "--is-ancestor", base_commit, head_commit])
-    if rc != 0:
-        detail = "base is not an ancestor of head" if rc == 1 else stderr.strip()
-        raise ValueError(f"CI range {base}..{head} is incomplete or invalid: {detail}")
-    return base_commit, head_commit
+def print_registry_regression_report(violations: list[dict]) -> None:
+    """Report re-added failure-registry patterns with real file:line locations."""
+    if not violations:
+        return
+    print("\n" + "=" * 70)
+    print("FAILURE-REGISTRY REGRESSION (a known bug's pattern was re-added)")
+    print("=" * 70)
+    for v in violations:
+        print(f"\n  🚫 {format_severity(v['severity'])} - {v['failure_id']} "
+              f"at {v['file']}:{v['line']}")
+        if v["error_message"]:
+            print(f"      Original failure: {v['error_message'][:100]}")
+        if v["prevention_rule"]:
+            print(f"      Prevention: {v['prevention_rule']}")
+        print(f"      Matched pattern: {v['pattern']}")
+        print(f"      Added line: {v['added']}")
+    print("-" * 70)
+    print(f"  {len(violations)} registry regression(s)")
+    print("=" * 70)
 
 
-def get_changed_files(staged: bool = True, unstaged: bool = False,
-                      base: str | None = None, head: str | None = None,
-                      merge_base: bool = False,
-                      resolved_range: Tuple[str, str] | None = None) -> List[str]:
-    """Get list of changed files from git."""
-    if base is not None or head is not None:
-        range_base, range_head = resolved_range or resolve_ci_range(base, head, merge_base)
-        rc, stdout, stderr = run_git_command(["diff", "--name-only", "-z", range_base, range_head, "--"])
-        if rc != 0:
-            raise ValueError(f"cannot inspect CI range {base}..{head}: {stderr.strip()}")
-        files = [name for name in stdout.split("\0") if name]
-        if not files:
-            raise ValueError(f"CI range {base}..{head} is empty; refusing a vacuous scan")
-        return files
-
-    files = []
-
-    if staged:
-        rc, stdout, _ = run_git_command(["diff", "--cached", "--name-only", "-z"])
-        if rc == 0:
-            files.extend(stdout.split("\0") if stdout else [])
-
-    if unstaged:
-        rc, stdout, _ = run_git_command(["diff", "--name-only", "-z"])
-        if rc == 0:
-            files.extend(stdout.split("\0") if stdout else [])
-
-    return list(dict.fromkeys(f for f in files if f))
-
-
-def get_diff_content(file_path: str, staged: bool = True,
-                     base: str | None = None, head: str | None = None) -> str:
-    """Get diff content for a specific file."""
-    if base is not None and head is not None:
-        rc, stdout, stderr = run_git_command(["diff", base, head, "--", f":(literal){file_path}"])
-        if rc not in (0, 1):
-            raise ValueError(f"cannot read CI patch for {file_path}: {stderr.strip()}")
-        return stdout
-    cmd = ["diff", "--cached"] if staged else ["diff"]
-    rc, stdout, _ = run_git_command(cmd + ["--", f":(literal){file_path}"])
-    return stdout if rc in (0, 1) else ""
-
-
-def load_failure_registry(registry_path: Path) -> List[Dict]:
-    """Load failure entries from registry."""
-    if not registry_path.exists():
-        return []
-
-    entries = []
-    with open(registry_path, "r") as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith("#"):
-                try:
-                    entry = json.loads(line)
-                    if entry.get("status") == "active":
-                        entries.append(entry)
-                except json.JSONDecodeError:
-                    continue
-    return entries
-
-
-def validate_rule_regex(rule: Dict) -> bool:
-    """Validate regex patterns in a rule."""
+def validate_rule_regex(rule: dict) -> bool:
     pattern = rule.get("pattern", "")
     if pattern:
         try:
@@ -144,7 +146,6 @@ def validate_rule_regex(rule: Dict) -> bool:
         except re.error as e:
             print(f"Warning: Invalid regex in rule {rule.get('rule_id')}: {e}")
             return False
-
     forbidden = rule.get("forbidden_context", "")
     if forbidden:
         try:
@@ -152,285 +153,144 @@ def validate_rule_regex(rule: Dict) -> bool:
         except re.error as e:
             print(f"Warning: Invalid forbidden_context in rule {rule.get('rule_id')}: {e}")
             return False
-
     return True
 
 
-def load_prevention_rules(rules_path: Path) -> List[Dict]:
-    """Load prevention rules from rules directory."""
+class RuleRegistryError(RuntimeError):
+    """The prevention registry cannot yield a usable rule set.
+
+    Zero usable rules is not an empty scan, it is a broken gate: it would
+    check changes against nothing and report success — vacuous green (audit
+    H2). Callers must treat it as fatal regardless of --pre-commit.
+    """
+
+
+def load_prevention_rules(rules_path: Path | None = None) -> list[dict]:
+    """Enabled, regex-valid rules. rules_path=None merges DevGate's bundled
+    baseline with the current project's .guardrails/ overlay (gate_overlay.py);
+    an explicit directory reads that one source only, no merge.
+
+    Raises RuleRegistryError when nothing survives (missing, unreadable,
+    corrupt, all-disabled, or all-invalid-regex) — gate_overlay swallows
+    those into [], which must not read as a clean pass.
+    """
+    raw = gate_overlay.resolve_rules(PROJECT_ROOT, rules_path)
     rules = []
-
-    pattern_rules_file = rules_path / "pattern-rules.json"
-    if pattern_rules_file.exists():
-        try:
-            with open(pattern_rules_file, "r") as f:
-                data = json.load(f)
-                for rule in data.get("rules", []):
-                    if rule.get("enabled", True):
-                        if validate_rule_regex(rule):
-                            rule["rule_type"] = "pattern"
-                            rules.append(rule)
-        except (json.JSONDecodeError, IOError):
-            pass
-
-    semantic_rules_file = rules_path / "semantic-rules.json"
-    if semantic_rules_file.exists():
-        try:
-            with open(semantic_rules_file, "r") as f:
-                data = json.load(f)
-                for rule in data.get("rules", []):
-                    if rule.get("enabled", True):
-                        rule["rule_type"] = "semantic"
-                        rules.append(rule)
-        except (json.JSONDecodeError, IOError):
-            pass
-
+    for rule in raw:
+        if not rule.get("enabled", True):
+            continue
+        if rule.get("_kind") == "pattern" and not validate_rule_regex(rule):
+            continue
+        rule["rule_type"] = rule.get("_kind", "pattern")
+        rules.append(rule)
+    if not rules:
+        raise RuleRegistryError(
+            f"prevention registry yielded ZERO usable rules (loaded {len(raw)} "
+            f"raw from {'merged bundled+overlay' if rules_path is None else rules_path}) "
+            f"— the gate would report success having checked nothing"
+        )
     return rules
 
 
-def check_file_against_failures(
-    file_path: str,
-    failures: List[Dict]
-) -> List[Dict]:
-    """Check if file is in affected_files of any active failure."""
+def check_file_against_failures(file_path: str, failures: list[dict]) -> list[dict]:
     matching_failures = []
-
     for failure in failures:
         affected_files = failure.get("affected_files", [])
         for affected in affected_files:
-            # Use fnmatch for proper glob pattern matching
             if fnmatch.fnmatch(file_path, affected):
                 matching_failures.append(failure)
                 break
-
     return matching_failures
 
 
-def _glob_to_regex(glob: str) -> "re.Pattern[str]":
-    """Translate a repo-relative glob to a regex (same contract as the Node scanner).
-
-    ``*`` never crosses a path separator and ``**`` does. Python's ``fnmatch``
-    lets ``*`` cross ``/``, so reusing it here would silently widen a rule
-    scoped to ``src/*.py`` into one matching ``src/a/b.py``.
-    """
-    out = []
-    i = 0
-    while i < len(glob):
-        ch = glob[i]
-        if ch == "*":
-            if glob[i:i + 3] == "**/":
-                out.append("(?:.*/)?")
-                i += 3
-                continue
-            if glob[i:i + 2] == "**":
-                out.append(".*")
-                i += 2
-                continue
-            out.append("[^/]*")
-            i += 1
-            continue
-        if ch == "?":
-            out.append("[^/]")
-            i += 1
-            continue
-        out.append(re.escape(ch))
-        i += 1
-    return re.compile("^" + "".join(out) + "$")
-
-
-def rule_applies_to(rule: Dict, file_path: str) -> bool:
-    """True when the rule's declared ``file_glob`` covers this path.
-
-    A rule may scope itself to a file kind. That declaration was ignored here
-    entirely - ``file_glob`` had ZERO readers in this module while all 32
-    shipped pattern rules declare one - so a rule written for ``Dockerfile*``
-    fired against every changed Markdown, Python and JSON file. The Node
-    scanner (``guardrails-scan.mjs``) has always consulted it, which is why the
-    two scanners disagreed about the same rule set.
-    """
-    globs = rule.get("file_glob")
-    if not isinstance(globs, list) or not globs:
-        return True
-    # Basename OR repo-relative path, matching the shared ``glob_matches``
-    # contract used by the other gates in this family. The rules are authored
-    # as file KINDS ("*.py", "*.gd", "*.js"), and a path-only match would make
-    # nearly every one of them dead the moment a file sits in a subdirectory -
-    # which is the same silent-scope failure this fix exists to remove.
-    base = file_path.rsplit("/", 1)[-1]
-    return any(
-        _glob_to_regex(g).match(file_path) or ("/" not in g and _glob_to_regex(g).match(base))
-        for g in globs
-    )
-
-
-def check_diff_against_patterns(
-    diff_content: str,
-    rules: List[Dict],
-    file_path: str | None = None,
-) -> List[Dict]:
-    """Check diff content against pattern rules."""
-    violations = []
-
-    # Extract added lines only (lines starting with +)
-    added_lines = []
-    for line in diff_content.split("\n"):
-        if line.startswith("+") and not line.startswith("+++"):
-            added_lines.append(line[1:])  # Remove the + prefix
-
-    added_content = "\n".join(added_lines)
-
+def rules_for_file(rules: list[dict], file_path: str) -> list[dict]:
+    """Scope rules to the file via their optional file_glob (full-path OR
+    basename match); empty/missing glob = every file. exclude_glob is the
+    rule's boundary-file exemption contract (guardrails-scan.mjs
+    `ruleAppliesTo` honors it) — both must, or the scanners disagree."""
+    scoped = []
     for rule in rules:
-        if rule.get("rule_type") != "pattern":
+        excludes = rule.get("exclude_glob") or []
+        if excludes and glob_matches(file_path, excludes):
             continue
-
-        # Scope first: a rule that does not apply to this file cannot be
-        # violated by it, regardless of what the regex would match.
-        if file_path is not None and not rule_applies_to(rule, file_path):
+        globs = rule.get("file_glob") or []
+        if globs and not glob_matches(file_path, globs):
             continue
-
-        pattern = rule.get("pattern")
-        if not pattern:
-            continue
-
-        try:
-            if re.search(pattern, added_content, re.MULTILINE):
-                # Check forbidden context if specified
-                forbidden = rule.get("forbidden_context")
-                if forbidden and re.search(forbidden, added_content, re.MULTILINE):
-                    continue  # Context suggests this is OK
-
-                violations.append({
-                    "rule_id": rule.get("rule_id"),
-                    "name": rule.get("name"),
-                    "message": rule.get("message"),
-                    "severity": rule.get("severity", "warning"),
-                    "suggestion": rule.get("suggestion"),
-                    "failure_id": rule.get("failure_id"),
-                })
-        except re.error:
-            continue  # Invalid regex, skip
-
-    return violations
+        scoped.append(rule)
+    return scoped
 
 
-def format_severity(severity: str) -> str:
-    """Format severity with color codes (if terminal supports it)."""
-    colors = {
-        "critical": "\033[91m",  # Red
-        "high": "\033[93m",      # Yellow
-        "medium": "\033[94m",    # Blue
-        "low": "\033[90m",       # Gray
-        "error": "\033[91m",
-        "warning": "\033[93m",
-    }
-    reset = "\033[0m"
+ADVISORY_SEVERITIES = ("low", "medium", "warning", "info")
 
-    if sys.stdout.isatty():
-        return f"{colors.get(severity.lower(), '')}{severity.upper()}{reset}"
-    return severity.upper()
+def is_blocking(failures: list[dict], violations: list[dict]) -> bool:
+    """Severity ladder — one contract across the gate family.
 
-
-def run_regression_check(
-    registry_path: Path,
-    rules_path: Path,
-    staged: bool = True,
-    unstaged: bool = False,
-    verbose: bool = False,
-    base: str | None = None,
-    head: str | None = None,
-    merge_base: bool = False,
-) -> Tuple[int, List[Dict]]:
+    guardrails-scan.mjs treats warning as non-blocking, and 1149896 made
+    info findings advisory in this gate — but the Known-Bug-History check
+    ignored severity entirely, so an ACTIVE warning-severity entry (a filed,
+    not-yet-fixed bug) hard-blocked every commit touching its file while the
+    report printed "⚠️ WARNING". Now low/medium/warning/info report without
+    gating; high/critical/error, and a MISSING severity (conservative, as
+    before), block. Reintroduction of a fixed bug stays a hard gate via
+    check_added_against_registry, which ignores this ladder.
     """
-    Run full regression check.
-    Returns (issue_count, issues_details).
-    """
+    def blocks(entry: dict, default: str) -> bool:
+        return (entry.get("severity") or default).lower() not in ADVISORY_SEVERITIES
+    return any(blocks(f, "high") for f in failures) or any(blocks(v, "warning") for v in violations)
+
+
+def run_regression_check(registry_path: Path | None = None, rules_path: Path | None = None,
+                         staged: bool = True,
+                         unstaged: bool = False,
+                         verbose: bool = False,
+                         git_range: str | None = None, base: str | None = None,
+                         all_scope: bool = False) -> tuple[int, list[dict], int]:
     issues = []
-
-    # Load data
-    failures = load_failure_registry(registry_path)
+    entries, _owner = gate_overlay.resolve_registry(PROJECT_ROOT, registry_path, statuses=SCANNED_STATUSES)
+    failures = load_active_failures(entries)
     rules = load_prevention_rules(rules_path)
-
-    if verbose:
-        print(f"Loaded {len(failures)} active failures, {len(rules)} enabled rules")
-
-    # Resolve CI endpoints once so both path discovery and every patch use the
-    # exact same validated comparison range.
-    committed_range = resolve_ci_range(base, head, merge_base) if base is not None or head is not None else None
-    changed_files = get_changed_files(staged=staged, unstaged=unstaged, base=base, head=head,
-                                      merge_base=merge_base, resolved_range=committed_range)
-
+    changed_files = get_changed_files(run_git_command, staged=staged, unstaged=unstaged,
+                                      git_range=git_range, base=base,
+                                      all_scope=all_scope)
     if not changed_files:
         if verbose:
             print("No changed files to check")
-        return 0, []
-
-    if verbose:
-        print(f"Checking {len(changed_files)} changed file(s)...")
-
-    # Check each file
+        return 0, [], 0
     for file_path in changed_files:
-        file_issues = {
-            "file": file_path,
-            "failures": [],
-            "violations": [],
-        }
-
-        # Check against failure registry
+        file_issues = {"file": file_path, "failures": [], "violations": []}
         matching_failures = check_file_against_failures(file_path, failures)
         if matching_failures:
             file_issues["failures"] = matching_failures
-
-        # Check diff against pattern rules
-        if committed_range is not None:
-            patches = [get_diff_content(file_path, base=committed_range[0], head=committed_range[1])]
-        else:
-            patches = []
-            if staged:
-                patches.append(get_diff_content(file_path, staged=True))
-            if unstaged:
-                patches.append(get_diff_content(file_path, staged=False))
-        violations = []
-        for patch in patches:
-            if patch:
-                violations.extend(check_diff_against_patterns(patch, rules, file_path))
-        seen_rules = set()
-        for violation in violations:
-            rule_id = violation.get("rule_id")
-            if rule_id not in seen_rules:
-                file_issues["violations"].append(violation)
-                seen_rules.add(rule_id)
-
+        diff = get_diff_content(run_git_command, file_path, staged=staged, unstaged=unstaged,
+                                git_range=git_range, base=base, all_scope=all_scope)
+        if diff:
+            violations = check_diff_against_patterns(diff, rules_for_file(rules, file_path), file_path)
+            if violations:
+                file_issues["violations"] = violations
         if file_issues["failures"] or file_issues["violations"]:
+            file_issues["blocking"] = is_blocking(file_issues["failures"], file_issues["violations"])
             issues.append(file_issues)
+    return len(issues), issues, len(changed_files)
 
-    return len(issues), issues
 
-
-def print_report(issues: List[Dict], verbose: bool = False):
-    """Print formatted report of issues."""
+def print_report(issues: list[dict], verbose: bool = False):
     if not issues:
         print("\n✓ No potential regressions detected")
         return
-
     print("\n" + "=" * 70)
     print("REGRESSION CHECK REPORT")
     print("=" * 70)
-
     for issue in issues:
         file_path = issue["file"]
         print(f"\n📄 {file_path}")
         print("-" * 70)
-
-        # Print matching failures
         for failure in issue["failures"]:
             severity = format_severity(failure.get("severity", "medium"))
             print(f"\n  ⚠️  {severity} - Known Bug History")
-            print(f"      Failure ID: {failure['failure_id']}")
+            print(f"      Failure ID: {failure.get('failure_id', 'N/A')}")
             print(f"      Category: {failure.get('category', 'unknown')}")
             print(f"      Previous Error: {failure.get('error_message', 'N/A')[:80]}...")
             print(f"      Prevention: {failure.get('prevention_rule', 'N/A')}")
-
-        # Print pattern violations
         for violation in issue["violations"]:
             severity = format_severity(violation.get("severity", "warning"))
             print(f"\n  🚫 {severity} - Pattern Violation")
@@ -440,100 +300,185 @@ def print_report(issues: List[Dict], verbose: bool = False):
                 print(f"      Related Failure: {violation['failure_id']}")
             if violation.get("suggestion"):
                 print(f"      Suggestion: {violation['suggestion']}")
-
     print("\n" + "=" * 70)
     print(f"Total files with potential issues: {len(issues)}")
     print("=" * 70)
-    print("\nReview the above carefully before committing.")
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Check for potential regressions in changed code",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
-Examples:
-    %(prog)s                    # Check staged changes
-    %(prog)s --unstaged         # Check unstaged changes
-    %(prog)s --all              # Check all changes
-    %(prog)s --pre-commit       # Exit with error if issues found
-        """
-    )
-
+    parser = argparse.ArgumentParser(description="Check for potential regressions in changed code",
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    # No explicit path (flag or env) -> bundled baseline + project overlay
+    # are MERGED (gate_overlay.py). An explicit path collapses to a single
+    # source, no merge — the caller said exactly what to read.
     parser.add_argument("--registry", "-r", type=Path,
-                        default=Path(os.getenv("FAILURE_REGISTRY_PATH", DEFAULT_REGISTRY_PATH)),
-                        help="Path to failure registry")
+                        default=Path(os.environ["FAILURE_REGISTRY_PATH"]) if "FAILURE_REGISTRY_PATH" in os.environ else None)
     parser.add_argument("--rules", type=Path,
-                        default=Path(os.getenv("PREVENTION_RULES_PATH", DEFAULT_RULES_PATH)),
-                        help="Path to prevention rules directory")
-
-    # What to check
+                        default=Path(os.environ["PREVENTION_RULES_PATH"]) if "PREVENTION_RULES_PATH" in os.environ else None)
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--staged", action="store_true", default=True,
-                       help="Check staged changes (default)")
-    group.add_argument("--unstaged", "-u", action="store_true",
-                       help="Check unstaged changes")
-    group.add_argument("--all", "-a", action="store_true",
-                       help="Check both staged and unstaged changes")
-    parser.add_argument("--base", help="CI base commit (requires --head; fails closed on an empty range)")
-    parser.add_argument("--head", help="CI head commit (requires --base; fails closed on an empty range)")
-    parser.add_argument("--merge-base", action="store_true",
-                        help="For PRs, scan the unique merge-base-to-head range")
-
-    # Output options
+    group.add_argument("--staged", action="store_true", default=True)
+    group.add_argument("--unstaged", "-u", action="store_true")
+    group.add_argument("--all", "-a", action="store_true")
+    group.add_argument("--range", metavar="REV_RANGE", default=None,
+                       help="scan an explicit git revision range verbatim "
+                            "(A..B, A...B, or a bare commit) — CI event ranges "
+                            "like github.event.before..github.sha that --base "
+                            "cannot express. Fails closed: an unresolvable range "
+                            "raises instead of scanning nothing.")
+    parser.add_argument("--base", default=None, metavar="REF",
+                        help="also scan committed content as diff REF...HEAD "
+                             "(answers 'the pushed branch was never audited': a clean "
+                             "checkout has no staged changes for --staged to see)")
+    parser.add_argument("--fail-if-empty", action="store_true",
+                        help="exit 2 when the selected scope scanned zero files, "
+                             "so CI cannot green-light a run that evaluated nothing")
     parser.add_argument("--pre-commit", action="store_true",
-                        help="Exit with non-zero code if issues found (for pre-commit hooks)")
-    parser.add_argument("--json", action="store_true",
-                        help="Output results as JSON")
-    parser.add_argument("--verbose", "-v", action="store_true",
-                        help="Verbose output")
-    parser.add_argument("--quiet", "-q", action="store_true",
-                        help="Only output on issues found")
-
+                        help="exit non-zero on findings; exit 2 on an empty scope "
+                             "(implies --fail-if-empty — zero inputs must not pass)")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--no-file-sizes", action="store_true")
+    parser.add_argument("--no-audit", action="store_true")
+    parser.add_argument("--verbose", "-v", action="store_true")
+    parser.add_argument("--quiet", "-q", action="store_true")
+    parser.add_argument("--soft-as-hard", action="store_true")
+    parser.add_argument("--soft-as-hard-base", default=None)
     args = parser.parse_args()
 
-    if bool(args.base) != bool(args.head):
-        parser.error("--base and --head must be supplied together")
-    if args.base and (args.unstaged or args.all):
-        parser.error("CI range mode cannot be combined with local diff selectors")
-    if args.merge_base and not args.base:
-        parser.error("--merge-base requires --base and --head")
+    if args.all and args.pre_commit:
+        print(
+            "warning: --all scopes the scan to every change since the last tag "
+            "(or HEAD~20), not to the change under review. Combined with "
+            "--pre-commit it reports pre-existing debt as if this change caused "
+            "it, so on a repository with legacy oversize files the gate is "
+            "permanently red and gets ignored. Use --staged --pre-commit for a "
+            "commit/merge gate, and reserve --all for scheduled drift sweeps "
+            "and release gates.",
+            file=sys.stderr,
+        )
 
-    # Determine what to check
-    staged = args.staged and not args.unstaged and not args.all
+    staged = args.staged and not args.unstaged and not args.all and not args.range
     unstaged = args.unstaged or args.all
     if args.all:
         staged = True
 
-    # Run check
-    try:
-        count, issues = run_regression_check(
-            registry_path=args.registry,
-            rules_path=args.rules,
-            staged=staged,
-            unstaged=unstaged,
-            verbose=args.verbose and not args.quiet,
-            base=args.base,
-            head=args.head,
-            merge_base=args.merge_base,
-        )
-    except ValueError as exc:
-        print(f"Regression check error: {exc}", file=sys.stderr)
-        sys.exit(2)
+    count, issues, files_scanned = run_regression_check(
+        registry_path=args.registry, rules_path=args.rules,
+        staged=staged, unstaged=unstaged,
+        verbose=args.verbose and not args.quiet,
+        git_range=args.range, base=args.base, all_scope=args.all)
 
-    # Output results
+    # Hunk-accurate ADDED lines drive the registry regression scan and tell the
+    # file-size check which files this diff actually touches.
+    added = get_added_lines(run_git_command, staged=staged, unstaged=unstaged,
+                            all_scope=args.all, base=args.base,
+                            git_range=args.range)
+    if args.base or args.range:
+        files_scanned = max(files_scanned,
+                            len({path for path, _, _ in added}))
+    vacuous = files_scanned == 0 and not added
+    touched = {path for path, _, _ in added}
+
+    all_entries, _owner = gate_overlay.resolve_registry(
+        PROJECT_ROOT, args.registry, statuses=SCANNED_STATUSES)
+    compiled, pattern_warnings = compile_registry_patterns(all_entries)
+    prose_skipped: dict[str, int] = {}
+    registry_violations = check_added_against_registry(added, compiled, prose_skipped)
+
+    size_issues: list[dict] = []
+    size_hard_count = 0
+    size_gap_count = 0
+    if not args.no_file_sizes:
+        size_issues = check_file_sizes(PROJECT_ROOT, SOURCE_DIRS, touched=touched)
+        size_hard_count = sum(1 for i in size_issues if i["kind"] == "hard")
+        size_gap_count = sum(1 for i in size_issues if i["kind"] == "scope-gap")
+
+    soft_as_hard_count = 0
+    soft_as_hard_files: list[dict] = []
+    if args.soft_as_hard and not args.no_file_sizes:
+        if args.soft_as_hard_base:
+            rc, stdout, _ = run_git_command(["diff", "--name-only", f"{args.soft_as_hard_base}...HEAD"])
+            changed: set[str] = set()
+            if rc == 0 and stdout.strip():
+                changed.update(stdout.strip().split("\n"))
+            changed.update(get_changed_files(run_git_command, staged=True, unstaged=True))
+        else:
+            changed = set(get_changed_files(run_git_command, staged=True, unstaged=True))
+        for issue in size_issues:
+            if issue["kind"] != "soft":
+                continue
+            rel = issue["file"]
+            if rel in changed or rel.replace("/", os.sep) in changed:
+                soft_as_hard_count += 1
+                soft_as_hard_files.append(issue)
+
+    audit_blocking = 0
+    audit_warnings = 0
+    audit_issues: list[dict] = []
+    if not args.no_audit:
+        audit_blocking, audit_warnings, audit_issues = check_npm_audit(PROJECT_ROOT)
+
     if args.json:
-        print(json.dumps({
-            "issue_count": count,
-            "issues": issues
-        }, indent=2))
-    elif not args.quiet or count > 0:
-        print_report(issues, verbose=args.verbose)
+        print(json.dumps({"issue_count": count, "files_scanned": files_scanned,
+                           "vacuous": vacuous,
+                           "size_violations_hard": size_hard_count,
+                           "size_gaps": size_gap_count,
+                           "soft_as_hard_blocked": soft_as_hard_count,
+                           "audit_blocking": audit_blocking, "audit_warnings": audit_warnings,
+                           "registry_regressions": len(registry_violations),
+                           "issues": issues, "file_sizes": size_issues, "audit": audit_issues,
+                           "registry_violations": registry_violations,
+                           "registry_pattern_warnings": pattern_warnings}, indent=2))
+    else:
+        for warn in pattern_warnings:
+            print(f"Warning: {warn}")
+        if vacuous:
+            print("\n" + "!" * 70)
+            print("REGRESSION CHECK: NOTHING SCANNED — the selected scope contains "
+                  "0 changed files.")
+            print("This run evaluated no inputs; it is NOT evidence of a clean tree.")
+            print("On a clean checkout, --staged/--unstaged see only uncommitted work.")
+            print("Scan committed content with --base <ref> (diff REF...HEAD), "
+                  "--range <A..B>, or --all.")
+            if args.fail_if_empty or args.pre_commit:
+                print("--fail-if-empty/--pre-commit: this run exits 2 — git add "
+                      "the change first so the scope is non-empty.")
+            print("Sizes below (if any) are inventory only — nothing is "
+                  "classified touched/untouched.")
+            print("!" * 70)
+        elif not args.quiet or count > 0:
+            print_report(issues, verbose=args.verbose)
+        print_registry_regression_report(registry_violations)
+        if prose_skipped:
+            total = sum(prose_skipped.values())
+            print(f"\nRegistry scan: {total} added line(s) in prose were not "
+                  f"scanned by unscoped patterns (docs quote patterns to "
+                  f"describe them). {len(prose_skipped)} file(s).")
+            if args.verbose:
+                for path in sorted(prose_skipped):
+                    print(f"    {path}: {prose_skipped[path]}")
+        if size_issues and (not args.quiet or size_hard_count > 0):
+            print_file_size_report(size_issues, scope_empty=vacuous)
+        if not args.no_audit and (not args.quiet or audit_blocking > 0):
+            print_npm_audit_report(audit_blocking, audit_warnings, audit_issues)
+        if args.soft_as_hard and soft_as_hard_count > 0:
+            print("\n" + "=" * 70)
+            print("SOFT-AS-HARD HEADROOM GATE (--soft-as-hard)")
+            print("=" * 70)
+            print("  These changed files exceeded the SOFT limit — split them:")
+            for issue in soft_as_hard_files:
+                print(f"    {issue['file']}  ({issue['lines']} lines, soft {issue['soft']})")
+            print("=" * 70)
 
-    # Exit code
-    if args.pre_commit and count > 0:
-        sys.exit(1)
-    sys.exit(0)
+    blocking = sum(1 for issue in issues if issue.get("blocking"))
+    import gate_report
+    sys.exit(gate_report.finish("regression", exit_code_for(
+        vacuous=vacuous, fail_if_empty=args.fail_if_empty,
+        pre_commit=args.pre_commit, blocking=blocking,
+        size_hard=size_hard_count, soft_as_hard=soft_as_hard_count,
+        audit_blocking=audit_blocking,
+        registry_regressions=len(registry_violations),
+        size_gaps=size_gap_count), standard=[__file__],
+        checked=files_scanned))
 
 
 if __name__ == "__main__":
