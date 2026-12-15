@@ -444,6 +444,11 @@ jobs:
           cd mcp-server
           go test ./internal/web -run 'TestExposureRegistry' -count=1 -v
 
+      - name: Public read auth contract row
+        run: |
+          cd mcp-server
+          go test ./internal/web -run 'TestPublicRead|TestPublicResource' -count=1 -v
+
   # Spec 19 R19-09: static-asset bypass controls row. R19-09 names, verbatim,
   # "/api/ingest/evil.js, method variants, encoded/path-normalized forms, and
   # undeclared routes". This row drives the REAL route table + auth middleware

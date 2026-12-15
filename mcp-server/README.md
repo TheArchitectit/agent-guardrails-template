@@ -266,8 +266,8 @@ No session ID required. Each request is independent and self-contained.
 ## Security Features
 
 ### Authentication & Authorization
-- **API Key Authentication** - Write and IDE endpoints require valid API key (MCP_API_KEY or IDE_API_KEY)
-- **Public Read-Only Web Routes** - `/api/documents*`, `/api/rules*`, and `/version` are browsable without API key
+- **API Key Authentication** - Mutating requests and undeclared routes require valid API key (MCP_API_KEY, IDE_API_KEY, or a registered credential)
+- **Public Read-Only Web Routes** - `GET` on `/api/documents*`, `/api/rules*`, `/api/stats*`, `/api/projects*`, `/api/failures*`, `/api/ingest/status`, `/api/ingest/orphans`, `/api/updates/status`, and `/version` needs no API key; every mutating method still does. Spec 12 Sec. 3.2 proposes tightening this set (owner decision, Sec. 7)
 - **JWT Tokens** - Session tokens for MCP clients with 15-minute expiry
 - **Hashed Key Logging** - API keys are hashed in logs for audit purposes
 
