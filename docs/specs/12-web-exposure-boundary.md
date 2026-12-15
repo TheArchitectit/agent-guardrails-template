@@ -412,6 +412,17 @@ re-decision itself (`/metrics`, `/docs`, `/openapi.yaml`, the API read set) —
 the `public`-profile `/metrics` auth is an operator contract (scrape client)
 and stays an owner decision (Sec. 7).
 
+**Documentation reconciliation (2026-12-15).** The API reference
+(`mcp-server/api.md`), OpenAPI document (`mcp-server/docs/openapi.yaml`) and
+server README stated a blanket "all endpoints require a key" contract that
+contradicted the registry. They now state the current public read set exactly,
+and every public `GET` operation carries `security: []` in the OpenAPI document.
+`internal/web/public_read_auth_contract_test.go` pins the live contract for
+`GET /api/rules` and `GET /api/projects` (missing and invalid credentials both
+clear the auth boundary with no principal) and proves their mutations still
+require a credential. No route changed class; the Sec. 3.2 target and the Sec. 7
+owner decision remain open.
+
 ## 11. Implementation note — Sec. 3.6 security headers, HSTS on public TLS only (2026-10-16)
 
 Sec. 3.6 is implemented. The security-headers middleware now decides the HSTS
