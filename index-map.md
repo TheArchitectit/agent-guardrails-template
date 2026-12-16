@@ -155,7 +155,7 @@ safety guardrail systems.
 | auth remediation, scope enforcement, config secrecy, lifecycle, Phase 0 release gates | [specs/16-authentication-authorization-and-evidence-remediation.md](docs/specs/16-authentication-authorization-and-evidence-remediation.md) |
 | deployment TLS, profiles, secret sources, provider credentials | [specs/17-deployment-tls-and-secret-boundary.md](docs/specs/17-deployment-tls-and-secret-boundary.md) |
 | migrations, startup, readiness, liveness, dependency state | [specs/18-migration-startup-and-readiness.md](docs/specs/18-migration-startup-and-readiness.md) |
-| blocking CI, same commit, UCS03, negative controls, test floors | [specs/19-phase0-ci-security-gates.md](docs/specs/19-phase0-ci-security-gates.md) |
+| blocking CI, same commit, self-hosted runner isolation, negative controls, test floors | [specs/19-phase0-ci-security-gates.md](docs/specs/19-phase0-ci-security-gates.md) |
 | sprint A0, registry fail-closed, config secrecy, argument privacy | [sprints/SPRINT-A0-registry-fail-closed-and-config-secrecy.md](docs/sprints/SPRINT-A0-registry-fail-closed-and-config-secrecy.md) |
 | sprint A1, principal authorization, scope/role/resource intersection | [sprints/SPRINT-A1-principal-authorization.md](docs/sprints/SPRINT-A1-principal-authorization.md) |
 | sprint A2, credential lifecycle, secret source, least privilege | [sprints/SPRINT-A2-credential-lifecycle.md](docs/sprints/SPRINT-A2-credential-lifecycle.md) |

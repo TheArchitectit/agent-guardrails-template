@@ -85,8 +85,9 @@ it must still name and test actual clients when it claims client coverage.
    unverified, and new work before estimating or assigning tasks.
 2. Assign the plan's accountable role and parallel work. Capture scope,
    prerequisites, negative controls, tests, and a rollback or teardown method.
-3. Run CI on its assigned runner; in this lab UCS03 is CI, while disposable
-   application and host tests run on AI03–AI05. Keep synthetic fixtures unique,
+3. Run CI on its assigned runner; in this lab the `CI-HOST` self-hosted pool is
+   CI, while disposable application and host tests run on the `host-3`–`host-5`
+   workstations. Keep synthetic fixtures unique,
    leave the laptop pilot and unrelated projects alone, and preserve data.
 4. Record exact commands, SHAs, image digests, model/client versions, start/end
    times, runner/host, links and actual results. Mark skips, timeouts, failures,

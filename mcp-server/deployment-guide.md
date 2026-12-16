@@ -475,7 +475,7 @@ backup (pg_dump) → wipe → restore → integrity (the ledger + the table
 counts) → the operator-controlled recovery (the restart against the restored
 database → READY).
 
-### The staging execution record (2026-12-09, ai04)
+### The staging execution record (2026-12-09, host-4)
 
 The documented sequence executed in the isolated staging environment (the
 command-level results): the render + preflight PASS (dep01 record); the

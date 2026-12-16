@@ -212,17 +212,18 @@ client/server pair; label all others experimental or illustrative.
 ### CI workflows currently present
 
 - `team-validation.yml`: pull-request and manual validation on the repo-scoped
-  UCS03 rootless-Podman runner (`guardrails-ucs03`). Every job carries the fork
+  rootless-Podman runner registered on `CI-HOST`. Every job carries the fork
   guard, so a fork pull request's jobs are skipped by GitHub before a runner is
   assigned. Runs fixture-based team validation/status, Python unit tests with
   coverage upload, Go race tests/build, and team-cli build. It does not start
   Postgres/Redis, run migrations, launch containers, or test MCP transport
   end-to-end.
 - `team-validation-fleet.yml`: trusted `main` pushes and manual dispatch on
-  the repo-scoped UCS03 rootless-Podman runner (`guardrails-ucs03`). It has a
+  the repo-scoped rootless-Podman runner registered on `CI-HOST`. It has a
   hard `refs/heads/main` guard.
   The pinned runner base plus GCC definition is versioned at
-  `ci/runner/Containerfile.ucs03`.
+  `ci/runner/Containerfile.self-hosted` (live topology lives in the private
+  infrastructure repository).
 - `secret-validation.yml`: Gitleaks history scan; `.env` files fail, while
   credential-file and hard-coded-secret scans are warning-only.
 - `regression-guard.yml`: invokes regression commands with `|| true`, so those
@@ -246,16 +247,16 @@ GitLab/Jenkins files are copy templates, not active GitHub workflows; they
 contain stale assumptions such as root `requirements.txt` and Go 1.21 versus
 the server module's Go 1.25.5.
 
-Every regular PR, secret and regression workflow runs on `ucs03-guardrails`,
-a repo-scoped rootless Podman runner with the distinct `guardrails-ucs03`
-label; GitHub-hosted runners are not used anywhere in this repository. The
-runner was registered and observed online; its first end-to-end workflow run
-passed. The host-side runner image includes GCC for CGO race tests, defined
-reproducibly in `ci/runner/Containerfile.ucs03` and based on a pinned Actions
+Every regular PR, secret and regression workflow runs on a repo-scoped
+self-hosted runner registered on `CI-HOST` and selected through the single
+approved runner label; GitHub-hosted runners are not used anywhere in this
+repository. The runner was registered and observed online; its first
+end-to-end workflow run passed. The host-side runner image includes GCC for CGO race tests, defined
+reproducibly in `ci/runner/Containerfile.self-hosted` and based on a pinned Actions
 runner digest.
 
 This routing is an explicit owner choice despite this being a public repo.
-Fork pull requests never execute on UCS03: a job-level fork guard
+Fork pull requests never execute on the self-hosted pool: a job-level fork guard
 (`github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository`)
 is evaluated before runner assignment, so a fork PR's jobs are skipped rather
 than dispatched, which protects the private fleet network from untrusted
