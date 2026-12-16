@@ -3,6 +3,7 @@
 Items caught by the ArchitectIT daily digest and routed here by the backlog bridge (NEXT ids = Mission Control hit-list). Triage in MC; do not edit ids.
 
 ## Open
+- [ ] **NEXT-805 —** Schedule or explicitly retire the host-gated NOT_RUN Windows cold-start acceptance package archived in Project Epsilon; same for the owner-gated mutation lane in openagentplatform.  *(source: digest 2026-12-10)*.  *(digest: 2026-12-10; source: MC hit-list)*
 - [ ] **NEXT-793 —** Confirm whether the Epsilon conformance-gate required check can be bypassed via fork-based pull requests under the current branch protection.  *(source: digest 2026-12-09)*.  *(digest: 2026-12-09; source: MC hit-list)*
 - [ ] **NEXT-724 —** Project Epsilon and Project N54 — write the shared allow-mark convention doc (exact anchor, justification, audit rule) and link both implementations to it.  *(source: digest 2026-11-29)*.  *(digest: 2026-11-29; source: MC hit-list)*
 - [ ] **NEXT-719 —** Project Epsilon: decide whether pipeline-only patch releases should ride the next behavioral release, and split release notes accordingly.  *(source: digest 2026-11-28)*.  *(digest: 2026-11-28; source: MC hit-list)*
