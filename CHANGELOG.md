@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.28] - 2026-12-17
+
+Fleet-gate sync and CI repair release: the vendored AIGGP suite and every
+checkout pin move to `e2bca085`; the missing regression modules are restored;
+semantic/evidence/NOT_RUN wiring, the worker-capable runner route, the AI05
+admission-policy pin and the offline guest base (Go 1.26.12, x/net 0.65.0)
+are updated; the Local CI parity job installs the declared suite
+prerequisites. Per-build acceptance now passes with a signed receipt.
+
 ### Changed
 
 - **AIGGP pin bump -> e2bca085 (the current fleet gates)** - the vendored
