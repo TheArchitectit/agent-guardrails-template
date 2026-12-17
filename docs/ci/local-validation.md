@@ -21,12 +21,16 @@ the VS Code extension's locked devDependencies for the root suite's linting
 control (`(cd ide/vscode-extension && npm ci --no-audit --no-fund)`), and
 `govulncheck` v1.10.0. The Team Validation parity job installs each suite's
 declared `setup_command` from `.guardrails/python-test-floor.json` before it
-runs this command, so the locked extension toolchain is present there.
+runs this command, so the locked extension toolchain is present there. The
+parity and trusted-main jobs provision Node 20 with `actions/setup-node`
+before those setup commands run, so the prerequisite does not depend on the
+runner-bundled npm shim a shared pool lane happens to ship.
 Install the pinned scanner with
 `GOTOOLCHAIN=local go install golang.org/x/vuln/cmd/govulncheck@v1.10.0`. A missing prerequisite is reported before the checks
 start. Use a Go toolchain that satisfies the module declarations. Go may download
 the required toolchain or modules according to the local Go configuration.
-Local Go tests use a 30-minute per-test timeout to allow for slower machines.
+Local Go tests use a 60-minute per-test timeout to allow for slower machines
+and the burst load of the shared runner pool.
 
 Python coverage is produced as `coverage.xml` in the checkout and validated
 for a non-empty report. The local command does not upload it. The

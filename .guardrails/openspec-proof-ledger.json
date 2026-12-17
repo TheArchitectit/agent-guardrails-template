@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-17T20:17:11Z",
+ "generated": "2026-12-17T22:23:57Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
@@ -236,7 +236,7 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "9789b531c6d0d6a99279a7a483885d5408f2fcc04841931ee6ce9fa978dcbca6",
+      "sha256": "36a55c2ae6bd5e1fa6f8403d7ab0a00d8fa7c940fa0afa5bc1347e58bbaf137d",
       "lines": [
        1
       ]
@@ -262,7 +262,7 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "9789b531c6d0d6a99279a7a483885d5408f2fcc04841931ee6ce9fa978dcbca6",
+      "sha256": "36a55c2ae6bd5e1fa6f8403d7ab0a00d8fa7c940fa0afa5bc1347e58bbaf137d",
       "lines": [
        1
       ]

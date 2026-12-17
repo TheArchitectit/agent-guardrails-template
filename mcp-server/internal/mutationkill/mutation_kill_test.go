@@ -1029,12 +1029,15 @@ func copyModule(t *testing.T, src, dst string) {
 // shared runner, a wedged build cache) must fail THIS test with a named
 // timeout rather than consume the whole package budget and trip the outer
 // `go test` panic with no cause named. The budget is generous because each
-// case compiles the module fresh.
+// case compiles the module fresh. WaitDelay bounds the tail after the context
+// fires: CommandContext kills only the direct `go` process, and Wait otherwise
+// blocks on the output pipes for as long as a surviving test binary holds them.
 func runGoTest(dir, pkg, regex string) (string, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Minute)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "go", "test", pkg, "-run", regex, "-count=1")
 	cmd.Dir = dir
+	cmd.WaitDelay = 30 * time.Second
 	var buf bytes.Buffer
 	cmd.Stdout = &buf
 	cmd.Stderr = &buf
