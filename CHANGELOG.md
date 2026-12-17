@@ -28,6 +28,46 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Post-sync CI reds at `a7780a1`** - the first push after the e2bca085 sync
+  exposed independent defects; each is fixed at its cause:
+  - **Verify approved AIGGP / the proof gate** ran
+    `.devgate/scripts/openspec_proof_gate.py --check` directly, which cannot
+    read the consumer's declared absences, so the three recorded absences in
+    `.guardrails/openspec-gate-debt.json` failed every workflow. The action now
+    compares the vendored gate's bytes with the checkout and runs the gate
+    through `scripts/run_gate_suite.py --gate proof-gate`: the same gate, with
+    the declared, owner-named debt ratcheted (it may shrink, never grow), and
+    any undeclared failure still fails the step.
+  - **AIGGP OpenSpec Gates semantic-scan** - a second `npm install` pruned the
+    TypeScript compiler that the first one installed, so the gate could not
+    evaluate 44 TS/JS files. The two pinned packages now install in one
+    command.
+  - **AIGGP OpenSpec Gates evidence-claim** - the workflow extracted the
+    gitleaks binary into the checkout; the gate read it as a source file and
+    reported binary strings as bare markers. Every downloaded byte now stays
+    in `$RUNNER_TEMP`.
+  - **AIGGP OpenSpec Gates verdict** - the NOT_RUN monitor ran around the
+    suite runner, so its manifest gate never recorded a verdict and every run
+    ended with "NOTHING SCANNED for 1 gate(s)". It now runs through the runner
+    (with `--require-owner`) and the summary sees all 30 gates.
+  - **Trusted Main Validation / Team Validation Python suites** - the charset
+    control required a `.devgate` checkout that exists only inside the verify
+    action, and the VS Code linting control ran without the extension's
+    locked devDependencies. The control now runs the vendored charset gate
+    after asserting its sha256 against `CHECKSUMS.sha256`, and the suite
+    installs `ide/vscode-extension` from `package-lock.json` before pytest.
+- **Per-build acceptance on the ci03 lane** - the placement check accepted
+  only the ucs03 runner names, so the reviewed `ucs03-ci03-guardrails-r2`
+  replica failed closed. The allowlist now names the ci03 lane's base and
+  replica spellings from infra-info's `ci03-lane-runner-start.sh`; all other
+  names still fail. The reusable workflow pin in the callers moves to the
+  commit carrying this fix.
+- **Go Source Advisory Gate** - the 2026-12-08 advisory batch made Go 1.26.11
+  source-reachable again (24 source-call-path findings). `go.mod` moves to Go
+  1.26.12 and `golang.org/x/net` 0.65.0; the re-scan reports zero
+  source-reachable and zero imported-package findings, with one recorded
+  module-only residual (GO-2026-6911). The QA-05 evidence, the Docker builder
+  pin (`golang:1.26.12-alpine`) and the image registry move with it.
 - **The regression gate runs again** - the b1d6612 re-vendor refreshed
   `regression_check.py` but never copied the sibling modules it imports, so
   the gate died on import and its tests could not run. The modules ship now;

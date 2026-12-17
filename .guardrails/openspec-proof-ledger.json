@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-17T14:46:14Z",
+ "generated": "2026-12-17T15:55:00Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
@@ -95,7 +95,7 @@
     "sources": [
      {
       "path": "tests/test_ci_and_advisory_contracts.py",
-      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "sha256": "d381790235c5150ba99f665442a13517bc0b8e280ec8affc25bb40a7af656259",
       "lines": [
        1
       ]
@@ -705,7 +705,7 @@
     "sources": [
      {
       "path": "tests/test_ci_and_advisory_contracts.py",
-      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "sha256": "d381790235c5150ba99f665442a13517bc0b8e280ec8affc25bb40a7af656259",
       "lines": [
        1
       ]
@@ -717,7 +717,7 @@
     "sources": [
      {
       "path": "tests/test_ci_and_advisory_contracts.py",
-      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "sha256": "d381790235c5150ba99f665442a13517bc0b8e280ec8affc25bb40a7af656259",
       "lines": [
        1
       ]
@@ -837,7 +837,7 @@
     "sources": [
      {
       "path": "tests/test_ci_and_advisory_contracts.py",
-      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "sha256": "d381790235c5150ba99f665442a13517bc0b8e280ec8affc25bb40a7af656259",
       "lines": [
        1
       ]
@@ -1115,7 +1115,7 @@
      },
      {
       "path": "tests/test_ci_and_advisory_contracts.py",
-      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "sha256": "d381790235c5150ba99f665442a13517bc0b8e280ec8affc25bb40a7af656259",
       "lines": [
        1
       ]
@@ -1134,7 +1134,7 @@
      },
      {
       "path": "tests/test_ci_and_advisory_contracts.py",
-      "sha256": "446c6319f0f3a93302b6aecd6c8be72efd9de60f88ddc403884386b8dcf23d62",
+      "sha256": "d381790235c5150ba99f665442a13517bc0b8e280ec8affc25bb40a7af656259",
       "lines": [
        1
       ]

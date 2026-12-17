@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import subprocess
 import sys
@@ -22,11 +23,29 @@ import yaml
 REPO = Path(__file__).resolve().parent.parent
 GITLAB = REPO / "ci" / "gitlab-ci.yml"
 REQUIREMENTS = REPO / "requirements.txt"
-CHARSET = REPO / ".devgate" / "scripts" / "check_charset.py"
+CHECKSUMS = REPO / "CHECKSUMS.sha256"
+# The vendored copy IS the pinned gate: the pin bump copies the upstream bytes
+# and CHECKSUMS.sha256 records their digest. Reading the vendored copy keeps the
+# control runnable in every CI job (the .devgate checkout exists only inside the
+# verify-approved-aiggp action); the digest assertion below proves the bytes are
+# the reviewed pin, so this is not a weaker gate than the checkout copy.
+CHARSET = REPO / "scripts" / "check_charset.py"
 JS_EVIDENCE = (REPO / "openspec" / "changes" / "archive"
                / "2026-12-09-audit-javascript-dev-dependencies" / "evidence")
 GO_EVIDENCE = (REPO / "openspec" / "audits" / "superseded-changes"
                / "strengthen-repository-qa" / "qa-05-evidence.md")
+GOMOD = REPO / "mcp-server" / "go.mod"
+
+
+def pinned_digest(rel: str) -> str:
+    """The reviewed sha256 CHECKSUMS.sha256 records for one vendored path."""
+    for line in CHECKSUMS.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        digest, _, path = line.partition("  ")
+        if path.strip() == rel:
+            return digest
+    raise AssertionError(f"{rel} is not pinned by CHECKSUMS.sha256")
 
 
 def gitlab() -> dict:
@@ -79,6 +98,9 @@ def test_gitlab_test_job_declares_its_test_and_coverage_tools():
 def test_audit_proposals_pass_the_pinned_charset_gate():
     """AUDIT-PROPOSAL-TEXT-INTEGRITY-01 -- the pinned gate accepts the prose."""
     assert CHARSET.is_file(), "the pinned charset gate is missing from the tree"
+    actual = hashlib.sha256(CHARSET.read_bytes()).hexdigest()
+    assert actual == pinned_digest("scripts/check_charset.py"), (
+        "the vendored charset gate drifted from the reviewed pin in CHECKSUMS.sha256")
     result = subprocess.run([sys.executable, str(CHARSET), "--repo", str(REPO)],
                             capture_output=True, text=True, timeout=600)
     assert result.returncode == 0, (
@@ -122,7 +144,10 @@ def test_go_advisory_record_binds_toolchain_and_residuals():
     """GO-ADVISORY-EVIDENCE-01 -- reviewed toolchain, before/after, residuals."""
     record = GO_EVIDENCE.read_text(encoding="utf-8")
     flat = re.sub(r"\s+", " ", record)
-    assert re.search(r"1\.26\.11", flat), "the reviewed Go toolchain is not named"
+    declared = re.search(r"^go\s+(\S+)", GOMOD.read_text(encoding="utf-8"), re.M)
+    assert declared, "go.mod declares no Go toolchain"
+    assert declared.group(1) in flat, (
+        f"the reviewed Go toolchain {declared.group(1)} is not named")
     assert "before" in record.lower() and "after" in record.lower(), \
         "the record does not compare before and after scans"
     assert "module-only" in record, "the residual module-only findings are not stated"

@@ -1,5 +1,5 @@
 name: Verify approved AIGGP
-description: Check out the approved AIGGP source and run its consumer charset gate and self-test.
+description: Check out the approved AIGGP source and run its consumer charset, proof and self-test gates.
 runs:
   using: composite
   steps:
@@ -53,8 +53,13 @@ runs:
         python3 .devgate/scripts/check_charset.py --repo .
         python3 .devgate/tests/test_check_charset.py
         echo "Guardrails AIGGP verified: e2bca085d44a5e2b45cae68745f8ce9390388781"
-        # The consumer's openspec sha256 proof (rule-proof-01): every
-        # requirement of every openspec carries a sha256 proof of its coded
-        # work, or a recorded absence in the gap manifest. Hard gate — an
-        # unproven requirement or a hash drift fails the consumer.
-        python3 .devgate/scripts/openspec_proof_gate.py --root . --check
+        # The consumer's openspec sha256 proof (rule-proof-01) is a hard gate:
+        # an unproven requirement, a hash drift, or any failure the consumer
+        # has not declared in .guardrails/openspec-gate-debt.json fails this
+        # step. Run it through the suite runner, which honors the declared,
+        # owner-named absences with a ratchet (the red may shrink, never grow)
+        # instead of treating a recorded absence as a proof. Compare the
+        # vendored gate's bytes with the checkout first, so the pinned bytes
+        # are what executes.
+        cmp .devgate/scripts/openspec_proof_gate.py scripts/openspec_proof_gate.py
+        python3 scripts/run_gate_suite.py --gate proof-gate
