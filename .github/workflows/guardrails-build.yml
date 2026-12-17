@@ -2,6 +2,17 @@ name: Guardrails isolated build
 
 on:
   workflow_call:
+    inputs:
+      runner_labels:
+        description: >-
+          JSON array of runner labels for the worker-capable lane. The
+          acceptance job must run where the guardrails worker service map is
+          installed, so callers in the guardrails lab pass the capability
+          label; omitting the input keeps the shared CI_RUNNER_LABELS selector
+          for consumer repositories.
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -13,7 +24,7 @@ jobs:
     if: >-
       (github.repository == 'TheArchitectit/agent-guardrails-template' || vars.GUARDRAILS_WORKER_SERVICE != '') &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ${{ fromJSON(vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    runs-on: ${{ fromJSON(inputs.runner_labels || vars.CI_RUNNER_LABELS || '["ubuntu-latest"]') }}
     timeout-minutes: 80
     steps:
       - name: Verify runner placement and worker configuration
@@ -27,18 +38,14 @@ jobs:
           test "$RUNNER_KIND" = self-hosted
           test -n "$WORKER_SERVICE"
           if [[ "$GITHUB_REPOSITORY" == TheArchitectit/agent-guardrails-template ]]; then
-            # Lane identity, not spare count: the reviewed pool is the base
-            # runner plus every replica on either reviewed host. ucs03 carries
-            # ucs03-guardrails / ucs03-guardrails-spareN; the ci03 host (the
-            # second-host counterpart in infra-info's ci03-lane-runner-start.sh)
-            # registers ucs03-ci03-<lane> / ucs03-ci03-<lane>-rN. Names are
-            # derived by the lane script, so matching its spelling keeps the
-            # check reviewed-lane-scoped while failing closed on anything else.
-            [[ "$ACTUAL_RUNNER" == ucs03-guardrails \
-              || "$ACTUAL_RUNNER" =~ ^ucs03-guardrails-spare[0-9]+$ \
-              || "$ACTUAL_RUNNER" == ucs03-ci03-guardrails \
-              || "$ACTUAL_RUNNER" =~ ^ucs03-ci03-guardrails-r[0-9]+$ ]] \
-              || { echo "::error::job landed on unreviewed runner '$ACTUAL_RUNNER' (want ucs03-guardrails, ucs03-guardrails-spareN, ucs03-ci03-guardrails or ucs03-ci03-guardrails-rN)"; exit 1; }
+            # Worker route, not lane count: only the ucs03 host carries the
+            # guardrails-worker capability label and the guardrails-ai05-worker
+            # service map. The ci03 lanes share CI_RUNNER_LABELS for the other
+            # jobs, but they have no such service and no service map, so the
+            # explicit runner_labels input pins this job to the worker-capable
+            # runner and this check refuses a silent fallback to a ci03 lane.
+            [[ "$ACTUAL_RUNNER" == ucs03-guardrails || "$ACTUAL_RUNNER" =~ ^ucs03-guardrails-spare[0-9]+$ ]] \
+              || { echo "::error::job landed on unreviewed runner '$ACTUAL_RUNNER' (want ucs03-guardrails or ucs03-guardrails-spareN; the ci03 lanes have no guardrails-ai05-worker route)"; exit 1; }
           fi
       - name: Check out pinned worker client
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
