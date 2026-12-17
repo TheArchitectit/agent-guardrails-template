@@ -83,7 +83,7 @@ TRUSTED_WORKFLOW = ".github/workflows/team-validation-fleet.yml"
 # The label that identifies the private UCS03 lab pool.
 TRUSTED_LABEL = "guardrails-ucs03"
 REUSABLE_CALL_WORKFLOW = "TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml"
-REUSABLE_CALL_PIN = "a445b55715f5ca5d90ea8b3100bf832c048fe000"
+REUSABLE_CALL_PIN = "3dc28d7a2875c3b6e17ab657d06750527078698b"
 MANUAL_WORKER_CALLS = {
     (".github/workflows/team-validation.yml", "guardrails-build-manual"):
         "github.event_name == 'workflow_dispatch'",
