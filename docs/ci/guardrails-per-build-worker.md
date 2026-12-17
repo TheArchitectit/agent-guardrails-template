@@ -18,8 +18,8 @@ skipped because the dedicated acceptance workflow owns the build.
    commit and verifies the approved AIGGP checkout. The job is pinned to the
    `guardrails-worker` capability label, so it lands on the runner that has
    the worker service map installed. The shared `CI_RUNNER_LABELS` pool also
-   contains ci03 lane replicas; those have no `guardrails-ai05-worker` service
-   and no service map, so they must not accept this job. The runner obtains a
+   contains ci03 lane replicas; those have no guardrails worker service and no
+   service map, so they must not accept this job. The runner obtains a
    short-lived GitHub Actions identity and sends the requested SHA to the
    worker host over certificate-pinned TLS.
 2. The worker on `host-5` verifies the identity and workflow pin, fetches the exact Git

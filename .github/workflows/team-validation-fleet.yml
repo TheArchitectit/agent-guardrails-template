@@ -49,6 +49,17 @@ jobs:
         with:
           python-version: '3.11'
 
+      # The root suite's setup_command runs `npm ci` for the VS Code
+      # extension. The shared self-hosted pool includes lanes whose
+      # runner-bundled npm shim is broken (run 50154171652: Cannot find
+      # module '../lib/cli.js' from externals/*/node20/bin/npm), so the job
+      # provisions the locked Node toolchain instead of trusting the runner's
+      # ambient PATH.
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
       - name: Stage the example project
         run: cp .teams/fixtures/full-project.json .teams/example.json
 

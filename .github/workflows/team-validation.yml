@@ -83,6 +83,17 @@ jobs:
         with:
           python-version: '3.11'
 
+      # The root suite's setup_command runs `npm ci` for the VS Code
+      # extension. The shared self-hosted pool includes lanes whose
+      # runner-bundled npm shim is broken (run 50154171712: Cannot find
+      # module '../lib/cli.js' from externals/*/node20/bin/npm), so the job
+      # provisions the locked Node toolchain instead of trusting the runner's
+      # ambient PATH.
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
       - name: Install dependencies
         run: |
           pip install pytest pytest-cov
@@ -966,6 +977,17 @@ jobs:
         with:
           cache: false
           go-version-file: mcp-server/go.mod
+
+      # The declared suite setup commands include the VS Code extension's
+      # `npm ci`. The shared self-hosted pool includes lanes whose
+      # runner-bundled npm shim is broken (run 50154171712: Cannot find
+      # module '../lib/cli.js' from externals/*/node20/bin/npm), so the job
+      # provisions the locked Node toolchain instead of trusting the runner's
+      # ambient PATH.
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
 
       - name: Install declared Python suite prerequisites
         run: |

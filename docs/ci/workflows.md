@@ -26,11 +26,10 @@ repository administration state; this document does not change it.
 The **Guardrails per-build acceptance** reusable job is the deliberate
 exception: callers pass the `guardrails-worker` capability label through the
 reusable workflow's `runner_labels` input. The shared `CI_RUNNER_LABELS` pool
-also contains the ci03 lane replicas, which have no
-`guardrails-ai05-worker` service and no service map, so a job routed there
-fails after a successful runner-placement check. The capability label confines
-the acceptance to the worker-capable ucs03 runner while every other job keeps
-the full pool.
+also contains the ci03 lane replicas, which have no guardrails worker service
+and no service map, so a job routed there fails after a successful
+runner-placement check. The capability label confines the acceptance to the
+worker-capable `CI-HOST` runner while every other job keeps the full pool.
 
 The Team Validation job **Local CI parity (configured runner)** executes the same `scripts/run_local_ci.sh` entry point used locally and records both the configured labels and actual runner identity. It also invokes `scripts/run_local_event_gates.sh` for push and pull-request event ranges, before running the main local suite. A manual dispatch has no push or pull-request range, so that step is explicitly omitted and reported in the job log. The job does not build or start an MCP container. A successful job establishes the result on its assigned runner; verifying the hosted and self-hosted modes requires separate runs under each configuration.
 
