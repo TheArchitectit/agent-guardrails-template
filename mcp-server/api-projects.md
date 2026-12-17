@@ -2,6 +2,10 @@
 
 > See [API.md](api.md) for base URLs, authentication, and shared conventions.
 
+**Authentication:** `GET` routes in this group are public read-only — no API
+key is required, and an `Authorization` header is not evaluated. `POST`, `PUT`,
+`PATCH` and `DELETE` require `Authorization: Bearer <api_key>`.
+
 ## GET /api/projects
 
 List all projects with pagination.
