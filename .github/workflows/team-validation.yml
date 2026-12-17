@@ -965,8 +965,25 @@ jobs:
           cache: false
           go-version-file: mcp-server/go.mod
 
-      - name: Install declared Python test dependencies
-        run: python3 -m pip install pytest pytest-cov pyyaml
+      - name: Install declared Python suite prerequisites
+        run: |
+          set -euo pipefail
+          INVENTORY=".guardrails/python-test-floor.json"
+          mapfile -t ENTRIES < <(jq -c '.suites[]' "$INVENTORY")
+          if [ "${#ENTRIES[@]}" -eq 0 ]; then
+            echo "::error::$INVENTORY declares no Python suites; refusing a vacuous prerequisite run"
+            exit 1
+          fi
+          for entry in "${ENTRIES[@]}"; do
+            path=$(jq -r '.path' <<< "$entry")
+            setup_cmd=$(jq -r '.setup_command // empty' <<< "$entry")
+            if [ -n "$setup_cmd" ]; then
+              echo "::group::setup $path"
+              echo "setup: $setup_cmd"
+              eval "$setup_cmd"
+              echo "::endgroup::"
+            fi
+          done
 
       - name: Install pinned govulncheck
         run: |

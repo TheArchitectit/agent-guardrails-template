@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-17T15:56:13Z",
+ "generated": "2026-12-17T19:46:48Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
@@ -236,7 +236,7 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "9a448109339093a549f96fa9d175ec6fd2361f7c8ab88f1f18e73d29eca05b9e",
+      "sha256": "7874b07ccabdf9a8ae51cffd7adcb0188b4c91282c1bce7f78fa0a68343a29d2",
       "lines": [
        1
       ]
@@ -262,7 +262,7 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "9a448109339093a549f96fa9d175ec6fd2361f7c8ab88f1f18e73d29eca05b9e",
+      "sha256": "7874b07ccabdf9a8ae51cffd7adcb0188b4c91282c1bce7f78fa0a68343a29d2",
       "lines": [
        1
       ]
@@ -2945,7 +2945,7 @@
     "sources": [
      {
       "path": "tests/test_vscode_extension_linting.py",
-      "sha256": "c124b1aa4be5a785228cdad78140d23789396762224ce8aad566375ea2ef905d",
+      "sha256": "34f7e1c931d1e8cb50acb06955821adb44a6dc65f6b2e985cbf044865c73bf27",
       "lines": [
        1
       ]
