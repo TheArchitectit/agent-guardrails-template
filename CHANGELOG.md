@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.29] - 2026-12-17
+
+CI repair: pinned Node setup for the suite-prerequisite jobs on the CI03
+lanes, fleet identifiers scrubbed from two entry-point docs, and the
+mutation-harness budget corrected. Guards, proof ledger and checksums
+unchanged in substance.
+
 ## [3.8.28] - 2026-12-17
 
 Fleet-gate sync and CI repair release: the vendored AIGGP suite and every
