@@ -1,4 +1,5 @@
 """Protect the event coverage that dispatches exact-image acceptance to LAB-HOST-5."""
+import json
 from pathlib import Path
 import unittest
 
@@ -43,5 +44,22 @@ class WorkerWorkflowCoverage(unittest.TestCase):
             with self.subTest(workflow=filename):
                 job = workflow(filename)["jobs"][job_id]
                 self.assertEqual(job["uses"], canonical["uses"])
+                self.assertEqual(job["with"], canonical["with"])
                 self.assertEqual(job["permissions"], canonical["permissions"])
                 self.assertEqual(job["if"], condition)
+
+    def test_every_worker_call_pins_the_worker_capable_lane(self):
+        # The shared CI_RUNNER_LABELS pool also contains the ci-host-b lane
+        # replicas, which have no guardrails-lab-host-5-worker service map. Every
+        # acceptance caller must name the capability label explicitly.
+        canonical = workflow("guardrails-build-call.yml")["jobs"]["isolated-build"]
+        labels = json.loads(canonical["with"]["runner_labels"])
+        self.assertIn("guardrails-worker", labels)
+        self.assertIn("self-hosted", labels)
+        for filename, job_id in (
+            ("team-validation.yml", "guardrails-build-manual"),
+            ("team-validation-fleet.yml", "guardrails-build-trusted-main-manual"),
+        ):
+            with self.subTest(workflow=filename):
+                job = workflow(filename)["jobs"][job_id]
+                self.assertEqual(json.loads(job["with"]["runner_labels"]), labels)

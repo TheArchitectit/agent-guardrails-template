@@ -17,7 +17,9 @@ jobs:
     # Manual-only actual-image/protocol coverage on trusted main. Pushes are
     # covered by the canonical per-build caller, avoiding duplicate builds.
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    uses: TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml@3dc28d7a2875c3b6e17ab657d06750527078698b
+    uses: TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml@7a437afa0f8728b7dc848501da45b50ef21c3635
+    with:
+      runner_labels: '["self-hosted","Linux","X64","guardrails-worker"]'
     permissions:
       contents: read
       id-token: write
