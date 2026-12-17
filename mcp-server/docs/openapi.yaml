@@ -7,7 +7,15 @@ info:
     for safe, governed AI-assisted development.
 
     ## Authentication
-    Most endpoints require a Bearer token (API key). Health and version endpoints are public.
+    Mutating requests and undeclared routes require a Bearer token (API key).
+    The declared public routes are served anonymously and do not evaluate the
+    header: probes (`/health/live`, `/health/ready`), `/version`, the Web UI and
+    static assets, and the read-only `GET` routes for documents, rules, stats,
+    projects, failures, ingest status/orphans and update status. Every mutating
+    request to an API route (`POST`, `PUT`, `PATCH`, `DELETE`) requires a Bearer
+    token, including on those resources. `/metrics`, `/docs` and `/openapi.yaml` are public in the local
+    profile and authenticated when `PRODUCTION_MODE` is true or the deployment
+    profile is `public`. `internal/web/exposure.go` is the single route registry.
 
     ```
     Authorization: Bearer <your-api-key>
@@ -161,6 +169,7 @@ paths:
       tags: [Documents]
       summary: List guardrail documents
       operationId: listDocuments
+      security: []
       parameters:
         - $ref: "#/components/parameters/PageParam"
         - $ref: "#/components/parameters/LimitParam"
@@ -177,6 +186,7 @@ paths:
       tags: [Documents]
       summary: Search documents
       operationId: searchDocuments
+      security: []
       parameters:
         - name: q
           in: query
@@ -197,6 +207,7 @@ paths:
       tags: [Documents]
       summary: Get a document
       operationId: getDocument
+      security: []
       parameters:
         - $ref: "#/components/parameters/IdParam"
       responses:
@@ -231,6 +242,7 @@ paths:
       tags: [Rules]
       summary: List prevention rules
       operationId: listRules
+      security: []
       parameters:
         - name: category
           in: query
@@ -282,6 +294,7 @@ paths:
       tags: [Rules]
       summary: Get a rule
       operationId: getRule
+      security: []
       parameters:
         - $ref: "#/components/parameters/IdParam"
       responses:
@@ -363,6 +376,7 @@ paths:
       tags: [Rules]
       summary: Get rule sync status
       operationId: getRuleSyncStatus
+      security: []
       responses:
         "200":
           description: Sync status
@@ -420,6 +434,7 @@ paths:
       tags: [Projects]
       summary: List projects
       operationId: listProjects
+      security: []
       responses:
         "200":
           description: Project list
@@ -463,6 +478,7 @@ paths:
       tags: [Projects]
       summary: Get a project
       operationId: getProject
+      security: []
       parameters:
         - $ref: "#/components/parameters/IdParam"
       responses:
@@ -512,6 +528,7 @@ paths:
       tags: [Failures]
       summary: List failure events
       operationId: listFailures
+      security: []
       parameters:
         - $ref: "#/components/parameters/PageParam"
         - $ref: "#/components/parameters/LimitParam"
@@ -552,6 +569,7 @@ paths:
       tags: [Failures]
       summary: Get a failure event
       operationId: getFailure
+      security: []
       parameters:
         - $ref: "#/components/parameters/IdParam"
       responses:
@@ -590,6 +608,7 @@ paths:
       tags: [Validation]
       summary: Server statistics
       operationId: getStats
+      security: []
       responses:
         "200":
           description: Server stats
@@ -682,6 +701,7 @@ paths:
       tags: [Ingest]
       summary: Ingest status
       operationId: getIngestStatus
+      security: []
       responses:
         "200":
           description: Ingest status
@@ -703,6 +723,7 @@ paths:
       tags: [Ingest]
       summary: List orphaned documents
       operationId: listOrphans
+      security: []
       responses:
         "200":
           description: Orphan list
@@ -734,6 +755,7 @@ paths:
       tags: [Updates]
       summary: Update status
       operationId: getUpdateStatus
+      security: []
       responses:
         "200":
           description: Update status

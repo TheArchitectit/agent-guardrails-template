@@ -14,18 +14,19 @@ skipped because the dedicated acceptance workflow owns the build.
 
 ## What runs where
 
-1. A UCS03 runner checks out the fixed client at its pinned commit and verifies
-   the approved AIGGP checkout. The job obtains a short-lived GitHub Actions
-   identity and sends the requested SHA to AI05 over certificate-pinned TLS.
-2. The AI05 worker verifies the identity and workflow pin, fetches the exact Git
+1. A `CI-HOST` self-hosted runner checks out the fixed client at its pinned
+   commit and verifies the approved AIGGP checkout. The job obtains a
+   short-lived GitHub Actions identity and sends the requested SHA to the
+   worker host over certificate-pinned TLS.
+2. The worker on `host-5` verifies the identity and workflow pin, fetches the exact Git
    objects from the public repository, and attaches them read-only to a fresh
    KVM guest. The guest verifies the checkout and builds the production MCP
    Dockerfile with rootless Podman. Its PostgreSQL and Redis instances use
    synthetic data. The guest has no external network interface.
 3. The probe applies migrations, checks health, initializes MCP, lists tools
    and calls `guardrail_advisor_list`. Acceptance requires a nonempty tool list
-   and nine returned advisors. AI05 removes the per-run disks and signs the
-   result. UCS03 verifies the signature, execution profile, source SHA, check
+   and nine returned advisors. The worker host removes the per-run disks and
+   signs the result. `CI-HOST` verifies the signature, execution profile, source SHA, check
    and run IDs, image digest, protocol results and cleanup.
 4. In the workflow run, open the acceptance job for its runner log and the
    signed JSON receipt under **Artifacts**. A failed probe produces a failed
@@ -46,7 +47,7 @@ See the [qualification evidence](../../openspec/changes/archive/2026-12-09-quali
 
 ### When the worker cannot complete a build
 
-The worker runs one guest at a time. UCS03 retries busy, rate-limited or
+The worker runs one guest at a time. `CI-HOST` retries busy, rate-limited or
 temporarily unavailable admission for up to 70 minutes. A guest has 24
 minutes to finish. A terminal failure stays associated with its original run
 attempt. After correcting the cause, rerun the acceptance job for a fresh
@@ -55,7 +56,7 @@ operator to refresh the sealed guest's offline dependencies.
 
 ## Consumer configuration
 
-The lab uses its UCS03 self-hosted runner labels. Other repositories can run
+The lab uses its own self-hosted runner labels. Other repositories can run
 the shared deterministic suites locally, on default GitHub-hosted Ubuntu, or
 on their own runners. A consumer opting into a private worker must configure
 a reachable self-hosted runner, a worker that authorizes that repository, and
@@ -68,7 +69,7 @@ these operator-owned Actions variables.
 | `GUARDRAILS_WORKER_CA_PEM` | Public CA certificate for HTTPS validation |
 | `GUARDRAILS_WORKER_RECEIPT_PUBLIC_KEY` | Public Ed25519 key for signed receipts |
 
-UCS03 supplies the resolver fallback through
+`CI-HOST` supplies the resolver fallback through
 `/etc/guardrails-worker-services.json`. Missing required configuration fails
 the canonical lab job. Consumers that have not configured a worker skip this
 optional private integration. See [local validation](local-validation.md).

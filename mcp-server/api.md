@@ -15,7 +15,38 @@ Complete API reference for the Guardrail MCP Server REST endpoints. Endpoint det
 
 ## Authentication
 
-All API endpoints (except health checks and Web UI) require authentication via API key.
+Mutating requests and undeclared routes require a valid API key. The declared
+public routes below are served anonymously: the auth middleware does not
+evaluate the `Authorization` header on them, so neither a missing key nor an
+invalid key produces a 401.
+
+### Public Routes
+
+| Routes | Methods | Notes |
+|--------|---------|-------|
+| `/health/live`, `/health/ready`, `/version` | `GET` | Probes and version. |
+| `/metrics`, `/docs`, `/openapi.yaml` | `GET` | Public in the local profile; authenticated when `PRODUCTION_MODE` is true or the deployment profile is `public`. |
+| `/`, `/index.html`, `/web/*`, `/assets/*`, `/js/*`, `/css/*`, declared static assets | `GET`, `HEAD` | Web UI shell and static files. |
+| `/api/documents`, `/api/documents/search`, `/api/documents/*` | `GET` | Public read-only browsing. |
+| `/api/rules`, `/api/rules/*` | `GET` | Public read-only browsing; includes `/api/rules/sync/status`. |
+| `/api/stats`, `/api/stats/*` | `GET` | Public read-only browsing. |
+| `/api/projects`, `/api/projects/*` | `GET` | Public read-only browsing. |
+| `/api/failures`, `/api/failures/*` | `GET` | Public read-only browsing. |
+| `/api/ingest/status`, `/api/ingest/orphans`, `/api/updates/status` | `GET` | Public operational status. |
+
+Every `POST`, `PUT`, `PATCH` and `DELETE` request to an API route requires a
+valid key, including on the resources above (for example `POST /api/rules` and
+`PUT /api/projects/{id}`). `OPTIONS` is answered for CORS preflight and grants no
+action.
+
+`internal/web/exposure.go` is the single registry both the auth and rate-limit
+middleware consult; a route not declared public there is authenticated.
+
+> **Pending change:** [Spec 12 Sec. 3.2](../docs/specs/12-web-exposure-boundary.md)
+> proposes moving the public read-only API routes to `authenticated`. That is an
+> owner decision (Spec 12 Sec. 7) and has not been applied. The current
+> contract is pinned by `internal/web/exposure_test.go` and
+> `internal/web/public_read_auth_contract_test.go`.
 
 ### Header Format
 
