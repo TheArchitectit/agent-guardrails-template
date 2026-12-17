@@ -247,6 +247,7 @@ jobs:
       # The run's own verdict, then the coverage claim the suite exists for.
       # ------------------------------------------------------------------
       - name: NOT_RUN has an owner (scripts/not_run_monitor.py)
+        if: always()
         # Through the runner, not around it: the runner records the monitor's
         # verdict in the run state the summary reads. Running it directly left
         # the manifest gate missing, so every green suite still failed the
