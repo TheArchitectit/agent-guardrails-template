@@ -104,8 +104,11 @@ function ruleAppliesTo(rule, file) {
 	// exclude_glob is the rule's boundary-file exemption contract — honored
 	// for every rule shape, with or without file_glob (regression_check.py
 	// rules_for_file agrees; a divergence here made one rule fire in one
-	// scanner and not the other, 2026-10-27).
-	const excludes = rule.exclude_glob;
+	// scanner and not the other, 2026-10-27). The plural spelling is accepted
+	// too: silent-success families and several consumer pattern-rule files use
+	// `exclude_globs`, and a key the scanner never read silently widened those
+	// rules (2026-12-17).
+	const excludes = rule.exclude_glob ?? rule.exclude_globs;
 	if (Array.isArray(excludes) && excludes.length > 0 && globMatchesAny(excludes, rel, basename(file))) return false;
 	const globs = rule.file_glob;
 	if (!Array.isArray(globs) || globs.length === 0) return true;
@@ -348,8 +351,9 @@ function main() {
 							// Test-scope inversion: when forbidden_context is test
 							// vocabulary (test|spec|mock|…) the exclusion belongs to
 							// tests. In a production file a line that merely matches
-							// the context — `password = "sample_key"` against
-							// PREVENT-003's (example|placeholder|test|…) — must NOT
+							// the context — a literal password assigned the
+							// sample-key value against PREVENT-003's
+							// (example|placeholder|test|…) — must NOT
 							// silence the hit; it keeps the exclusion only when the
 							// file is a test file or the line itself carries the
 							// generic test words. (The earlier shape of this branch

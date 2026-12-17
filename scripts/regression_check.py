@@ -89,6 +89,11 @@ from regression_diff import (  # noqa: E402
     load_active_failures,
     parse_diff,
 )
+from regression_ci_range import resolve_ci_range as _resolve_ci_range  # noqa: E402
+from regression_report import (  # noqa: E402
+    print_registry_regression_report,
+    print_report,
+)
 
 # --- Project root by LAYOUT CONTRACT (never a marker walk-up) ---------------
 # The old find_project_root() walked up from Path.cwd() for the first
@@ -117,25 +122,10 @@ def run_git_command(args: list[str]) -> tuple[int, str, str]:
         return 1, "", "git command not found"
 
 
-def print_registry_regression_report(violations: list[dict]) -> None:
-    """Report re-added failure-registry patterns with real file:line locations."""
-    if not violations:
-        return
-    print("\n" + "=" * 70)
-    print("FAILURE-REGISTRY REGRESSION (a known bug's pattern was re-added)")
-    print("=" * 70)
-    for v in violations:
-        print(f"\n  🚫 {format_severity(v['severity'])} - {v['failure_id']} "
-              f"at {v['file']}:{v['line']}")
-        if v["error_message"]:
-            print(f"      Original failure: {v['error_message'][:100]}")
-        if v["prevention_rule"]:
-            print(f"      Prevention: {v['prevention_rule']}")
-        print(f"      Matched pattern: {v['pattern']}")
-        print(f"      Added line: {v['added']}")
-    print("-" * 70)
-    print(f"  {len(violations)} registry regression(s)")
-    print("=" * 70)
+def resolve_ci_range(base: str | None, head: str | None,
+                     merge_base: bool = False) -> tuple[str, str]:
+    """Resolve the CI endpoints through the sibling guard module."""
+    return _resolve_ci_range(run_git_command, base, head, merge_base)
 
 
 def validate_rule_regex(rule: dict) -> bool:
@@ -207,10 +197,12 @@ def rules_for_file(rules: list[dict], file_path: str) -> list[dict]:
     """Scope rules to the file via their optional file_glob (full-path OR
     basename match); empty/missing glob = every file. exclude_glob is the
     rule's boundary-file exemption contract (guardrails-scan.mjs
-    `ruleAppliesTo` honors it) — both must, or the scanners disagree."""
+    `ruleAppliesTo` honors it) — both must, or the scanners disagree.
+    The plural `exclude_globs` spelling is accepted too: several consumer
+    pattern-rule files carry it, and ignoring it silently widened the rule."""
     scoped = []
     for rule in rules:
-        excludes = rule.get("exclude_glob") or []
+        excludes = rule.get("exclude_glob") or rule.get("exclude_globs") or []
         if excludes and glob_matches(file_path, excludes):
             continue
         globs = rule.get("file_glob") or []
@@ -229,7 +221,7 @@ def is_blocking(failures: list[dict], violations: list[dict]) -> bool:
     info findings advisory in this gate — but the Known-Bug-History check
     ignored severity entirely, so an ACTIVE warning-severity entry (a filed,
     not-yet-fixed bug) hard-blocked every commit touching its file while the
-    report printed "⚠️ WARNING". Now low/medium/warning/info report without
+    report printed "WARNING". Now low/medium/warning/info report without
     gating; high/critical/error, and a MISSING severity (conservative, as
     before), block. Reintroduction of a fixed bug stays a hard gate via
     check_added_against_registry, which ignores this ladder.
@@ -244,14 +236,29 @@ def run_regression_check(registry_path: Path | None = None, rules_path: Path | N
                          unstaged: bool = False,
                          verbose: bool = False,
                          git_range: str | None = None, base: str | None = None,
-                         all_scope: bool = False) -> tuple[int, list[dict], int]:
+                         all_scope: bool = False,
+                         head: str | None = None,
+                         merge_base: bool = False) -> tuple[int, list[dict], int]:
     issues = []
     entries, _owner = gate_overlay.resolve_registry(PROJECT_ROOT, registry_path, statuses=SCANNED_STATUSES)
     failures = load_active_failures(entries)
     rules = load_prevention_rules(rules_path)
+    # CI event range (base+head): validate the endpoints, then scan the exact
+    # resolved patch through the upstream range core. A merge-base scan uses
+    # the unique common ancestor to head so a base that advanced after the PR
+    # forked never contaminates the patch.
+    ci_range = None
+    if head is not None:
+        range_base, range_head = resolve_ci_range(base, head, merge_base)
+        ci_range = (base, head)
+        git_range = f"{range_base}..{range_head}"
+        base = None
     changed_files = get_changed_files(run_git_command, staged=staged, unstaged=unstaged,
                                       git_range=git_range, base=base,
                                       all_scope=all_scope)
+    if ci_range is not None and not changed_files:
+        raise ValueError(f"CI range {ci_range[0]}..{ci_range[1]} is empty; "
+                         f"refusing a vacuous scan")
     if not changed_files:
         if verbose:
             print("No changed files to check")
@@ -271,38 +278,6 @@ def run_regression_check(registry_path: Path | None = None, rules_path: Path | N
             file_issues["blocking"] = is_blocking(file_issues["failures"], file_issues["violations"])
             issues.append(file_issues)
     return len(issues), issues, len(changed_files)
-
-
-def print_report(issues: list[dict], verbose: bool = False):
-    if not issues:
-        print("\n✓ No potential regressions detected")
-        return
-    print("\n" + "=" * 70)
-    print("REGRESSION CHECK REPORT")
-    print("=" * 70)
-    for issue in issues:
-        file_path = issue["file"]
-        print(f"\n📄 {file_path}")
-        print("-" * 70)
-        for failure in issue["failures"]:
-            severity = format_severity(failure.get("severity", "medium"))
-            print(f"\n  ⚠️  {severity} - Known Bug History")
-            print(f"      Failure ID: {failure.get('failure_id', 'N/A')}")
-            print(f"      Category: {failure.get('category', 'unknown')}")
-            print(f"      Previous Error: {failure.get('error_message', 'N/A')[:80]}...")
-            print(f"      Prevention: {failure.get('prevention_rule', 'N/A')}")
-        for violation in issue["violations"]:
-            severity = format_severity(violation.get("severity", "warning"))
-            print(f"\n  🚫 {severity} - Pattern Violation")
-            print(f"      Rule: {violation.get('name', 'Unknown')}")
-            print(f"      Message: {violation.get('message', 'N/A')}")
-            if violation.get("failure_id"):
-                print(f"      Related Failure: {violation['failure_id']}")
-            if violation.get("suggestion"):
-                print(f"      Suggestion: {violation['suggestion']}")
-    print("\n" + "=" * 70)
-    print(f"Total files with potential issues: {len(issues)}")
-    print("=" * 70)
 
 
 def main():
@@ -329,6 +304,13 @@ def main():
                         help="also scan committed content as diff REF...HEAD "
                              "(answers 'the pushed branch was never audited': a clean "
                              "checkout has no staged changes for --staged to see)")
+    parser.add_argument("--head", default=None, metavar="REF",
+                        help="CI head revision; with --base it scans the exact "
+                             "resolved CI range (fails closed on missing, shallow, "
+                             "ambiguous, empty, or non-ancestor endpoints)")
+    parser.add_argument("--merge-base", action="store_true",
+                        help="with --base/--head, scan the unique merge-base-to-head "
+                             "range (PR mode); ambiguous or shallow history fails")
     parser.add_argument("--fail-if-empty", action="store_true",
                         help="exit 2 when the selected scope scanned zero files, "
                              "so CI cannot green-light a run that evaluated nothing")
@@ -343,6 +325,15 @@ def main():
     parser.add_argument("--soft-as-hard", action="store_true")
     parser.add_argument("--soft-as-hard-base", default=None)
     args = parser.parse_args()
+
+    if args.head and not args.base:
+        parser.error("--head requires --base")
+    if args.merge_base and not (args.base and args.head):
+        parser.error("--merge-base requires --base and --head")
+    if args.head and (args.unstaged or args.all):
+        parser.error("CI range mode cannot be combined with local diff selectors")
+    if args.head and args.range:
+        parser.error("--head cannot be combined with --range")
 
     if args.all and args.pre_commit:
         print(
@@ -361,18 +352,36 @@ def main():
     if args.all:
         staged = True
 
-    count, issues, files_scanned = run_regression_check(
-        registry_path=args.registry, rules_path=args.rules,
-        staged=staged, unstaged=unstaged,
-        verbose=args.verbose and not args.quiet,
-        git_range=args.range, base=args.base, all_scope=args.all)
+    # A CI event range (--base/--head) resolves to the exact validated patch
+    # once; both the file scan and the added-line scan use that same range.
+    scan_range = args.range
+    if args.head:
+        try:
+            range_base, range_head = resolve_ci_range(
+                args.base, args.head, args.merge_base)
+        except ValueError as exc:
+            print(f"Regression check error: {exc}", file=sys.stderr)
+            sys.exit(2)
+        scan_range = f"{range_base}..{range_head}"
+
+    try:
+        count, issues, files_scanned = run_regression_check(
+            registry_path=args.registry, rules_path=args.rules,
+            staged=staged, unstaged=unstaged,
+            verbose=args.verbose and not args.quiet,
+            git_range=scan_range, base=args.base,
+            all_scope=args.all, head=args.head, merge_base=args.merge_base)
+    except (ValueError, RuntimeError) as exc:
+        print(f"Regression check error: {exc}", file=sys.stderr)
+        sys.exit(2)
 
     # Hunk-accurate ADDED lines drive the registry regression scan and tell the
     # file-size check which files this diff actually touches.
     added = get_added_lines(run_git_command, staged=staged, unstaged=unstaged,
-                            all_scope=args.all, base=args.base,
-                            git_range=args.range)
-    if args.base or args.range:
+                            all_scope=args.all,
+                            base=None if args.head else args.base,
+                            git_range=scan_range)
+    if args.head or args.base or args.range:
         files_scanned = max(files_scanned,
                             len({path for path, _, _ in added}))
     vacuous = files_scanned == 0 and not added

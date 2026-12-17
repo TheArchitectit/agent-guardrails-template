@@ -84,3 +84,4 @@ mcp-server/conformance-gate
 # The gate-suite run state (scripts/run_gate_suite.py --summary) is a CI artifact
 .gate-suite-state.json
 .gate-suite-audit.json
+.gate-suite-verdicts.log

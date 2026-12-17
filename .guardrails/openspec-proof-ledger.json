@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-12T18:41:16Z",
+ "generated": "2026-12-17T14:46:14Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
@@ -217,7 +217,7 @@
     "sources": [
      {
       "path": "scripts/run_local_ci.sh",
-      "sha256": "9e811052682991b0fdd97fc4ba20c2f7dcb927ce41b5157a356b048162b71f20",
+      "sha256": "7fab5f62f07ffa8c007e5119ce47a52b232ce9c3f9b0bd9d28acadd2352e8ee2",
       "lines": [
        2
       ]
@@ -236,7 +236,7 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "6baba04efa01cb7b97a82927f43df7784a5f9157de448ea2aa697e42ddccba91",
+      "sha256": "1c2fecc103aa1fcbec2b10c1d37813defab0a9a3644f2e1e29ba5b2f4e04526a",
       "lines": [
        1
       ]
@@ -262,14 +262,14 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "6baba04efa01cb7b97a82927f43df7784a5f9157de448ea2aa697e42ddccba91",
+      "sha256": "1c2fecc103aa1fcbec2b10c1d37813defab0a9a3644f2e1e29ba5b2f4e04526a",
       "lines": [
        1
       ]
      },
      {
       "path": "scripts/run_local_ci.sh",
-      "sha256": "9e811052682991b0fdd97fc4ba20c2f7dcb927ce41b5157a356b048162b71f20",
+      "sha256": "7fab5f62f07ffa8c007e5119ce47a52b232ce9c3f9b0bd9d28acadd2352e8ee2",
       "lines": [
        2
       ]
@@ -2311,15 +2311,15 @@
     "spec": "openspec/specs/regression-guard-committed-diff/spec.md",
     "sources": [
      {
-      "path": "scripts/regression_check.py",
-      "sha256": "691a2b88b556b9cb4da9716115c0197c558e42c5f3ba7c14107a402ca8945fe4",
+      "path": "scripts/regression_ci_range.py",
+      "sha256": "99b744db9a205d98369a29609e3750825bd3c183696e48ae9b01eec690536394",
       "lines": [
        2
       ]
      },
      {
       "path": "tests/test_regression_check.py",
-      "sha256": "5353f5d62dbaa6093ef63052c6ecf39b4100c41ed55a0991702bc476d97c8686",
+      "sha256": "3a6896c2f8e3a247bbc315f7be4a4bd1a3f132434c2da9c84fc432648489c713",
       "lines": [
        1
       ]
@@ -2330,15 +2330,8 @@
     "spec": "openspec/specs/regression-guard-committed-diff/spec.md",
     "sources": [
      {
-      "path": "scripts/regression_check.py",
-      "sha256": "691a2b88b556b9cb4da9716115c0197c558e42c5f3ba7c14107a402ca8945fe4",
-      "lines": [
-       2
-      ]
-     },
-     {
       "path": "tests/test_regression_check.py",
-      "sha256": "5353f5d62dbaa6093ef63052c6ecf39b4100c41ed55a0991702bc476d97c8686",
+      "sha256": "3a6896c2f8e3a247bbc315f7be4a4bd1a3f132434c2da9c84fc432648489c713",
       "lines": [
        1
       ]

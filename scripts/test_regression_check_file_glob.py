@@ -50,44 +50,55 @@ PY_RULE = {
 }
 
 
+def rule_applies_to(rule: dict, path: str) -> bool:
+    """The production scoping step: rules_for_file applies file_glob/exclude."""
+    return bool(rc.rules_for_file([rule], path))
+
+
 class FileGlobScopeTests(unittest.TestCase):
 
     def test_prose_file_does_not_trip_dockerfile_rule(self):
         """The reported red: a Markdown edit fired a Dockerfile-only rule."""
-        self.assertFalse(rc.rule_applies_to(DOCKER_RULE, "CONTRIBUTING.md"))
-        self.assertFalse(rc.rule_applies_to(DOCKER_RULE, "docs/specs/19.md"))
+        self.assertFalse(rule_applies_to(DOCKER_RULE, "CONTRIBUTING.md"))
+        self.assertFalse(rule_applies_to(DOCKER_RULE, "docs/specs/19.md"))
 
     def test_dockerfile_still_trips_its_rule(self):
         """Positive control: the fix must not disable the rule it scopes."""
-        self.assertTrue(rc.rule_applies_to(DOCKER_RULE, "Dockerfile"))
-        self.assertTrue(rc.rule_applies_to(DOCKER_RULE, "mcp-server/deploy/Dockerfile"))
+        self.assertTrue(rule_applies_to(DOCKER_RULE, "Dockerfile"))
+        self.assertTrue(rule_applies_to(DOCKER_RULE, "mcp-server/deploy/Dockerfile"))
 
     def test_file_kind_rule_matches_by_basename(self):
-        self.assertTrue(rc.rule_applies_to(PY_RULE, "scripts/deep/nested/thing.py"))
-        self.assertFalse(rc.rule_applies_to(PY_RULE, "scripts/deep/nested/thing.md"))
+        self.assertTrue(rule_applies_to(PY_RULE, "scripts/deep/nested/thing.py"))
+        self.assertFalse(rule_applies_to(PY_RULE, "scripts/deep/nested/thing.md"))
 
     def test_rule_without_glob_applies_everywhere(self):
         rule = dict(PY_RULE)
         rule.pop("file_glob")
-        self.assertTrue(rc.rule_applies_to(rule, "anything/at/all.md"))
+        self.assertTrue(rule_applies_to(rule, "anything/at/all.md"))
 
-    def test_single_star_does_not_cross_separator(self):
+    def test_single_star_matches_across_separators_like_the_node_scanner(self):
+        # Shared scanner contract (gate_common.glob_matches, gate_common.mjs):
+        # "*" translates to ".*" in BOTH scanners, so it crosses "/". The two
+        # scanners must agree about the same rule set; asserting the old
+        # non-crossing behavior would split them again.
         rule = dict(PY_RULE)
         rule["file_glob"] = ["src/*.py"]
-        self.assertTrue(rc.rule_applies_to(rule, "src/a.py"))
-        self.assertFalse(rc.rule_applies_to(rule, "src/deep/a.py"))
+        self.assertTrue(rule_applies_to(rule, "src/a.py"))
+        self.assertTrue(rule_applies_to(rule, "src/deep/a.py"))
 
     def test_double_star_crosses_separator(self):
         rule = dict(PY_RULE)
         rule["file_glob"] = ["src/**/*.py"]
-        self.assertTrue(rc.rule_applies_to(rule, "src/deep/a.py"))
-        self.assertTrue(rc.rule_applies_to(rule, "src/a.py"))
+        self.assertTrue(rule_applies_to(rule, "src/deep/a.py"))
+        self.assertTrue(rule_applies_to(rule, "src/a.py"))
 
     def test_content_violation_is_scoped_by_caller_path(self):
         """End to end through the real matcher: same diff, different files."""
         diff = "+eval('x')\n"
-        hits_py = rc.check_diff_against_patterns(diff, [PY_RULE], "src/a.py")
-        hits_md = rc.check_diff_against_patterns(diff, [PY_RULE], "docs/a.md")
+        hits_py = rc.check_diff_against_patterns(
+            diff, rc.rules_for_file([PY_RULE], "src/a.py"), "src/a.py")
+        hits_md = rc.check_diff_against_patterns(
+            diff, rc.rules_for_file([PY_RULE], "docs/a.md"), "docs/a.md")
         self.assertEqual(len(hits_py), 1)
         self.assertEqual(len(hits_md), 0)
 
