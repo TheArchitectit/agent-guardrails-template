@@ -91,7 +91,7 @@ printf 'Local CI: %s; %s.\n' "$python_version" "$go_version"
 
 # The workflow uses this exact approved checkout and verifies its identity and
 # cleanliness before invoking either gate.
-aiggp_sha=67ba73cd56c3cef2d3add2048043903a6f3b63d8
+aiggp_sha=e2bca085d44a5e2b45cae68745f8ce9390388781
 if [[ ! -d .devgate/.git ]]; then
   echo "error: approved AIGGP checkout is missing at .devgate" >&2
   echo "Prepare it manually: clone TheArchitectit/AIGGP-Agentic-Framework into .devgate and check out $aiggp_sha." >&2

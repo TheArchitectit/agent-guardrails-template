@@ -37,6 +37,11 @@ templates/silent-success-rules.default.json
 scripts/evidence_claim_check.py
 scripts/spec_gap_scan.py
 
+# The vendored pattern scanner's comment names the marker words it DETECTS
+# (a TODO/FIXME comment-line explainer on the scan_comments rule); the words
+# are detector documentation, not an unimplemented body.
+scripts/guardrails-scan.mjs
+
 # Tests that assert on marker STRINGS (a table of marker-token cases) and one
 # handler that catches the not-implemented error type - neither is an
 # unimplemented body, which is what the gate looks for.

@@ -6,6 +6,60 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **AIGGP pin bump -> e2bca085 (the current fleet gates)** - the vendored
+  openspec gate suite is re-vendored from AIGGP
+  `e2bca085d44a5e2b45cae68745f8ce9390388781`: `guardrails-scan.mjs` (the
+  credential-example and plural `exclude_globs` fixes), `regression_check.py`
+  and its split modules (`regression_audit`/`regression_sizes`/
+  `regression_diff`/`regression_patterns` now ship - the b1d6612 re-vendor
+  omitted them), `check_corruption.py` (upstream repo-relative path
+  normalisation), `spec_gap_scan.py`, `spec_index.py`, `spec_state_gate.py`
+  and `gate_coverage_check.py`. The CI checkout pin
+  (`.github/actions/verify-approved-aiggp/action.yml`),
+  `scripts/run_local_ci.sh` and `docs/ci/local-validation.md` move to the
+  same SHA. `CHECKSUMS.sha256` is regenerated (134 entries) and the proof
+  ledger is rebuilt: 136 requirements, 120 proven, 16 unproven in the ledger
+  (13 of them gap-manifest-proven; 3 are the recorded absences accepted in
+  `.guardrails/openspec-gate-debt.json`).
+
+### Fixed
+
+- **The regression gate runs again** - the b1d6612 re-vendor refreshed
+  `regression_check.py` but never copied the sibling modules it imports, so
+  the gate died on import and its tests could not run. The modules ship now;
+  the CI-range guard (REGRESSION-GUARD-COMMITTED-DIFF-01: missing,
+  unresolvable, shallow, ambiguous, empty, or non-ancestor endpoints fail
+  closed) is restored in `scripts/regression_ci_range.py`, which the upstream
+  split-module rewrite had dropped. The human-readable reports moved to
+  `scripts/regression_report.py` to keep `regression_check.py` under the
+  500-line hard limit (494 lines).
+- **check_corruption's relative-path crash** - e2bca085 normalises paths
+  before the skip-dir filter; the d7cc594d spelling called
+  `Path(f).relative_to(root)` on git's already-relative paths and raised
+  ValueError on every tree (reproduced in AIGGP itself).
+- **The charset standard applies to the vendored scanner** - the status
+  emoji in `regression_check.py`'s report are replaced with the ASCII words
+  BLOCKED/WARNING/FILE, and the stale charset-baseline row for the file is
+  removed (the ratchet tightens, never grows).
+- **The NOT_RUN monitor reads a real verdict log** - `run_gate_suite.py`
+  records each gate's `gate-report:` lines to
+  `$RUNNER_TEMP/gate-verdicts.log` (or a gitignored local file) and points
+  the manifest's `not-run-monitor` gate at it, so the workflow's monitor step
+  has the log it reads. `--reset` clears the log with the run state.
+- **Evidence-claim exemption** - `scripts/guardrails-scan.mjs` joins the
+  reviewed allowlist: its comment names the TODO/FIXME marker words it
+  detects, which is detector documentation, not an unimplemented body.
+- **Tests follow the vendored APIs** - `tests/test_regression_check.py` runs
+  each scenario through a temporary consumer-layout checkout (the gate
+  resolves its root by layout, not cwd);
+  `scripts/test_regression_check_file_glob.py` uses the shared
+  `rules_for_file` scoping and the shared `*`-crosses-separators scanner
+  contract.
+
 ## [3.8.27] - 2026-12-10
 
 ### Changed

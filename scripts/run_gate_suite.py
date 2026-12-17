@@ -53,6 +53,44 @@ STATE = ROOT / ".gate-suite-state.json"
 EXIT_OK, EXIT_FAIL, EXIT_USAGE, EXIT_NOTHING = 0, 1, 2, 3
 
 
+def verdict_log() -> Path:
+    """The run-scoped gate-report log the NOT_RUN monitor reads.
+
+    gate_report.py appends its own lines when GATE_REPORT_LOG is exported;
+    when it is not (this repository's CI), the runner records each gate's
+    gate-report lines here. The path matches the workflow's monitor step
+    ($RUNNER_TEMP/gate-verdicts.log) on a runner and a gitignored file at the
+    repo root locally, so one log serves both."""
+    env = os.environ.get("GATE_REPORT_LOG", "").strip()
+    if env:
+        return Path(env)
+    runner_temp = os.environ.get("RUNNER_TEMP", "").strip()
+    if runner_temp:
+        return Path(runner_temp) / "gate-verdicts.log"
+    return ROOT / ".gate-suite-verdicts.log"
+
+
+def append_verdicts(out: str) -> None:
+    """Record this gate's gate-report lines for the NOT_RUN monitor.
+
+    A gate that feeds the log itself (GATE_REPORT_LOG exported, gate_report.py
+    appends) is not duplicated here. Every suite gate, whatever its language,
+    terminates with the uniform gate-report line, so the runner is the one
+    place that can collect all of them."""
+    if os.environ.get("GATE_REPORT_LOG", "").strip():
+        return
+    lines = [ln for ln in out.splitlines() if ln.startswith("gate-report:")]
+    if not lines:
+        return
+    try:
+        with verdict_log().open("a", encoding="utf-8") as fh:
+            for line in lines:
+                fh.write(line + "\n")
+    except OSError as exc:
+        print(f"gate-suite: warning - cannot write the verdict log "
+              f"{verdict_log()}: {exc}", file=sys.stderr)
+
+
 def load_json(path: Path, what: str):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -111,10 +149,21 @@ def run_gate(g: dict) -> tuple[int, str]:
             args.append("--merge-base")
     if g["id"] == "spec-state" and not zero:
         args = ["--base", base, "--head", head or "HEAD"]
+    # The monitor reads the run's verdict log; the manifest names gate-fleet.tsv
+    # from the fleet harness. Point it at the log this runner writes instead
+    # (the dedicated CI step reads the same log at the end of the run).
+    if g["id"] == "not-run-monitor":
+        log = str(verdict_log())
+        if "--report" in args and args.index("--report") + 1 < len(args):
+            args[args.index("--report") + 1] = log
+        else:
+            args += ["--report", log]
     cmd = [g["runner"], str(ROOT / "scripts" / g["script"])] + args
     p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
-    return p.returncode, (p.stdout or "") + (p.stderr or "")
+    out = (p.stdout or "") + (p.stderr or "")
+    append_verdicts(out)
+    return p.returncode, out
 
 
 def ratchet_completion_audit(out: str) -> tuple[int, list[str]]:
@@ -264,6 +313,9 @@ def main() -> int:
     args = ap.parse_args()
     if args.reset:
         STATE.unlink(missing_ok=True)
+        # A stale verdict log would let a previous run's rows shade this run's
+        # monitor; start each run with an empty log.
+        verdict_log().unlink(missing_ok=True)
         return EXIT_OK
     if args.list:
         for g in gates():

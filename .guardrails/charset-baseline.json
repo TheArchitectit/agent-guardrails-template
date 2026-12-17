@@ -55,7 +55,6 @@
   "mcp-server/web/js/components/DataTable.js": 2,
   "scripts/encryption.py": 2,
   "scripts/log_aggregator.py": 8,
-  "scripts/regression_check.py": 4,
   "scripts/team_manager.py": 51
  }
 }
