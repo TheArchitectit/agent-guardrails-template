@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-17T19:46:48Z",
+ "generated": "2026-12-17T20:17:11Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
@@ -236,21 +236,21 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "7874b07ccabdf9a8ae51cffd7adcb0188b4c91282c1bce7f78fa0a68343a29d2",
+      "sha256": "9789b531c6d0d6a99279a7a483885d5408f2fcc04841931ee6ce9fa978dcbca6",
       "lines": [
        1
       ]
      },
      {
       "path": "scripts/check_runner_isolation.py",
-      "sha256": "8e30ae607dd7dac8e49d44037a7a9478f572bfae65880c41fd1b45b8527549cf",
+      "sha256": "e1185d4ecae39b0653ad6b728b3f68c9e7032b89bbdfb4e3763b34d25aac67b1",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
       "lines": [
        2
       ]
@@ -262,7 +262,7 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "7874b07ccabdf9a8ae51cffd7adcb0188b4c91282c1bce7f78fa0a68343a29d2",
+      "sha256": "9789b531c6d0d6a99279a7a483885d5408f2fcc04841931ee6ce9fa978dcbca6",
       "lines": [
        1
       ]
@@ -276,7 +276,7 @@
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
       "lines": [
        2
       ]
@@ -482,7 +482,7 @@
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
       "lines": [
        2
       ]
@@ -2421,7 +2421,7 @@
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "d700cd9b75b674a3e5e1e966cbbccd46aa74130875e2d020b134adad7d9190c1",
+      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
       "lines": [
        2
       ]

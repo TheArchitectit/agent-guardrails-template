@@ -83,7 +83,7 @@ TRUSTED_WORKFLOW = ".github/workflows/team-validation-fleet.yml"
 # The label that identifies the private UCS03 lab pool.
 TRUSTED_LABEL = "guardrails-ucs03"
 REUSABLE_CALL_WORKFLOW = "TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml"
-REUSABLE_CALL_PIN = "3dc28d7a2875c3b6e17ab657d06750527078698b"
+REUSABLE_CALL_PIN = "7a437afa0f8728b7dc848501da45b50ef21c3635"
 MANUAL_WORKER_CALLS = {
     (".github/workflows/team-validation.yml", "guardrails-build-manual"):
         "github.event_name == 'workflow_dispatch'",
@@ -93,6 +93,19 @@ MANUAL_WORKER_CALLS = {
 # The only supported dynamic runner selector. The JSON default is intentionally
 # hosted so a missing repository variable never dispatches to a private runner.
 RUNNER_SELECTOR = "${{ fromJSON(vars.CI_RUNNER_LABELS || '[\"ubuntu-latest\"]') }}"
+# The canonical worker workflow and its routing selector. The per-build
+# acceptance job may only run where the guardrails worker service map exists,
+# so its callers name the worker-capable lane through the `runner_labels`
+# input instead of the shared pool. That pool now also contains ci03 lane
+# replicas with no worker service (run 50142460138 landed on
+# ucs03-ci03-guardrails-r2 and failed with an unknown service). The fallback
+# preserves the administrator selector for consumer repositories that do not
+# opt into the private worker.
+WORKER_WORKFLOW = ".github/workflows/guardrails-build.yml"
+WORKER_CAPABILITY_LABEL = "guardrails-worker"
+WORKER_RUNNER_SELECTOR = (
+    "${{ fromJSON(inputs.runner_labels || vars.CI_RUNNER_LABELS || '[\"ubuntu-latest\"]') }}"
+)
 # GitHub-hosted runner label prefixes. Any of these is a violation.
 HOSTED_PREFIXES = ("ubuntu-", "windows-", "macos-")
 
@@ -191,6 +204,11 @@ def _has_expression(labels: list[str]) -> bool:
 def _is_approved_runner_selector(labels: list[str]) -> bool:
     """Accept only the reviewed, admin-configurable runner expression."""
     return len(labels) == 1 and _normalise(labels[0]) == _normalise(RUNNER_SELECTOR)
+
+
+def _is_approved_worker_selector(labels: list[str]) -> bool:
+    """Accept only the reusable workflow's caller-supplied worker selector."""
+    return len(labels) == 1 and _normalise(labels[0]) == _normalise(WORKER_RUNNER_SELECTOR)
 
 
 def _jobs(doc: dict) -> dict:
@@ -304,6 +322,34 @@ def _check_manual_worker_call(job: dict, where: str, rel: str) -> list[str]:
     return problems
 
 
+def _check_worker_route(job: dict, where: str) -> list[str]:
+    """Every approved worker call must name the worker-capable lane.
+
+    The reusable workflow falls back to CI_RUNNER_LABELS when the caller passes
+    no input, and that pool also contains the ci03 lane replicas, which have no
+    guardrails-ai05-worker service and no service map. A caller that omits the
+    capability label can be routed to a lane where acceptance can never
+    succeed, so the reviewed callers must pass it explicitly.
+    """
+    with_ = job.get("with")
+    raw = with_.get("runner_labels") if isinstance(with_, dict) else None
+    labels: object = None
+    if isinstance(raw, str):
+        try:
+            labels = json.loads(raw)
+        except json.JSONDecodeError:
+            labels = None
+    if not isinstance(labels, list) or WORKER_CAPABILITY_LABEL not in [
+        str(label).strip() for label in labels
+    ]:
+        return [
+            f"{where}: worker call must pass `with.runner_labels` containing "
+            f"`{WORKER_CAPABILITY_LABEL}` — the shared CI_RUNNER_LABELS pool "
+            f"includes lanes without the worker service map (R19-13)"
+        ]
+    return []
+
+
 def _check_reusable_call(job: dict, where: str, repo: Path, *, manual_only: bool = False) -> list[str]:
     problems: list[str] = []
     if not manual_only and not _fork_guarded(job):
@@ -319,6 +365,7 @@ def _check_reusable_call(job: dict, where: str, repo: Path, *, manual_only: bool
     target_job = _jobs(doc).get("isolated-build", {}) if isinstance(doc, dict) else {}
     if not isinstance(target_job, dict) or not _fork_guarded(target_job):
         problems.append(f"{where}: canonical reusable workflow lacks the required fork guard (R19-13)")
+    problems.extend(_check_worker_route(job, where))
     return problems
 
 
@@ -433,14 +480,16 @@ def scan(repo: Path) -> tuple[int, int, int, list[str]]:
             labels = _as_labels(job.get("runs-on"))
 
             configurable = _is_approved_runner_selector(labels)
-            if _has_expression(labels) and not configurable:
+            worker_selector = rel == WORKER_WORKFLOW and _is_approved_worker_selector(labels)
+            if _has_expression(labels) and not (configurable or worker_selector):
                 violations.append(
                     f"{where}: `runs-on: {labels}` is an expression — its "
                     f"value is not the approved `CI_RUNNER_LABELS` selector "
-                    f"with a hosted default (R19-13)"
+                    f"with a hosted default, nor the worker `runner_labels` "
+                    f"selector in {WORKER_WORKFLOW} (R19-13)"
                 )
                 continue
-            if configurable:
+            if configurable or worker_selector:
                 routed_jobs += 1
                 violations.extend(check_reuse(job, where, allow_worker_checkouts=(rel == ".github/workflows/guardrails-build.yml")))
                 if is_pr and not _fork_guarded(job):

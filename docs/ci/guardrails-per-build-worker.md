@@ -15,7 +15,11 @@ skipped because the dedicated acceptance workflow owns the build.
 ## What runs where
 
 1. A `CI-HOST` self-hosted runner checks out the fixed client at its pinned
-   commit and verifies the approved AIGGP checkout. The job obtains a
+   commit and verifies the approved AIGGP checkout. The job is pinned to the
+   `guardrails-worker` capability label, so it lands on the runner that has
+   the worker service map installed. The shared `CI_RUNNER_LABELS` pool also
+   contains ci03 lane replicas; those have no `guardrails-ai05-worker` service
+   and no service map, so they must not accept this job. The runner obtains a
    short-lived GitHub Actions identity and sends the requested SHA to the
    worker host over certificate-pinned TLS.
 2. The worker on `host-5` verifies the identity and workflow pin, fetches the exact Git
@@ -68,6 +72,13 @@ these operator-owned Actions variables.
 | `GUARDRAILS_WORKER_TLS_CERT_SHA256` | Certificate fingerprint |
 | `GUARDRAILS_WORKER_CA_PEM` | Public CA certificate for HTTPS validation |
 | `GUARDRAILS_WORKER_RECEIPT_PUBLIC_KEY` | Public Ed25519 key for signed receipts |
+
+The reusable workflow accepts an optional `runner_labels` input (a JSON label
+array). The canonical callers in this repository pass
+`["self-hosted","Linux","X64","guardrails-worker"]`; when the input is omitted
+the workflow falls back to `CI_RUNNER_LABELS`. Consumers whose worker-capable
+runner carries a different label should pass the same input from their caller
+workflow.
 
 `CI-HOST` supplies the resolver fallback through
 `/etc/guardrails-worker-services.json`. Missing required configuration fails

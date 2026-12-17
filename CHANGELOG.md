@@ -28,6 +28,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Per-build acceptance is pinned to the worker-capable runner** - the
+  `CI_RUNNER_LABELS` pool gained ci03 lane replicas that share the
+  `guardrails-ucs03` label but have no `guardrails-ai05-worker` service and no
+  service map. Run 50142460138 landed on `ucs03-ci03-guardrails-r2` and failed
+  with `service 'guardrails-ai05-worker' unknown or hub unreachable`. The
+  reusable `guardrails-build.yml` now accepts a `runner_labels` input, the
+  canonical callers pass
+  `["self-hosted","Linux","X64","guardrails-worker"]`, and the placement check
+  refuses the ci03 lane names for this job. The variable and every other job
+  keep the full pool. `check_runner_isolation.py` (R19-13) rejects a worker
+  call that omits the capability label and confines the worker selector to the
+  canonical reusable workflow; `CHECKSUMS.sha256` and the proof ledger are
+  rebuilt for the changed scripts.
 - **Post-sync CI reds at `a7780a1`** - the first push after the e2bca085 sync
   exposed independent defects; each is fixed at its cause:
   - **Verify approved AIGGP / the proof gate** ran

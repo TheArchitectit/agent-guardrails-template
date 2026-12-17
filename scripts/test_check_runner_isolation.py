@@ -73,6 +73,10 @@ jobs:
 """ % (gate.FORK_GUARD, PINNED)
 
 GUARD_LINE = "    if: %s\n" % gate.FORK_GUARD
+WORKER_WITH = (
+    "    with:\n"
+    "      runner_labels: '[\"self-hosted\",\"Linux\",\"X64\",\"guardrails-worker\"]'\n"
+)
 
 PUSH_ONLY_FLEET = """\
 name: Release
@@ -135,7 +139,8 @@ class CleanTreePasses(unittest.TestCase):
 class ReusableWorkerContract(unittest.TestCase):
     """The one reusable call is allowed only when its callee is protected."""
 
-    def _worker_tree(self, caller: str, callee_if: str = gate.FORK_GUARD):
+    def _worker_tree(self, caller: str, callee_if: str = gate.FORK_GUARD,
+                     callee_runs_on: str = gate.RUNNER_SELECTOR):
         root = Path(tempfile.mkdtemp())
         _tree(root)
         _write(root, ".github/workflows/guardrails-build.yml", f"""\
@@ -147,7 +152,7 @@ permissions:
 jobs:
   isolated-build:
     if: {callee_if}
-    runs-on: {gate.RUNNER_SELECTOR}
+    runs-on: {callee_runs_on}
     steps:
       - run: true
 """)
@@ -163,6 +168,7 @@ jobs:
   isolated-build:
     uses: {gate.REUSABLE_CALL_WORKFLOW}@{'a' * 40}
     if: {gate.FORK_GUARD}
+{WORKER_WITH}\
     permissions:
       contents: read
       id-token: write
@@ -205,7 +211,12 @@ jobs:
     def test_manual_worker_calls_require_exact_dispatch_guards_and_pin(self):
         for rel, job_id in gate.MANUAL_WORKER_CALLS:
             guard = gate.MANUAL_WORKER_CALLS[(rel, job_id)]
-            caller = f"""name: manual\non:\n  workflow_dispatch:\njobs:\n  {job_id}:\n    if: {guard}\n    uses: {gate.REUSABLE_CALL_WORKFLOW}@{gate.REUSABLE_CALL_PIN}\n    permissions:\n      contents: read\n      id-token: write\n"""
+            caller = (
+                f"name: manual\non:\n  workflow_dispatch:\njobs:\n  {job_id}:\n"
+                f"    if: {guard}\n    uses: {gate.REUSABLE_CALL_WORKFLOW}@{gate.REUSABLE_CALL_PIN}\n"
+                f"{WORKER_WITH}"
+                "    permissions:\n      contents: read\n      id-token: write\n"
+            )
             root = self._worker_tree(caller)
             try:
                 _write(root, rel, caller)
@@ -216,12 +227,77 @@ jobs:
 
     def test_manual_worker_call_rejects_guard_or_pin_drift(self):
         rel, job_id = next(iter(gate.MANUAL_WORKER_CALLS))
-        caller = f"""name: manual\non:\n  workflow_dispatch:\njobs:\n  {job_id}:\n    if: github.event_name == 'push'\n    uses: {gate.REUSABLE_CALL_WORKFLOW}@{'a' * 40}\n    permissions:\n      contents: read\n      id-token: write\n"""
+        caller = (
+            f"name: manual\non:\n  workflow_dispatch:\njobs:\n  {job_id}:\n"
+            f"    if: github.event_name == 'push'\n    uses: {gate.REUSABLE_CALL_WORKFLOW}@{'a' * 40}\n"
+            f"{WORKER_WITH}"
+            "    permissions:\n      contents: read\n      id-token: write\n"
+        )
         root = self._worker_tree(caller)
         try:
             _write(root, rel, caller)
             violations = gate.scan(root)[3]
             self.assertTrue(any("manual worker call" in x for x in violations))
+        finally:
+            import shutil
+            shutil.rmtree(root)
+
+    def test_canonical_worker_workflow_may_use_the_worker_selector(self):
+        caller = (
+            "name: caller\non:\n  pull_request:\njobs:\n  isolated-build:\n"
+            f"    uses: {gate.REUSABLE_CALL_WORKFLOW}@{'a' * 40}\n"
+            f"    if: {gate.FORK_GUARD}\n{WORKER_WITH}"
+            "    permissions:\n      contents: read\n      id-token: write\n"
+        )
+        root = self._worker_tree(caller, callee_runs_on=gate.WORKER_RUNNER_SELECTOR)
+        try:
+            self.assertEqual(gate.scan(root)[3], [])
+        finally:
+            import shutil
+            shutil.rmtree(root)
+
+    def test_worker_selector_is_rejected_outside_the_canonical_workflow(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _write(root, gate.TRUSTED_WORKFLOW, TRUSTED)
+            _write(
+                root,
+                ".github/workflows/team-validation.yml",
+                FLEET_PR.replace(
+                    "runs-on: [self-hosted, Linux, X64, guardrails-ucs03]",
+                    f"runs-on: {gate.WORKER_RUNNER_SELECTOR}",
+                ),
+            )
+            violations = gate.scan(root)[3]
+            self.assertTrue(any("is an expression" in x for x in violations), violations)
+
+    def test_worker_caller_must_name_the_capability_label(self):
+        caller = (
+            "name: caller\non:\n  pull_request:\njobs:\n  isolated-build:\n"
+            f"    uses: {gate.REUSABLE_CALL_WORKFLOW}@{'a' * 40}\n"
+            f"    if: {gate.FORK_GUARD}\n"
+            "    permissions:\n      contents: read\n      id-token: write\n"
+        )
+        root = self._worker_tree(caller)
+        try:
+            violations = gate.scan(root)[3]
+            self.assertTrue(any("worker call must pass" in x for x in violations), violations)
+        finally:
+            import shutil
+            shutil.rmtree(root)
+
+    def test_worker_caller_rejects_an_unparseable_label_list(self):
+        caller = (
+            "name: caller\non:\n  pull_request:\njobs:\n  isolated-build:\n"
+            f"    uses: {gate.REUSABLE_CALL_WORKFLOW}@{'a' * 40}\n"
+            f"    if: {gate.FORK_GUARD}\n"
+            "    with:\n      runner_labels: 'not-json'\n"
+            "    permissions:\n      contents: read\n      id-token: write\n"
+        )
+        root = self._worker_tree(caller)
+        try:
+            violations = gate.scan(root)[3]
+            self.assertTrue(any("worker call must pass" in x for x in violations), violations)
         finally:
             import shutil
             shutil.rmtree(root)

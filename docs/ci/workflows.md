@@ -15,11 +15,22 @@ This guide describes the repository's GitHub Actions checks, their trigger scope
 | `regression-guard.yml` | Pull request opened/synchronized/reopened; push to `main` or `master` | Deterministic regression checks, inventory discovery, repository isolation policy, failure registry, and PR feedback | `scripts/run_local_ci.sh` runs deterministic checks and self-tests; PR analysis/commenting remains CI-only |
 | `release-coverage.yml` | Push to `main` | Requires main to equal its annotated, documented release tag (except the documented generated-report-only case) | No local command publishes or certifies release coverage; inspect its exact Git history and tag rules before release |
 | `release.yml` | Push of a `v*` tag | Verifies the tag and release notes, then creates and reads back a non-draft GitHub Release | No local equivalent publishes a release |
-| `guardrails-build-call.yml` | Canonical trusted branch/tag push, same-repository PR, manual dispatch and rerun; consumer opt-in by service name | Calls the pinned reusable isolated image/protocol acceptance workflow; canonical configuration failures are blocking, consumers opt in with `GUARDRAILS_WORKER_SERVICE` | No local command can reproduce the worker trust boundary; see [per-build worker](guardrails-per-build-worker.md) |
+| `guardrails-build-call.yml` | Canonical trusted branch/tag push, same-repository PR, manual dispatch and rerun; consumer opt-in by service name | Calls the pinned reusable isolated image/protocol acceptance workflow on the `guardrails-worker` capability label; canonical configuration failures are blocking, consumers opt in with `GUARDRAILS_WORKER_SERVICE` | No local command can reproduce the worker trust boundary; see [per-build worker](guardrails-per-build-worker.md) |
 
-All nine workflows use the approved runner selector. Unless repository variable `CI_RUNNER_LABELS` supplies a JSON array of runner labels, jobs use `ubuntu-latest`. For example, an administrator may set the variable to a JSON array of the registered
-self-hosted runner's labels. The actual setting is repository administration
-state; this document does not change it.
+Job runner selection uses the approved selector. Unless repository variable
+`CI_RUNNER_LABELS` supplies a JSON array of runner labels, jobs use
+`ubuntu-latest`. For example, an administrator may set the variable to a JSON
+array of the registered self-hosted runner's labels. The actual setting is
+repository administration state; this document does not change it.
+
+The **Guardrails per-build acceptance** reusable job is the deliberate
+exception: callers pass the `guardrails-worker` capability label through the
+reusable workflow's `runner_labels` input. The shared `CI_RUNNER_LABELS` pool
+also contains the ci03 lane replicas, which have no
+`guardrails-ai05-worker` service and no service map, so a job routed there
+fails after a successful runner-placement check. The capability label confines
+the acceptance to the worker-capable ucs03 runner while every other job keeps
+the full pool.
 
 The Team Validation job **Local CI parity (configured runner)** executes the same `scripts/run_local_ci.sh` entry point used locally and records both the configured labels and actual runner identity. It also invokes `scripts/run_local_event_gates.sh` for push and pull-request event ranges, before running the main local suite. A manual dispatch has no push or pull-request range, so that step is explicitly omitted and reported in the job log. The job does not build or start an MCP container. A successful job establishes the result on its assigned runner; verifying the hosted and self-hosted modes requires separate runs under each configuration.
 
