@@ -28,12 +28,17 @@ jobs:
           test -n "$WORKER_SERVICE"
           if [[ "$GITHUB_REPOSITORY" == TheArchitectit/agent-guardrails-template ]]; then
             # Lane identity, not spare count: the reviewed pool is the base
-            # runner plus every ci-host-a-guardrails-spareN. Operator-created
-            # spares join the same lane (spare3/spare4 did on 2026-12-05),
-            # so pinning a fixed spare list breaks the placement check the
-            # moment the pool grows. Fails closed, naming the runner.
-            [[ "$ACTUAL_RUNNER" == ci-host-a-guardrails || "$ACTUAL_RUNNER" =~ ^ci-host-a-guardrails-spare[0-9]+$ ]] \
-              || { echo "::error::job landed on unreviewed runner '$ACTUAL_RUNNER' (want ci-host-a-guardrails or ci-host-a-guardrails-spareN)"; exit 1; }
+            # runner plus every replica on either reviewed host. ci-host-a carries
+            # ci-host-a-guardrails / ci-host-a-guardrails-spareN; the ci-host-b host (the
+            # second-host counterpart in infra-info's ci-host-b-lane-runner-start.sh)
+            # registers ci-host-a-ci-host-b-<lane> / ci-host-a-ci-host-b-<lane>-rN. Names are
+            # derived by the lane script, so matching its spelling keeps the
+            # check reviewed-lane-scoped while failing closed on anything else.
+            [[ "$ACTUAL_RUNNER" == ci-host-a-guardrails \
+              || "$ACTUAL_RUNNER" =~ ^ci-host-a-guardrails-spare[0-9]+$ \
+              || "$ACTUAL_RUNNER" == ci-host-a-ci-host-b-guardrails \
+              || "$ACTUAL_RUNNER" =~ ^ci-host-a-ci-host-b-guardrails-r[0-9]+$ ]] \
+              || { echo "::error::job landed on unreviewed runner '$ACTUAL_RUNNER' (want ci-host-a-guardrails, ci-host-a-guardrails-spareN, ci-host-a-ci-host-b-guardrails or ci-host-a-ci-host-b-guardrails-rN)"; exit 1; }
           fi
       - name: Check out pinned worker client
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

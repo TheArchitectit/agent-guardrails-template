@@ -6,7 +6,7 @@ pipeline {
 
     environment {
         PYTHON_VERSION = '3.11'
-        MCP_GO_VERSION = '1.26.11'
+        MCP_GO_VERSION = '1.26.12'
         CLI_GO_VERSION = '1.23.2'
         PROJECT_NAME = 'team-tools'
     }

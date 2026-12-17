@@ -69,15 +69,18 @@ jobs:
       - name: Install gate tooling
         run: |
           set -eu
-          # semantic-scan.mjs needs the TypeScript compiler API; without the
-          # parser it FAILS (it cannot evaluate the files) rather than passing.
-          npm install --no-save --no-audit --no-fund typescript@5
-          # implementation_audit.py collects tests with pytest.
+          # One install for both packages: a second `npm install` with no
+          # package.json prunes the first one as extraneous, which silently
+          # removed typescript and left semantic-scan.mjs unable to evaluate
+          # the tree. semantic-scan.mjs needs the TypeScript compiler API;
+          # without the parser it FAILS (it cannot evaluate the files) rather
+          # than passing. implementation_audit.py collects tests with pytest.
+          npm install --no-save --no-audit --no-fund \
+            typescript@5 @fission-ai/openspec@1.14.3
           python3 -m pip install --quiet pytest
           # The openspec CLI is PINNED (a floating CLI moves the gate under the
           # tree); node_modules/.bin goes on PATH so spec_id_inventory.py's
           # `shutil.which('openspec')` resolves.
-          npm install --no-save --no-audit --no-fund @fission-ai/openspec@1.14.3
           echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Provide the pinned gitleaks binary (checksum-verified)
@@ -85,18 +88,24 @@ jobs:
           set -eu
           # secret-scan.sh drives gitleaks; the pin and the checksum are the
           # same pair .github/scripts/gitleaks-verified.sh uses, so the suite
-          # scans with the binary the secret-validation job trusts.
+          # scans with the binary the secret-validation job trusts. Keep every
+          # downloaded byte in $RUNNER_TEMP: the extractor used to leave the
+          # ~20 MB binary in the workspace, where evidence-claim read it as a
+          # source file and reported binary strings as bare TODO markers.
           VERSION=8.24.3
           SHA256=9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
           if command -v gitleaks >/dev/null 2>&1; then
             echo "using the scanner already on PATH: $(command -v gitleaks)"
             exit 0
           fi
-          curl -sSL -o gitleaks.tar.gz \
+          curl -sSL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
             "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
-          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
-          tar xzf gitleaks.tar.gz gitleaks
-          install -m 0755 gitleaks "$RUNNER_TEMP/gitleaks"
+          (
+            cd "$RUNNER_TEMP"
+            echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+            tar xzf gitleaks.tar.gz gitleaks
+            chmod 0755 gitleaks
+          )
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
       - name: Reset the run-state record
@@ -237,16 +246,12 @@ jobs:
       # ------------------------------------------------------------------
       # The run's own verdict, then the coverage claim the suite exists for.
       # ------------------------------------------------------------------
-      - name: NOT_RUN has an owner (not_run_monitor.py)
-        # Named directly, not via the runner: the coverage census reads the
-        # script name in the workflow, and this step runs exactly that script.
-        run: |
-          set +e
-          python3 scripts/not_run_monitor.py \
-            --report "$RUNNER_TEMP/gate-verdicts.log" --require-owner
-          rc=$?
-          [ "$rc" -eq 3 ] && { echo "not-run-monitor: NOT_RUN — no skip rows recorded this run"; exit 0; }
-          exit "$rc"
+      - name: NOT_RUN has an owner (scripts/not_run_monitor.py)
+        # Through the runner, not around it: the runner records the monitor's
+        # verdict in the run state the summary reads. Running it directly left
+        # the manifest gate missing, so every green suite still failed the
+        # verdict with "NOTHING SCANNED for 1 gate(s): not-run-monitor".
+        run: python3 scripts/run_gate_suite.py --gate not-run-monitor
 
       - name: Suite verdict (no unexpected failure, no missing gate)
         if: always()
