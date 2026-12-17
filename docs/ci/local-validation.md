@@ -17,7 +17,12 @@ that exact commit. The command does not clone it or install anything.
 
 Prerequisites must already be available: Python 3, `pytest`, `pytest-cov`,
 PyYAML, Go, a C compiler for the Go race suite, Git, `jq`, the Docker CLI,
-and `govulncheck` v1.10.0. Install the pinned scanner with
+the VS Code extension's locked devDependencies for the root suite's linting
+control (`(cd ide/vscode-extension && npm ci --no-audit --no-fund)`), and
+`govulncheck` v1.10.0. The Team Validation parity job installs each suite's
+declared `setup_command` from `.guardrails/python-test-floor.json` before it
+runs this command, so the locked extension toolchain is present there.
+Install the pinned scanner with
 `GOTOOLCHAIN=local go install golang.org/x/vuln/cmd/govulncheck@v1.10.0`. A missing prerequisite is reported before the checks
 start. Use a Go toolchain that satisfies the module declarations. Go may download
 the required toolchain or modules according to the local Go configuration.

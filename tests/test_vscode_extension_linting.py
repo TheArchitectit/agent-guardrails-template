@@ -27,8 +27,16 @@ def npm() -> str:
 
 
 def run_eslint(*paths: str) -> subprocess.CompletedProcess:
+    # The control must exercise the package's locked toolchain. `npm exec`
+    # falls back to fetching a current ESLint from the registry when the
+    # devDependencies are absent, which silently tests a different toolchain
+    # (ESLint 10 no longer reads .eslintrc.json), so require the local binary.
+    found = shutil.which("eslint", path=str(PKG / "node_modules" / ".bin"))
+    assert found, (
+        "the extension's locked devDependencies are not installed; run "
+        "'(cd ide/vscode-extension && npm ci --no-audit --no-fund)' first")
     return subprocess.run(
-        [npm(), "exec", "--", "eslint", *paths, "--ext", "ts"],
+        [found, *paths, "--ext", "ts"],
         cwd=str(PKG), capture_output=True, text=True, timeout=300)
 
 
