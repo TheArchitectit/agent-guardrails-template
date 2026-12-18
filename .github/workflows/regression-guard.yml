@@ -187,10 +187,10 @@ jobs:
           # checker fails closed when either event SHA is missing or its range is empty.
           test -n "$REGRESSION_BASE_SHA" && test -n "$REGRESSION_HEAD_SHA"
           if [ "$REGRESSION_USE_MERGE_BASE" = "true" ]; then
-            python scripts/regression_check.py --base "$REGRESSION_BASE_SHA" --head "$REGRESSION_HEAD_SHA" --merge-base --json > regression_report.json
+            python scripts/regression_check.py --base "$REGRESSION_BASE_SHA" --head "$REGRESSION_HEAD_SHA" --merge-base --json | sed '/^gate-report:/d' > regression_report.json
             python scripts/regression_check.py --base "$REGRESSION_BASE_SHA" --head "$REGRESSION_HEAD_SHA" --merge-base
           else
-            python scripts/regression_check.py --base "$REGRESSION_BASE_SHA" --head "$REGRESSION_HEAD_SHA" --json > regression_report.json
+            python scripts/regression_check.py --base "$REGRESSION_BASE_SHA" --head "$REGRESSION_HEAD_SHA" --json | sed '/^gate-report:/d' > regression_report.json
             python scripts/regression_check.py --base "$REGRESSION_BASE_SHA" --head "$REGRESSION_HEAD_SHA"
           fi
           echo "::endgroup::"
