@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.8.30] - 2026-12-18
+
+### Fixed
+
+- Regression Guard's report step stripped the gate-report summary that follows the JSON document, so `jq` no longer fails on every pull_request run.
+- The Codex stdio working-directory helper landed with a behavioral test, a `tests/regression/` guard and its checksum manifest entries.
+
 ## [3.8.29] - 2026-12-17
 
 CI repair: pinned Node setup for the suite-prerequisite jobs on the CI03
