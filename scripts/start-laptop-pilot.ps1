@@ -13,8 +13,8 @@ param()
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$Revision = '2d71e714ae06a6a7b639cf16bd388b6736143104'
-$PreviousRevision = 'ba9ff630b24821507d6c93c6c6117ac7be4e9b1e'
+$Revision = 'dffd55c41e3b3da720cd675596481240529cced6'
+$PreviousRevision = 'adf59fa525945137c0c99f5cc347208fae7abd56'
 $ArchiveSha256 = 'cd7756d0e6baa84af622faa20a1f20cc0d180e8b1eb4df97a0dc1b75accc879f'
 $PilotHome = Join-Path $env:LOCALAPPDATA 'GuardrailsLaptopPilot'
 $SourcePath = Join-Path $PilotHome ("s-{0}" -f $Revision)

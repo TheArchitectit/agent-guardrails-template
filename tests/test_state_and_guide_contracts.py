@@ -108,7 +108,7 @@ def test_pin_ownership_record_binds_the_pin_and_the_clean_fetch():
         "the record does not show an authorized fetch"
     assert "branch-only" in text, \
         "the branch-only lineage is not distinguished from the template pin"
-    assert "abc8c730e066a3377d4cac83d6605d249c6bf5b2" in text, \
+    assert "3a05c7a4a7c61b7f2b78846b13aa164037138787" in text, \
         "the import snapshot commit is not recorded"
     assert "private repository topology" in text, \
         "the record does not say it withholds private repository topology"
