@@ -14,7 +14,7 @@ permissions:
 jobs:
   isolated-build:
     if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && !github.event.deleted
-    uses: TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml@5e8a164738035f2da193ae06cb1c21a6f016e7fb # reusable workflow commit
+    uses: TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml@7691909216dd40333f52ac03ebfe3448d3995042 # reusable workflow commit
     with:
       runner_labels: '["self-hosted","Linux","X64","guardrails-worker"]'
     permissions:
