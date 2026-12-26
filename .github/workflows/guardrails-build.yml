@@ -52,15 +52,16 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: TheArchitectit/agent-guardrails-template
-          ref: 5b0b93aa64510063a6b855cca6a3248dcdf4ac10
+          ref: 285393bf7eaeb62a70f5a12e4aa0a800efa2bce0
           fetch-depth: 1
           persist-credentials: false
       - name: Verify client identity
-        run: test "$(git rev-parse HEAD)" = 5b0b93aa64510063a6b855cca6a3248dcdf4ac10
+        run: test "$(git rev-parse HEAD)" = 285393bf7eaeb62a70f5a12e4aa0a800efa2bce0
       - name: Verify approved AIGGP
         uses: ./.github/actions/verify-approved-aiggp
       - name: Request immutable build and verify signed receipt
         env:
+          GUARDRAILS_WORKER_HOST: ${{ vars.GUARDRAILS_WORKER_HOST }}
           GUARDRAILS_WORKER_SERVICE: ${{ vars.GUARDRAILS_WORKER_SERVICE }}
           SERVICE_MAP_FILE: /etc/guardrails-worker-services.json
           GUARDRAILS_WORKER_TLS_CERT_SHA256: ${{ vars.GUARDRAILS_WORKER_TLS_CERT_SHA256 }}
