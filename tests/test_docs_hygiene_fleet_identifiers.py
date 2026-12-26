@@ -115,7 +115,7 @@ def test_entry_point_docs_use_the_audit_replacement_vocabulary():
 
 def test_hygiene_control_fires_on_a_planted_identifier(tmp_path: Path):
     """DOCS-HYGIENE-FLEET-IDS-01 -- red on drift, not vacuously green."""
-    planted = "The job runs on CI-HOST-A with the guardrails-ci-host-a label at 100.99.118.7."
+    planted = "The job runs on UCS00 with the guardrails-ucs00 label at 100.99.118.7."
     assert FLEET_IDENTIFIERS.search(planted) is not None
     assert PRIVATE_ADDRESS.search(planted) is not None
     assert POSIX_HOME.search("checkout at /home/example-person/repo") is not None
