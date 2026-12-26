@@ -24,7 +24,7 @@ class WorkerReceiptContract(unittest.TestCase):
         subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(self.private)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.run(["openssl", "pkey", "-in", str(self.private), "-pubout", "-out", str(self.public)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.claims = {"repository": "TheArchitectit/agent-guardrails-template", "repository_id": "12345", "event_name": "push", "ref": "refs/heads/main", "run_id": "9876", "run_attempt": "2", "check_run_id": "6789", "sha": "a" * 40}
-        self.env = {"GITHUB_REPOSITORY": self.claims["repository"], "GITHUB_EVENT_NAME": self.claims["event_name"], "GITHUB_SHA": self.claims["sha"], "GITHUB_RUN_ID": self.claims["run_id"], "GITHUB_RUN_ATTEMPT": self.claims["run_attempt"]}
+        self.env = {"GITHUB_REPOSITORY": self.claims["repository"], "GITHUB_EVENT_NAME": self.claims["event_name"], "GITHUB_SHA": self.claims["sha"], "GITHUB_RUN_ID": self.claims["run_id"], "GITHUB_RUN_ATTEMPT": self.claims["run_attempt"], "GUARDRAILS_WORKER_HOST": "lab-host-5"}
         self.old_env = {key: os.environ.get(key) for key in self.env}
         os.environ.update(self.env)
 

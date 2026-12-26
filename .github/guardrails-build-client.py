@@ -104,8 +104,9 @@ def verify_receipt(receipt: dict, signature: str, key_path: str, token_claims: d
             raise RuntimeError("OIDC identity does not match current workflow environment")
     if receipt.get("codex") != "not-run" or receipt.get("vm_profile") != "qemu-kvm-offline":
         raise RuntimeError("receipt does not attest an offline, model-free build")
-    if token_claims["repository"] == "TheArchitectit/agent-guardrails-template" and receipt.get("worker_host") != "lab-host-5":
-        raise RuntimeError("receipt does not attest the LAB-HOST-5 worker")
+    if token_claims["repository"] == "TheArchitectit/agent-guardrails-template" and (
+            not os.environ.get("GUARDRAILS_WORKER_HOST") or receipt.get("worker_host") != os.environ["GUARDRAILS_WORKER_HOST"]):
+        raise RuntimeError("receipt does not attest the reviewed worker")
     result = receipt.get("result")
     if (receipt.get("schema") != "guardrails-build-receipt/v1"
             or not isinstance(result, dict) or result.get("status") not in ("passed", "failed")):
