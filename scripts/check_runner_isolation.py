@@ -83,7 +83,7 @@ TRUSTED_WORKFLOW = ".github/workflows/team-validation-fleet.yml"
 # The label that identifies the private CI-HOST-A lab pool.
 TRUSTED_LABEL = "guardrails-ci-host-a"
 REUSABLE_CALL_WORKFLOW = "TheArchitectit/agent-guardrails-template/.github/workflows/guardrails-build.yml"
-REUSABLE_CALL_PIN = "7a437afa0f8728b7dc848501da45b50ef21c3635"
+REUSABLE_CALL_PIN = "5e8a164738035f2da193ae06cb1c21a6f016e7fb"
 MANUAL_WORKER_CALLS = {
     (".github/workflows/team-validation.yml", "guardrails-build-manual"):
         "github.event_name == 'workflow_dispatch'",
