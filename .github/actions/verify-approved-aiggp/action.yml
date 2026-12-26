@@ -7,7 +7,7 @@ runs:
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         repository: TheArchitectit/AIGGP-Agentic-Framework
-        ref: 78109b12423d0a1d8f12e9a4783dde9a18d4c186
+        ref: dba81a15861a8ba68fe29d3d0003580de3f43691
         path: .devgate
         fetch-depth: 1
         persist-credentials: false
@@ -16,7 +16,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        expected=78109b12423d0a1d8f12e9a4783dde9a18d4c186
+        expected=dba81a15861a8ba68fe29d3d0003580de3f43691
         actual="$(git -C .devgate rev-parse --verify HEAD)"
         if [[ "$actual" != "$expected" ]]; then
           echo "::error::AIGGP checkout mismatch: expected $expected, got $actual"
@@ -52,7 +52,7 @@ runs:
         fi
         python3 .devgate/scripts/check_charset.py --repo .
         python3 .devgate/tests/test_check_charset.py
-        echo "Guardrails AIGGP verified: 78109b12423d0a1d8f12e9a4783dde9a18d4c186"
+        echo "Guardrails AIGGP verified: dba81a15861a8ba68fe29d3d0003580de3f43691"
         # The consumer's openspec sha256 proof (rule-proof-01) is a hard gate:
         # an unproven requirement, a hash drift, or any failure the consumer
         # has not declared in .guardrails/openspec-gate-debt.json fails this

@@ -11,7 +11,7 @@ The command reads `.guardrails/python-test-floor.json` and
 `.guardrails/test-floor.json`, runs every listed test and build command, and
 enforces each positive test floor. It also runs the deterministic Regression
 Guard checks and their self-tests, plus the approved AIGGP charset gate and
-self-test at commit `78109b12423d0a1d8f12e9a4783dde9a18d4c186`. The AIGGP source
+self-test at commit `dba81a15861a8ba68fe29d3d0003580de3f43691`. The AIGGP source
 must already be checked out cleanly in the ignored `.devgate/` directory at
 that exact commit. The command does not clone it or install anything.
 
