@@ -1,6 +1,6 @@
 {
  "schema": "devgate.openspec-proof/v1",
- "generated": "2026-12-17T22:23:57Z",
+ "generated": "2026-12-29T22:14:49Z",
  "requirements": {
   "agent-install-path-preservation": {
    "AGENT-INSTALL-PATH-PRESERVATION-01": {
@@ -217,7 +217,7 @@
     "sources": [
      {
       "path": "scripts/run_local_ci.sh",
-      "sha256": "7fab5f62f07ffa8c007e5119ce47a52b232ce9c3f9b0bd9d28acadd2352e8ee2",
+      "sha256": "9b00648d87183ac396497138e450dfdee8da8ac537901b216edee036b7f2e5c2",
       "lines": [
        2
       ]
@@ -236,21 +236,21 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "36a55c2ae6bd5e1fa6f8403d7ab0a00d8fa7c940fa0afa5bc1347e58bbaf137d",
+      "sha256": "b66733e2ca014767374386e4955a5316b1e2bc80e57df5b14acb99a28a021a17",
       "lines": [
        1
       ]
      },
      {
       "path": "scripts/check_runner_isolation.py",
-      "sha256": "e1185d4ecae39b0653ad6b728b3f68c9e7032b89bbdfb4e3763b34d25aac67b1",
+      "sha256": "42fc75b14d5e5b73d6b8c9382c917b2bdf6ecfce74c48ad5560dc11782a4d76e",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
+      "sha256": "7624090612e2288c1df31822bd42a1520f88757085db69db980a6edeb3960cb2",
       "lines": [
        2
       ]
@@ -262,21 +262,21 @@
     "sources": [
      {
       "path": ".github/workflows/team-validation.yml",
-      "sha256": "36a55c2ae6bd5e1fa6f8403d7ab0a00d8fa7c940fa0afa5bc1347e58bbaf137d",
+      "sha256": "b66733e2ca014767374386e4955a5316b1e2bc80e57df5b14acb99a28a021a17",
       "lines": [
        1
       ]
      },
      {
       "path": "scripts/run_local_ci.sh",
-      "sha256": "7fab5f62f07ffa8c007e5119ce47a52b232ce9c3f9b0bd9d28acadd2352e8ee2",
+      "sha256": "9b00648d87183ac396497138e450dfdee8da8ac537901b216edee036b7f2e5c2",
       "lines": [
        2
       ]
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
+      "sha256": "7624090612e2288c1df31822bd42a1520f88757085db69db980a6edeb3960cb2",
       "lines": [
        2
       ]
@@ -398,7 +398,7 @@
     "sources": [
      {
       "path": ".github/workflows/regression-guard.yml",
-      "sha256": "7224c636a82fcbe5be4787955cf9bb0e2519c7930a9544f420fdbb4999d1f733",
+      "sha256": "a9d96cf9fcaa42ee89544d5ace711e7bfa5e430ec5bf6360e19f30ea84a96dc1",
       "lines": [
        1
       ]
@@ -482,7 +482,7 @@
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
+      "sha256": "7624090612e2288c1df31822bd42a1520f88757085db69db980a6edeb3960cb2",
       "lines": [
        2
       ]
@@ -628,7 +628,7 @@
      },
      {
       "path": "mcp-server/internal/guardrails/injection_l2_bounded_score_test.go",
-      "sha256": "3cf6d9dbb1e1f18933f0145e9a7dad0e3ea4ebd2d76b3914b6dd700f5cba54ba",
+      "sha256": "aff25275504ac516d911a4ecf571dfa266b3a35925665afe2727bcd0794f411f",
       "lines": [
        1
       ]
@@ -1466,7 +1466,7 @@
     "sources": [
      {
       "path": "tests/test_qualification_record_contracts.py",
-      "sha256": "76ef3cbf93e834ed2879a330d50b5535bc760a4a9d5c8e7c1a5149eae079007e",
+      "sha256": "7c7c63ca7205fe2f7b75fbf0ed1c5345cb2f4166f6eab9b7ffb32f3fcb22f08a",
       "lines": [
        1
       ]
@@ -1548,7 +1548,7 @@
     "sources": [
      {
       "path": "tests/test_qualification_record_contracts.py",
-      "sha256": "76ef3cbf93e834ed2879a330d50b5535bc760a4a9d5c8e7c1a5149eae079007e",
+      "sha256": "7c7c63ca7205fe2f7b75fbf0ed1c5345cb2f4166f6eab9b7ffb32f3fcb22f08a",
       "lines": [
        1
       ]
@@ -2070,7 +2070,7 @@
      },
      {
       "path": "mcp-server/internal/guardrails/injection_l2_bounded_score_test.go",
-      "sha256": "3cf6d9dbb1e1f18933f0145e9a7dad0e3ea4ebd2d76b3914b6dd700f5cba54ba",
+      "sha256": "aff25275504ac516d911a4ecf571dfa266b3a35925665afe2727bcd0794f411f",
       "lines": [
        1
       ]
@@ -2345,7 +2345,7 @@
     "sources": [
      {
       "path": ".github/workflows/regression-guard.yml",
-      "sha256": "7224c636a82fcbe5be4787955cf9bb0e2519c7930a9544f420fdbb4999d1f733",
+      "sha256": "a9d96cf9fcaa42ee89544d5ace711e7bfa5e430ec5bf6360e19f30ea84a96dc1",
       "lines": [
        1
       ]
@@ -2421,7 +2421,7 @@
      },
      {
       "path": "scripts/test_check_runner_isolation.py",
-      "sha256": "0dc0e91b74fa924f07e892df826b5dab15c784bfca406a331c2892f886fb8b54",
+      "sha256": "7624090612e2288c1df31822bd42a1520f88757085db69db980a6edeb3960cb2",
       "lines": [
        2
       ]
